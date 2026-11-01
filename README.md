@@ -174,3 +174,7 @@ This suite validates all 13 core G8Trip-parity acceptance test cases:
 11. `Plan a trip to the Moon.` (Handles impossible/fictional feasibility without fake flight/hotel data)
 12. `Keep the total below ₹50,000.` (Optimizes trip budget with explicit cost tradeoffs)
 13. `Give me a booking checklist.` (Generates dynamic booking checklist)
+
+### Local API end-to-end checklist
+
+With the server running, use `cd server && npm run test:e2e` to check registration and login, guest planning, trip ownership, flight handoffs, public sharing, collaboration and access control, exchange rates, featured destinations, and optional admin access. The script creates temporary test accounts with generated passwords and removes trips and accounts through the API when an admin account is provided. Anonymous AI planning sessions have no delete endpoint and may remain in the database. Run this only against a local or dedicated test database, never production. Set `E2E_API_URL` to the local API base URL when it is not `http://localhost:5000/api`; optional admin checks use `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD` without printing them.
