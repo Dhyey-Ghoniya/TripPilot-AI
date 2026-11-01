@@ -35,6 +35,7 @@ import {
   FileText,
   X,
   Lock,
+  Bookmark,
 } from 'lucide-react';
 
 const MyTrips = () => {

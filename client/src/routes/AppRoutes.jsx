@@ -54,8 +54,43 @@ import AdminReviews from '../pages/admin/AdminReviews';
 import AdminAnalytics from '../pages/admin/AdminAnalytics';
 import AdminSettings from '../pages/admin/AdminSettings';
 
+class RouteErrorBoundary extends React.Component {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error, errorInfo) {
+    console.error('[RouteErrorBoundary] A routed page failed to render.', error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <main className="flex min-h-[50vh] items-center justify-center px-5 py-16">
+          <section role="alert" className="w-full max-w-lg space-y-4 rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <h1 className="text-xl font-bold text-slate-900 dark:text-white">Something went wrong.</h1>
+            <p className="text-sm text-slate-600 dark:text-slate-300">Reload the page to continue.</p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-slate-700 dark:bg-teal-700 dark:hover:bg-teal-600"
+            >
+              Reload
+            </button>
+          </section>
+        </main>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
 const AppRoutes = () => {
   return (
+    <RouteErrorBoundary>
     <Routes>
       {/* Public Routes */}
       <Route element={<PublicLayout />}>
@@ -112,6 +147,7 @@ const AppRoutes = () => {
         </Route>
       </Route>
     </Routes>
+    </RouteErrorBoundary>
   );
 };
 

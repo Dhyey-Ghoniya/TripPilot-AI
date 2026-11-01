@@ -22,17 +22,39 @@ const UserDashboard = () => {
   const greetingName = user?.firstName ? user.firstName : 'Traveler';
 
   const [userTrips, setUserTrips] = useState([]);
+  const [totalTrips, setTotalTrips] = useState(0);
   const [isLoadingTrips, setIsLoadingTrips] = useState(true);
 
   useEffect(() => {
-    tripService
-      .getUserTrips()
-      .then((res) => {
+    let isMounted = true;
+
+    const loadLatestTrip = async () => {
+      try {
+        if (typeof tripService?.getMyTrips !== 'function') {
+          throw new TypeError('Trip service does not provide getMyTrips.');
+        }
+
+        const res = await tripService.getMyTrips({ limit: 1 });
         const trips = res?.data?.trips || res?.trips || [];
-        setUserTrips(trips);
-      })
-      .catch(() => {})
-      .finally(() => setIsLoadingTrips(false));
+        const tripList = Array.isArray(trips) ? trips : [];
+        const responseTotal = res?.data?.total ?? res?.total;
+        if (isMounted) {
+          setUserTrips(tripList);
+          setTotalTrips(Number.isFinite(Number(responseTotal)) ? Number(responseTotal) : tripList.length);
+        }
+      } catch (error) {
+        console.error('[UserDashboard] Could not load the latest trip.', error);
+        if (isMounted) {
+          setUserTrips([]);
+          setTotalTrips(0);
+        }
+      } finally {
+        if (isMounted) setIsLoadingTrips(false);
+      }
+    };
+
+    loadLatestTrip();
+    return () => { isMounted = false; };
   }, []);
 
   const latestTrip = userTrips.length > 0 ? userTrips[0] : null;
@@ -77,7 +99,7 @@ const UserDashboard = () => {
             <Plane className="w-4 h-4 text-secondary-500" />
           </div>
           <span className="text-3xl font-black text-slate-900 dark:text-white">
-            {userTrips.length}
+            {totalTrips}
           </span>
           <span className="text-[11px] font-semibold text-accent-700 dark:text-accent-400 block">
             Connected to Database

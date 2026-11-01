@@ -194,10 +194,8 @@ class AiSessionService {
         forceSynthesis: false,
       });
 
-      if (!llmTripTurn) {
-        const enhancedReply = await llmChat.improveReply({ message: messageText, result: orchestratorResult, recentMessages: session.messages });
-        if (enhancedReply) orchestratorResult.copilotMessage = enhancedReply;
-      }
+      // Trip interpretation already used this message's model call. If it was
+      // unavailable, keep the deterministic orchestrator reply instead of retrying via improveReply.
       session.messages.push({
         sender: 'assistant',
         content: orchestratorResult.copilotMessage,
@@ -253,8 +251,8 @@ class AiSessionService {
         forceSynthesis: true,
       });
 
-      const enhancedReply = await llmChat.improveReply({ message: messageText, result: orchestratorResult, recentMessages: session.messages });
-      if (enhancedReply) orchestratorResult.copilotMessage = enhancedReply;
+      // The brief is complete now. Avoid a second model call for stylistic
+      // rewriting after the itinerary has been generated.
       if (orchestratorResult.status === 'completed' && orchestratorResult.trip) {
         session.status = 'completed';
         session.tripId = orchestratorResult.trip._id;
@@ -284,8 +282,8 @@ class AiSessionService {
         lastAskedField: extraction.lastAskedField,
       };
 
-      const enhancedReply = await llmChat.improveReply({ message: messageText, result: orchestratorResult, recentMessages: session.messages });
-      if (enhancedReply) orchestratorResult.copilotMessage = enhancedReply;
+      // Planning interpretation, when available, is the single model call for
+      // this message. Otherwise this follow-up stays on the rule-based path.
 
       session.messages.push({
         sender: 'assistant',

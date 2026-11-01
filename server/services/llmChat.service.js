@@ -2,6 +2,13 @@ const OPENAI_URL = 'https://api.openai.com/v1/responses';
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 class LlmChatService {
+  constructor() {
+    this.lastAttemptStatus = 'ok';
+    this.quotaUnavailableUntil = 0;
+    this.callsToday = 0;
+    this.callsUtcDate = new Date().toISOString().slice(0, 10);
+  }
+
   get provider() {
     const requested = String(process.env.LLM_PROVIDER || '').toLowerCase();
     if (requested === 'google' || requested === 'gemini') return process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY ? 'google' : null;
@@ -15,10 +22,47 @@ class LlmChatService {
     return Boolean(this.provider);
   }
 
+  get healthStatus() {
+    if (!this.enabled) return 'disabled';
+    this.refreshDailyCallCount();
+    if (Date.now() < this.quotaUnavailableUntil) return 'quota_exceeded';
+    const dailyLimit = this.dailyCallLimit;
+    if (dailyLimit > 0 && this.callsToday >= dailyLimit) return 'quota_exceeded';
+    return this.lastAttemptStatus;
+  }
+
+  get dailyCallLimit() {
+    const configured = Number.parseInt(process.env.LLM_MAX_CALLS_PER_DAY, 10);
+    return Number.isFinite(configured) && configured > 0 ? configured : 0;
+  }
+
+  refreshDailyCallCount() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (today !== this.callsUtcDate) {
+      this.callsUtcDate = today;
+      this.callsToday = 0;
+    }
+  }
+
+  recordQuotaExceeded() {
+    const now = Date.now();
+    if (now >= this.quotaUnavailableUntil) {
+      console.warn('[LLM] Quota exceeded; using rule-based replies for 10 minutes.');
+    }
+    this.quotaUnavailableUntil = now + 10 * 60 * 1000;
+    this.lastAttemptStatus = 'quota_exceeded';
+  }
+
   async generateText({ instructions, input, maxOutputTokens = 300, json = false }) {
     const provider = this.provider;
     if (!provider || typeof fetch !== 'function') return null;
+    this.refreshDailyCallCount();
+    if (Date.now() < this.quotaUnavailableUntil) return null;
+    const dailyLimit = this.dailyCallLimit;
+    if (dailyLimit > 0 && this.callsToday >= dailyLimit) return null;
+
     const timeoutMs = Number(process.env.LLM_TIMEOUT_MS || process.env.OPENAI_TIMEOUT_MS) || 12000;
+    this.callsToday += 1;
     try {
       let response;
       if (provider === 'google') {
@@ -33,29 +77,22 @@ class LlmChatService {
               ...(json ? { responseMimeType: 'application/json' } : {}),
             },
           });
-        let attempt = 0;
-        while (true) {
-          response = await fetch(requestUrl, {
-            method: 'POST',
-            headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
-            body: requestBody,
-            signal: AbortSignal.timeout(timeoutMs),
-          });
-          if (response.ok) break;
-
-          const detail = await response.text();
-          const isTransient = [408, 429, 500, 502, 503, 504].includes(response.status);
-          if (!isTransient || attempt >= 2) {
-            console.warn(`[LLM] Gemini request failed (${response.status}): ${detail.slice(0, 300)}`);
-            return null;
+        response = await fetch(requestUrl, {
+          method: 'POST',
+          headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
+          body: requestBody,
+          signal: AbortSignal.timeout(timeoutMs),
+        });
+        if (!response.ok) {
+          if (response.status === 429) this.recordQuotaExceeded();
+          else {
+            this.lastAttemptStatus = 'error';
+            console.warn(`[LLM] Gemini request failed (${response.status}); using rule-based replies.`);
           }
-
-          const retryDelayMs = (500 * (2 ** attempt)) + Math.floor(Math.random() * 250);
-          console.warn(`[LLM] Gemini returned ${response.status}; retrying in ${retryDelayMs}ms (attempt ${attempt + 2}/3)`);
-          await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
-          attempt += 1;
+          return null;
         }
         const payload = await response.json();
+        this.lastAttemptStatus = 'ok';
         return payload.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('').trim() || null;
       }
 
@@ -73,16 +110,20 @@ class LlmChatService {
         signal: AbortSignal.timeout(timeoutMs),
       });
       if (!response.ok) {
-        const detail = await response.text();
-        console.warn(`[LLM] OpenAI request failed (${response.status}): ${detail.slice(0, 300)}`);
+        if (response.status === 429) this.recordQuotaExceeded();
+        else {
+          this.lastAttemptStatus = 'error';
+          console.warn(`[LLM] OpenAI request failed (${response.status}); using rule-based replies.`);
+        }
         return null;
       }
       const payload = await response.json();
+      this.lastAttemptStatus = 'ok';
       return payload.output_text || payload.output?.flatMap((item) => item.content || [])
         .find((item) => item.type === 'output_text')?.text || null;
     } catch (error) {
-      const causeCode = error.cause?.code ? ` (${error.cause.code})` : '';
-      console.warn(`[LLM] ${provider} request unavailable${causeCode}:`, error.cause?.message || error.message);
+      this.lastAttemptStatus = 'error';
+      console.warn(`[LLM] ${provider} request unavailable; using rule-based replies.`);
       return null;
     }
   }

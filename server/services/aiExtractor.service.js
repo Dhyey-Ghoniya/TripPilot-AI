@@ -4,6 +4,8 @@
  * ZERO hardcoded destination list dependencies.
  */
 
+const { isTemporalDestination } = require('../utils/travelTimeWords');
+
 class AiExtractorService {
   /**
    * Extract parameters & detect user intent based on current prompt and session state.
@@ -25,7 +27,8 @@ class AiExtractorService {
     // Deep clone session params to accumulate state
     const params = {
       // Recover old sessions where a greeting was accidentally saved as the destination.
-      destination: destinationPlaceholder.test(String(currentSessionParams.destination || '').trim())
+      destination: destinationPlaceholder.test(String(currentSessionParams.destination || '').trim()) ||
+        isTemporalDestination(currentSessionParams.destination)
         ? ''
         : currentSessionParams.destination || '',
       additionalCities: currentSessionParams.additionalCities || [],
@@ -248,24 +251,38 @@ class AiExtractorService {
     // Destination Extraction
     let extractedDest = '';
     const roadTripMatch = text.match(/road\s+trip\s+from\s+[A-Za-z\s,\-']+?\s+to\s+([A-Za-z][A-Za-z\s\-']*?)(?=,|\s+(?:for|under|with|in|on|during)\b|\.|$)/i);
-    const planTripToMatch = text.match(/(?:plan|create|build|make)\s+(?:a\s+)?(?:(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*[- ]?days?\s+)?(?:trip|honeymoon|vacation|getaway|itinerary)?\s*(?:to|in)\s+([A-Za-z][A-Za-z\s\-']*?)(?=,|\s+(?:from|for|under|with|on|during)\b|\.|$)/i);
+    const planTripToMatch = text.match(/(?:plan|create|build|make)\s+(?:a\s+)?(?:(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*[- ]?days?\s+)?(?:trip|honeymoon|vacation|getaway|itinerary)?\s*(?:to|in)\s+([A-Za-z][A-Za-z\s\-']*?)(?=,|\s+(?:from|for|under|with|in|on|during)\b|\.|$)/i);
     const visitMatch = text.match(/(?:want\s+to\s+visit|want\s+to\s+explore|visit|explore)\s+([A-Za-z][A-Za-z\s\-']*?)(?=,|\s+(?:from|for|under|with|in|on|during)\b|\.|$)/i);
     const genericToMatch = text.match(/\bto\s+([A-Za-z][A-Za-z\s\-']*?)(?=,|\s+(?:from|for|under|with|on|during)\b|\.|$)/i);
     const genericInMatch = text.match(/\bin\s+([A-Za-z][A-Za-z\s\-']*?)(?=,|\s+(?:from|for|under|with|in|on|during)\b|\.|$)/i);
+    const leadingPlaceForDurationMatch = text.match(/^\s*([A-Za-z][A-Za-z\s'-]*?)\s+for\s+(?:(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s*[- ]?(?:days?|weeks?|months?)|the\s+weekend)\b/i);
+    const leadingPlaceTripMatch = text.match(/^\s*([A-Za-z][A-Za-z\s'-]*?)\s+trip\b/i);
+    const leadingPlaceBeforeTimeMatch = text.match(/^\s*([A-Za-z][A-Za-z\s'-]*?)\s+in\s+([A-Za-z]+)/i);
 
     if (roadTripMatch) extractedDest = roadTripMatch[1];
     else if (planTripToMatch) extractedDest = planTripToMatch[1];
     else if (visitMatch) extractedDest = visitMatch[1];
     else if (genericToMatch) extractedDest = genericToMatch[1];
+    else if (leadingPlaceForDurationMatch) extractedDest = leadingPlaceForDurationMatch[1];
+    else if (leadingPlaceTripMatch) extractedDest = leadingPlaceTripMatch[1];
+    else if (leadingPlaceBeforeTimeMatch && isTemporalDestination(leadingPlaceBeforeTimeMatch[2])) {
+      extractedDest = leadingPlaceBeforeTimeMatch[1];
+    }
     else if (genericInMatch) extractedDest = genericInMatch[1];
 
     if (extractedDest) {
+      if (isTemporalDestination(extractedDest)) extractedDest = '';
+      const destinationBeforeTime = extractedDest.match(/^(.+?)\s+in\s+([A-Za-z]+)/i);
+      if (destinationBeforeTime && isTemporalDestination(destinationBeforeTime[2])) {
+        extractedDest = destinationBeforeTime[1];
+      }
       extractedDest = extractedDest
         .replace(/\b(plan|\d+\s*days|days|day|trip|in|to|a|the|people|person|pax|lakh|budget)\b/gi, '')
         .replace(/[\d\.]+/g, '')
         .replace(/,$/g, '')
-        .trim();
-      if (extractedDest.length >= 2) {
+        .trim()
+        .replace(/\s+/g, ' ');
+      if (extractedDest.length >= 2 && !isTemporalDestination(extractedDest)) {
         params.destination = extractedDest.charAt(0).toUpperCase() + extractedDest.slice(1);
       }
     }

@@ -1,4 +1,5 @@
 const ALLOWED_CURRENCIES = new Set(['INR', 'USD', 'EUR']);
+const { isTemporalDestination } = require('../utils/travelTimeWords');
 
 const cleanString = (value) => {
   if (typeof value !== 'string') return null;
@@ -10,7 +11,7 @@ function normalizeLlmParams(params = {}) {
   const normalized = {};
   for (const key of ['destination', 'origin', 'travelMonth']) {
     const value = cleanString(params[key]);
-    if (value) normalized[key] = value;
+    if (value && !(key === 'destination' && isTemporalDestination(value))) normalized[key] = value;
   }
 
   for (const [key, min, max] of [['durationDays', 1, 60], ['travelersCount', 1, 50]]) {
@@ -34,7 +35,9 @@ function normalizeLlmParams(params = {}) {
 }
 
 function mergeAndRecompute(extracted, llmTurn) {
-  const params = { ...extracted.params, ...normalizeLlmParams(llmTurn.params) };
+  const extractedParams = { ...extracted.params };
+  if (isTemporalDestination(extractedParams.destination)) extractedParams.destination = '';
+  const params = { ...extractedParams, ...normalizeLlmParams(llmTurn.params) };
   const missingFields = [];
   if (!params.destination) missingFields.push('destination');
   if (!params.origin) missingFields.push('origin');

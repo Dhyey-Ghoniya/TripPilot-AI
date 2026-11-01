@@ -340,7 +340,12 @@ const TripPilotChat = ({
           const sData = meta?.structuredData;
 
           return (
-            <div key={idx} className={`flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`}>
+            <div
+              key={idx}
+              role="group"
+              aria-label={isUser ? 'Your message' : 'TripPilot response'}
+              className={`flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`}
+            >
               <div
                 className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 font-bold text-xs ${
                   isUser ? 'bg-secondary-600 text-white' : 'bg-slate-900 text-secondary-400 border border-slate-700/80 shadow-sm'
