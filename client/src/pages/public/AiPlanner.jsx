@@ -28,7 +28,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import aiService from '../../services/aiService';
 import tripService from '../../services/tripService';
-import { BrandMark } from '../../components/common/BrandLogo';
+import BrandLogo from '../../components/common/BrandLogo';
 import ActivityPhoto from '../../components/common/ActivityPhoto';
 import { cleanDestinationName } from '../../utils/activityImageResolver';
 import { savePendingTripSession } from '../../utils/pendingTripStorage';
@@ -212,7 +212,7 @@ const AiPlanner = () => {
             {/* Chat Header */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <BrandMark size={32} />
+                <BrandLogo size="sm" to={null} />
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white">TripPilot Agent</h3>
                   <p className="text-[11px] text-emerald-500 font-semibold flex items-center gap-1">

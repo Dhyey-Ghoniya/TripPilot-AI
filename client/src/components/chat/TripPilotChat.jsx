@@ -248,11 +248,11 @@ const TripPilotChat = ({
   }, [autoSendInitialPrompt, initialPrompt, isExecuting]);
 
   return (
-    <div className={`bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-xl shadow-soft border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white max-w-4xl mx-auto text-left space-y-4 ${className}`}>
+    <div className={`${isLanding ? 'bg-transparent p-0 shadow-none border-0' : 'bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-xl shadow-soft border border-slate-200 dark:border-slate-800'} text-slate-900 dark:text-white max-w-4xl mx-auto text-left space-y-4 ${className}`}>
       {/* Workspace Header */}
       {isLanding ? (
         <div className="border-b border-slate-100 pb-4 dark:border-slate-800">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-800 dark:text-teal-300">TripPilot planner</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c53376] dark:text-pink-300">TripPilot planner</p>
           <h2 className="planner-prompt-title mt-2 text-2xl font-bold tracking-tight text-slate-950 dark:text-white">Where would you like to go?</h2>
           <p className="mt-1 text-sm leading-5 text-slate-500 dark:text-slate-400">Start with a destination, a few dates, or a question.</p>
         </div>
@@ -292,7 +292,7 @@ const TripPilotChat = ({
               type="button"
               onClick={() => handleSendMessage(promptText)}
               disabled={isExecuting}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f5f6f2] dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 transition-colors duration-200 flex items-center gap-1 text-left"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#fff8f2] dark:bg-slate-800 hover:bg-[#fff0f5] dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-[#f0dfd8] dark:border-slate-700 transition-colors duration-200 flex items-center gap-1 text-left"
             >
               <span>{promptText}</span>
             </button>
@@ -460,7 +460,7 @@ const TripPilotChat = ({
           e.preventDefault();
           handleSendMessage();
         }}
-        className={`${isLanding ? 'flex flex-col gap-2 border border-slate-200 bg-white p-2 focus-within:border-teal-700/60 dark:border-slate-700 dark:bg-slate-900' : 'flex items-center gap-2 pt-1'}`}
+        className={`${isLanding ? 'flex flex-col gap-2 rounded-lg border border-[#ead8e2] bg-white p-2 focus-within:border-[#ed4c98] dark:border-slate-700 dark:bg-slate-900' : 'flex items-center gap-2 pt-1'}`}
       >
         <textarea
           rows={isLanding ? 2 : 1}
@@ -481,7 +481,7 @@ const TripPilotChat = ({
           size="md"
           icon={Send}
           disabled={isExecuting || !promptInput.trim()}
-          className={`${isLanding ? 'self-end rounded-lg bg-teal-700 px-5 py-2.5 hover:bg-teal-800' : 'px-5 py-3'}`}
+          className={`${isLanding ? 'self-end rounded-lg bg-[#3d2440] px-5 py-2.5 text-white hover:bg-[#5b315e]' : 'px-5 py-3'}`}
         >
           {isLanding ? 'Plan this trip' : 'Send'}
         </Button>

@@ -14,9 +14,9 @@ const Button = ({
   const baseStyles = 'scrapbook-button inline-flex items-center justify-center font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed';
 
   const variants = {
-    primary: 'bg-secondary-300 hover:bg-secondary-400 text-stone-900 focus:ring-secondary-400',
-    secondary: 'bg-accent-300 hover:bg-accent-400 text-stone-900 focus:ring-accent-400',
-    accent: 'bg-[#f8df83] hover:bg-amber-300 text-stone-900 focus:ring-amber-400',
+    primary: 'bg-[#3d2440] hover:bg-[#5b315e] text-white focus:ring-[#ed4c98]',
+    secondary: 'bg-[#fff0f5] hover:bg-[#fce1ec] text-[#382139] focus:ring-[#ed4c98]',
+    accent: 'bg-[#ed4c98] hover:bg-[#d93e83] text-white focus:ring-[#ed4c98]',
     outline: 'border border-slate-300 dark:border-slate-600 bg-transparent text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 focus:ring-slate-400',
     ghost: 'bg-transparent text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:ring-slate-400',
     danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm focus:ring-rose-500',

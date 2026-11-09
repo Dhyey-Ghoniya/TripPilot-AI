@@ -57,6 +57,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        brand: ['Barlow Condensed', 'Inter', 'sans-serif'],
         display: ['Playfair Display', 'Georgia', 'serif'],
         note: ['Caveat', 'cursive'],
         typewriter: ['Special Elite', 'Courier New', 'monospace'],

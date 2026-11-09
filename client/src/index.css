@@ -4,9 +4,9 @@
 
 @layer base {
   :root {
-    --color-primary: 85 74 59;
-    --color-secondary: 242 167 160;
-    --color-accent: 156 201 181;
+    --color-primary: 61 36 64;
+    --color-secondary: 237 76 152;
+    --color-accent: 255 248 242;
   }
 
   html {
@@ -14,22 +14,20 @@
   }
 
   body {
-    @apply min-h-screen flex flex-col bg-[#E9DCC4] text-stone-900 dark:bg-background-dark dark:text-stone-100 transition-colors duration-200;
-    font-family: 'Special Elite', 'Courier New', monospace;
-    background-image: repeating-linear-gradient(12deg, rgba(90, 68, 40, .025) 0 1px, transparent 1px 5px), repeating-linear-gradient(102deg, rgba(255,255,255,.13) 0 1px, transparent 1px 7px);
+    @apply min-h-screen flex flex-col bg-[#fff8f2] text-[#382139] dark:bg-slate-950 dark:text-stone-100 transition-colors duration-200;
+    font-family: 'Inter', system-ui, sans-serif;
   }
 
   h1 {
-    @apply font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-stone-900 dark:text-white;
-    text-shadow: 2px 2px 0 #f2a7a0;
+    @apply font-sans text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#382139] dark:text-white;
   }
 
   h2 {
-    @apply font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 dark:text-white;
+    @apply font-sans text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-[#382139] dark:text-white;
   }
 
   h3 {
-    @apply font-display text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 dark:text-white;
+    @apply font-sans text-xl sm:text-2xl font-semibold tracking-tight text-[#382139] dark:text-white;
   }
 }
 
@@ -38,9 +36,9 @@
     @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-10;
   }
 
-  .scrapbook-bg { background-color: #e9dcc4; background-image: repeating-linear-gradient(0deg,rgba(88,67,43,.035) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 9px); }
-  .scrapbook-button { border: 2px solid #725e45; border-radius: 6px 9px 7px 5px; box-shadow: 3px 3px 0 #9cc9b5; transition: transform 180ms ease,box-shadow 180ms ease; }
-  .scrapbook-button:hover { transform:rotate(-1deg) translateY(-1px); box-shadow:4px 4px 0 #9cc9b5; }
+  .scrapbook-bg { background-color: #fff8f2; }
+  .scrapbook-button { border: 1px solid #3d2440; border-radius: .5rem; box-shadow: none; transition: background-color 180ms ease,color 180ms ease,border-color 180ms ease; }
+  .scrapbook-button:hover { transform: none; box-shadow: none; }
   .scrapbook-paper { background-color: #fffaf1; background-image: repeating-linear-gradient(0deg,rgba(98,74,48,.018) 0 1px,transparent 1px 4px); border: 1px solid #bca987; box-shadow: 3px 4px 0 rgba(92,69,43,.2); }
   .scrapbook-polaroid { position: relative; padding: 6px 6px 12px; background: #fff; border: 1px solid #d7d0c4; box-shadow: 2px 4px 8px rgba(60,45,28,.22); transition: transform 220ms ease; }
   .scrapbook-polaroid:hover { animation: scrapbook-wiggle 420ms ease-in-out; }
@@ -93,17 +91,17 @@
   }
 }
 
-h1, h2, h3, h4, h5, h6, .font-display {
-  font-family: 'Playfair Display', Georgia, serif !important;
+ h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: 'Inter', system-ui, sans-serif !important;
 }
 
 .home-hero-title {
-  font-family: 'Playfair Display', Georgia, serif !important;
-  text-shadow: 3px 3px 0 #f2a7a0;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  text-shadow: none;
 }
 
 .planner-prompt-title {
-  font-family: 'Playfair Display', Georgia, serif !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
 }
 
 .font-scrap-note {
