@@ -22,6 +22,7 @@ import attractionService from '../../services/attractionService';
 import AttractionCard from '../../components/common/AttractionCard';
 import ImageLightboxModal from '../../components/common/ImageLightboxModal';
 import Button from '../../components/ui/Button';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
 
 const AttractionDetails = () => {
   const { slug } = useParams();
@@ -161,7 +162,7 @@ const AttractionDetails = () => {
         {/* Hero Section */}
         <div className="relative rounded-3xl overflow-hidden bg-slate-900 aspect-[16/8] md:aspect-[21/9] shadow-xl">
           <img
-            src={coverImage}
+            src={getProxiedImageUrl(coverImage)}
             alt={name}
             className="w-full h-full object-cover opacity-80"
           />
@@ -259,7 +260,7 @@ const AttractionDetails = () => {
                       }}
                       className="aspect-video rounded-xl overflow-hidden cursor-pointer hover:opacity-95 transition-opacity group relative bg-slate-100 dark:bg-slate-900"
                     >
-                      <img src={img} alt={`${name} ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <img src={getProxiedImageUrl(img)} alt={`${name} ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                     </div>
                   ))}
                 </div>

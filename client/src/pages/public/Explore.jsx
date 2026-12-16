@@ -32,6 +32,8 @@ import exploreService from '../../services/exploreService';
 import useWishlist from '../../hooks/useWishlist';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
+import { ClipMaskReveal, Reveal, StaggerItem, TiltCard } from '../../components/common/MotionPrimitives';
 
 const AI_PROMPT_PRESETS = [
   'Find destinations like my previous trip.',
@@ -116,13 +118,13 @@ const Explore = () => {
       {/* ═══════════════════════════════════════════════════════════════ */}
       {/* HERO EDITORIAL & AI DISCOVERY BAR                               */}
       {/* ═══════════════════════════════════════════════════════════════ */}
-      <div className="relative rounded-xl overflow-hidden bg-slate-950 p-8 sm:p-12 text-white border border-slate-800 space-y-6">
+      <div className="relative rounded-xl overflow-hidden bg-[#101D2C] p-8 sm:p-12 text-white border border-white/10 space-y-6">
         <img
-          src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80"
+          src={getProxiedImageUrl('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80')}
           alt="Travel map and camera on a table"
-          className="absolute inset-0 w-full h-full object-cover opacity-35"
+          className="absolute inset-0 w-full h-full object-cover opacity-30"
         />
-        <div className="absolute inset-0 bg-slate-950/70" />
+        <div className="absolute inset-0 bg-[#101D2C]/75" />
 
         <div className="relative z-10 space-y-4 max-w-3xl">
           <p className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-secondary-900/70 border border-secondary-700/40 text-secondary-200 text-xs font-semibold">
@@ -284,14 +286,16 @@ const Explore = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {recommendedForYou.map((dest) => {
+              {recommendedForYou.map((dest, idx) => {
                 const id = dest._id;
                 return (
-                  <Card key={id} className="group overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 flex flex-col">
+                  <StaggerItem key={id} index={idx}>
+                  <TiltCard className="h-full rounded-xl">
+                  <Card className="group h-full overflow-hidden border border-[#E4E7EB] dark:border-slate-800 hover:border-[#16A6A1]/60 dark:hover:border-[#16A6A1]/60 transition-all duration-300 flex flex-col">
                     {/* Image Header */}
                     <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
                       <img
-                        src={dest.coverImage || dest.images?.[0]}
+                        src={getProxiedImageUrl(dest.coverImage || dest.images?.[0])}
                         alt={dest.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
@@ -346,6 +350,8 @@ const Explore = () => {
                       </div>
                     </div>
                   </Card>
+                  </TiltCard>
+                  </StaggerItem>
                 );
               })}
             </div>
@@ -412,16 +418,16 @@ const Explore = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {travelCollections.map((coll) => (
+              {travelCollections.map((coll, idx) => (
+                <ClipMaskReveal key={coll.id} delay={idx * 70}>
                 <div
-                  key={coll.id}
-                  className="relative rounded-3xl overflow-hidden h-64 group cursor-pointer border border-slate-200 dark:border-slate-800 shadow-xl"
+                  className="relative rounded-2xl overflow-hidden h-64 group cursor-pointer border border-slate-200 dark:border-slate-800 shadow-card"
                   onClick={() => handleRunAiDiscovery(`Show ${coll.title} destinations`)}
                 >
                   <img
-                    src={coll.coverImage}
+                    src={getProxiedImageUrl(coll.coverImage)}
                     alt={coll.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
 
@@ -437,6 +443,7 @@ const Explore = () => {
                     <p className="text-xs text-slate-300 line-clamp-1">{coll.subtitle}</p>
                   </div>
                 </div>
+                </ClipMaskReveal>
               ))}
             </div>
           </div>
@@ -459,7 +466,7 @@ const Explore = () => {
               {popularExperiences.map((exp) => (
                 <Card key={exp.id} className="overflow-hidden border border-slate-200 dark:border-slate-800 space-y-3 flex flex-col justify-between">
                   <div className="relative h-40 overflow-hidden bg-slate-100 dark:bg-slate-800">
-                    <img src={exp.coverImage} alt={exp.title} className="w-full h-full object-cover" />
+                    <img src={getProxiedImageUrl(exp.coverImage)} alt={exp.title} className="w-full h-full object-cover" />
                     <div className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-slate-900/80 text-white text-[10px] font-bold flex items-center gap-1">
                       <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
                       <span>{exp.rating}</span>
@@ -586,7 +593,7 @@ const Explore = () => {
                             size="sm"
                             onClick={() => {
                               setShowAiModal(false);
-                              navigate(`/plan-trip?destination=${encodeURIComponent(dest.name || 'Dubai')}`);
+                              navigate(`/plan-trip?destination=${encodeURIComponent(dest.name || 'Goa')}`);
                             }}
                           >
                             Plan This Trip →

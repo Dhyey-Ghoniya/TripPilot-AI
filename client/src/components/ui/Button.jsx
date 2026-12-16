@@ -1,5 +1,6 @@
 import React from 'react';
 import Spinner from './Spinner';
+import { cn } from '../../utils/cn';
 
 const Button = ({
   children,
@@ -11,33 +12,44 @@ const Button = ({
   className = '',
   ...props
 }) => {
-  const baseStyles = 'scrapbook-button inline-flex items-center justify-center font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed';
+  const baseStyles =
+    'inline-flex items-center justify-center rounded-lg font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B141E] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99]';
 
   const variants = {
-    primary: 'bg-[#3d2440] hover:bg-[#5b315e] text-white focus:ring-[#ed4c98]',
-    secondary: 'bg-[#fff0f5] hover:bg-[#fce1ec] text-[#382139] focus:ring-[#ed4c98]',
-    accent: 'bg-[#ed4c98] hover:bg-[#d93e83] text-white focus:ring-[#ed4c98]',
-    outline: 'border border-slate-300 dark:border-slate-600 bg-transparent text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 focus:ring-slate-400',
-    ghost: 'bg-transparent text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:ring-slate-400',
-    danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm focus:ring-rose-500',
+    primary:
+      'bg-[#16A6A1] hover:bg-[#128B87] text-white shadow-sm focus-visible:ring-[#16A6A1]',
+    navy:
+      'bg-[#101D2C] hover:bg-[#162436] text-white shadow-sm focus-visible:ring-[#16A6A1] dark:bg-[#16A6A1] dark:hover:bg-[#128B87]',
+    teal:
+      'bg-[#16A6A1] hover:bg-[#128B87] text-white shadow-sm focus-visible:ring-[#16A6A1]',
+    secondary:
+      'bg-[#EDF0F3] hover:bg-[#D9DFE6] text-[#202B38] dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-100 focus-visible:ring-[#788493]',
+    accent:
+      'bg-[#FF9F68] hover:bg-[#F58445] text-[#101D2C] shadow-sm focus-visible:ring-[#FF9F68]',
+    outline:
+      'border border-[#E4E7EB] dark:border-slate-700 bg-white dark:bg-[#101D2C] text-[#202B38] dark:text-slate-200 hover:bg-[#F7F8F5] dark:hover:bg-slate-800 focus-visible:ring-[#16A6A1]',
+    ghost:
+      'bg-transparent text-[#788493] dark:text-slate-300 hover:bg-[#EDF0F3] dark:hover:bg-slate-800 hover:text-[#202B38] dark:hover:text-white focus-visible:ring-[#788493]',
+    danger:
+      'bg-rose-600 hover:bg-rose-700 text-white shadow-sm focus-visible:ring-rose-500',
   };
 
   const sizes = {
     sm: 'px-3 py-1.5 text-xs gap-1.5',
     md: 'px-4 py-2.5 text-sm gap-2',
-    lg: 'px-6 py-3 text-base gap-2.5 font-semibold',
+    lg: 'px-6 py-3 text-base gap-2.5',
   };
 
   return (
     <button
-      className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
+      className={cn(baseStyles, variants[variant] || variants.primary, sizes[size] || sizes.md, className)}
       disabled={disabled || isLoading}
       {...props}
     >
       {isLoading ? (
-        <Spinner size="sm" className="mr-2" />
+        <Spinner size="sm" className="mr-1" />
       ) : Icon ? (
-        <Icon className="w-4 h-4" />
+        <Icon className="w-4 h-4 shrink-0" />
       ) : null}
       {children}
     </button>

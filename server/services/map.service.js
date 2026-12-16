@@ -109,11 +109,11 @@ class MapService {
       const titleLower = (act.activity || act.title || '').toLowerCase();
       const categoryLower = (act.category || '').toLowerCase();
       let iconType = 'attraction';
-      let colorHex = '#8b5cf6'; // violet-500
+      let colorHex = '#0d9488'; // teal-600
 
       if (categoryLower.includes('food') || categoryLower.includes('restaurant') || titleLower.includes('restaurant') || titleLower.includes('food') || titleLower.includes('dining')) {
         iconType = 'restaurant';
-        colorHex = '#f97316'; // orange-500
+        colorHex = '#ea580c'; // sunset orange
       }
 
       const itemMarker = {

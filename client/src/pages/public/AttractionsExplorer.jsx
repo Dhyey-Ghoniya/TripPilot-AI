@@ -28,6 +28,7 @@ import Input from '../../components/ui/Input';
 import Badge from '../../components/ui/Badge';
 import Card from '../../components/common/Card';
 import activityService from '../../services/activityService';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
 
 const CATEGORIES = [
   'Sightseeing',
@@ -49,7 +50,7 @@ const CATEGORIES = [
 const AttractionsExplorer = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [destination, setDestination] = useState(searchParams.get('destination') || 'Dubai');
+  const [destination, setDestination] = useState(searchParams.get('destination') || 'Goa');
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'All');
   const [maxPrice, setMaxPrice] = useState(searchParams.get('price') || '');
   const [maxDuration, setMaxDuration] = useState(searchParams.get('duration') || '');
@@ -166,7 +167,7 @@ const AttractionsExplorer = () => {
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <div className="sm:col-span-5">
               <Input
-                placeholder="Search by destination (e.g. Dubai, Goa, Paris)..."
+                placeholder="Search any Indian location (e.g. Goa, Jaipur, Ziro Valley)..."
                 value={destination}
                 onChange={(e) => setDestination(e.target.value)}
                 icon={MapPin}
@@ -281,7 +282,7 @@ const AttractionsExplorer = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <div className="lg:col-span-7 relative h-72 lg:h-auto overflow-hidden group">
                     <img
-                      src={heroSpot.coverImage || heroSpot.images?.[0]}
+                      src={getProxiedImageUrl(heroSpot.coverImage || heroSpot.images?.[0])}
                       alt={heroSpot.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
@@ -360,7 +361,7 @@ const AttractionsExplorer = () => {
                   <Card key={act.id || act.name} className="overflow-hidden hover:shadow-lg transition-all border border-slate-200/80 dark:border-slate-800">
                     <div className="relative h-44 overflow-hidden group">
                       <img
-                        src={act.coverImage || act.images?.[0]}
+                        src={getProxiedImageUrl(act.coverImage || act.images?.[0])}
                         alt={act.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
@@ -406,7 +407,7 @@ const AttractionsExplorer = () => {
                 {remainingSpots.map((act) => (
                   <Card key={act.id || act.name} className="p-4 border border-slate-200/80 dark:border-slate-800 flex gap-4 items-center">
                     <img
-                      src={act.coverImage || act.images?.[0]}
+                      src={getProxiedImageUrl(act.coverImage || act.images?.[0])}
                       alt={act.name}
                       className="w-24 h-24 object-cover rounded-xl shrink-0"
                     />

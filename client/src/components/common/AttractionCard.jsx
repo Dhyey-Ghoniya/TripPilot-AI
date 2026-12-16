@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Star, MapPin, Clock, Tag, Sparkles, Compass } from 'lucide-react';
 import Badge from '../ui/Badge';
+import { TiltCard } from './MotionPrimitives';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
 
 const AttractionCard = ({ attraction }) => {
   const {
@@ -31,13 +33,14 @@ const AttractionCard = ({ attraction }) => {
   };
 
   return (
-    <div className="group relative bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 shadow-soft hover:shadow-card transition-shadow duration-200 flex flex-col h-full">
+    <TiltCard className="h-full rounded-xl">
+    <div className="group relative bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-soft hover:shadow-card transition-shadow duration-300 flex flex-col h-full">
       {/* Cover Image Container */}
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-900">
         <img
-          src={coverImage || 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'}
+          src={getProxiedImageUrl(coverImage || 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80')}
           alt={name}
-          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
+          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
           loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-80" />
@@ -124,6 +127,7 @@ const AttractionCard = ({ attraction }) => {
         </div>
       </div>
     </div>
+    </TiltCard>
   );
 };
 

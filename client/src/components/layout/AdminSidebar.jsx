@@ -40,7 +40,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 lg:z-30 w-64 bg-slate-950 text-slate-300 flex flex-col justify-between p-6 border-r border-slate-800/60 transition-transform duration-300 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 lg:z-30 w-64 bg-[#101D2C] text-slate-300 flex flex-col justify-between p-6 border-r border-white/10 transition-transform duration-300 ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -48,12 +48,12 @@ const AdminSidebar = ({ isOpen, onClose }) => {
           {/* Header */}
           <div className="flex items-center justify-between pb-6 border-b border-slate-800">
             <Link to="/admin" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 font-black shadow-md">
+              <div className="w-9 h-9 rounded-lg bg-[#16A6A1] flex items-center justify-center text-white font-bold shadow-sm">
                 <Shield className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-lg font-black tracking-tight text-white block leading-none">Admin Control</span>
-                <span className="text-[10px] uppercase tracking-widest text-amber-400 font-bold">TripPilot AI</span>
+                <span className="font-display text-base font-bold tracking-tight text-white block leading-none">Admin Console</span>
+                <span className="text-[10px] uppercase tracking-widest text-[#FF9F68] font-semibold">TripPilot AI</span>
               </div>
             </Link>
             <button onClick={onClose} className="lg:hidden p-1 text-slate-400 hover:text-white">
@@ -70,10 +70,10 @@ const AdminSidebar = ({ isOpen, onClose }) => {
                   key={item.path}
                   to={item.path}
                   onClick={onClose}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all ${
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-xs uppercase tracking-wider transition-colors duration-200 ${
                     isActive
-                      ? 'bg-amber-500 text-slate-950 shadow-md font-bold'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                      ? 'bg-[#16A6A1] text-white shadow-sm font-semibold'
+                      : 'text-slate-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <item.icon className="w-4 h-4" />

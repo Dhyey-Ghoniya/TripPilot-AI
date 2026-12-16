@@ -20,6 +20,28 @@ class ImagesController {
       next(error);
     }
   }
+
+  async proxyImage(req, res, next) {
+    try {
+      const { url } = req.query;
+      if (typeof url !== 'string' || !url.trim()) {
+        return ApiResponse.error(res, 'An image URL is required.', 400);
+      }
+
+      const { buffer, contentType } = await imageService.fetchProxiedImage(url.trim());
+      res.set({
+        'Content-Type': contentType,
+        'Cache-Control': 'public, max-age=86400',
+        'Cross-Origin-Resource-Policy': 'cross-origin',
+      });
+      return res.status(200).send(buffer);
+    } catch (error) {
+      if (error.statusCode) {
+        return ApiResponse.error(res, error.message, error.statusCode);
+      }
+      next(error);
+    }
+  }
 }
 
 module.exports = new ImagesController();

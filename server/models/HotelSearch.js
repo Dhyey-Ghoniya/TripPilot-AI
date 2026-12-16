@@ -40,7 +40,7 @@ const HotelSearchSchema = new mongoose.Schema(
         userRating: { type: Number, default: 4.5 },
         reviewsCount: { type: Number, default: 0 },
         pricePerNight: {
-          amount: { type: Number, required: true },
+          amount: { type: Number, default: null },
           currency: { type: String, default: 'INR' },
         },
         totalEstimate: { type: Number },

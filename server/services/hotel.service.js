@@ -2,6 +2,7 @@ const HotelSearch = require('../models/HotelSearch');
 const Trip = require('../models/Trip');
 const Itinerary = require('../models/Itinerary');
 const hotelProviderManager = require('./hotelProviders/HotelProviderManager');
+const destinationResolver = require('./destinationResolver.service');
 const { applyAffiliateTracking, hasActiveAffiliateLinks } = require('./affiliateLinks.service');
 
 class HotelService {
@@ -27,7 +28,26 @@ class HotelService {
    * Search hotels across all 6 provider adapters (Booking, Agoda, MMT, Trip.com, Expedia, Hotels.com).
    */
   async searchHotels(searchParams = {}, userId = null) {
-    const destination = searchParams.destination || 'Dubai';
+    const destination = (searchParams.destination || '').trim();
+    if (!destination) {
+      const err = new Error('Enter an Indian destination to search stays.');
+      err.statusCode = 400;
+      throw err;
+    }
+
+    let resolvedGeo = null;
+    if (!Number.isFinite(searchParams.lat) || !Number.isFinite(searchParams.lng)) {
+      resolvedGeo = await destinationResolver.resolveDestination(destination, { includeResearch: false });
+      if (resolvedGeo?.isInternational || resolvedGeo?.isSpecialDestination || !resolvedGeo?.isResolved) {
+        const err = new Error(
+          resolvedGeo?.message ||
+          `TripPilot AI supports stays within India only. "${destination}" could not be verified as a destination in India.`
+        );
+        err.statusCode = 400;
+        throw err;
+      }
+    }
+
     const checkIn = searchParams.checkIn ? new Date(searchParams.checkIn) : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
     const checkOut = searchParams.checkOut
       ? new Date(searchParams.checkOut)
@@ -37,7 +57,10 @@ class HotelService {
     const nights = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
 
     const formattedParams = {
-      destination,
+      destination: resolvedGeo?.name || destination,
+      state: resolvedGeo?.state || searchParams.state || '',
+      lat: Number.isFinite(searchParams.lat) ? searchParams.lat : resolvedGeo?.latitude,
+      lng: Number.isFinite(searchParams.lng) ? searchParams.lng : resolvedGeo?.longitude,
       checkIn,
       checkOut,
       nights,
@@ -126,8 +149,8 @@ class HotelService {
    * Evaluate Hotel Fit against trip budget, day 1 & day 2 locations, airport, and transport impact.
    */
   getHotelFit(hotel, trip = null, nights = 3) {
-    const hotelLat = hotel.coordinates?.lat || 25.1972;
-    const hotelLng = hotel.coordinates?.lng || 55.2744;
+    const hotelLat = hotel.coordinates?.lat || trip?.destinations?.[0]?.coordinates?.lat || 20.5937;
+    const hotelLng = hotel.coordinates?.lng || trip?.destinations?.[0]?.coordinates?.lng || 78.9629;
 
     // Center of destination or default coordinates
     const centerLat = trip?.destinations?.[0]?.coordinates?.lat;
@@ -298,8 +321,8 @@ class HotelService {
       const targetDay = dayMatch ? Number(dayMatch[1]) : 3;
       const searchRes = await this.searchHotels({ destination, tripId }, userId);
 
-      let targetLat = trip?.destinations?.[0]?.coordinates?.lat || 25.2048;
-      let targetLng = trip?.destinations?.[0]?.coordinates?.lng || 55.2708;
+      let targetLat = trip?.destinations?.[0]?.coordinates?.lat || 20.5937;
+      let targetLng = trip?.destinations?.[0]?.coordinates?.lng || 78.9629;
       let dayTitle = `Day ${targetDay} activities`;
 
       if (trip?.itineraryId?.days) {
@@ -421,10 +444,10 @@ class HotelService {
       });
 
       const topHotel = searchResult.results[0] || {
-        name: `Select ${dest.name} Boutique Hotel`,
-        address: `Central Promenade, ${dest.name}`,
+        name: `Accommodation in ${dest.name} (verify live availability)`,
+        address: `${dest.name}, India`,
         pricePerNight: { amount: targetNightBudget, currency: 'INR' },
-        rating: 4.5,
+        rating: null,
         isIndicativeSuggestion: true,
       };
 

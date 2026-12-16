@@ -56,7 +56,7 @@ class AiExtractorService {
         missingFields: ['destination'],
         lastAskedField: 'destination',
         isReadyToPlan: false,
-        copilotMessage: 'Hi! I can help plan your trip. Which destination would you like to visit?',
+        copilotMessage: 'Hi! I can help plan your trip anywhere across India. Which Indian destination would you like to visit?',
       };
     }
 
@@ -96,7 +96,7 @@ class AiExtractorService {
         missingFields: ['destination'],
         lastAskedField: 'destination',
         isReadyToPlan: false,
-        copilotMessage: 'Sure, let\'s start fresh! Where would you like to travel next?',
+        copilotMessage: 'Sure, let\'s start fresh! Where in India would you like to travel next?',
       };
     }
 
@@ -398,26 +398,25 @@ class AiExtractorService {
 
       copilotMessage = `Great. I'll plan a ${params.durationDays}-day ${params.destination} trip${originStr}${paxStr}${monthStr}${budgetStr}. I'll organize the route, itinerary, transportation, accommodation options, and estimated expenses.`;
     } else {
-      // Step-by-step missing field questions
       if (!params.destination) {
         nextAskedField = 'destination';
-        copilotMessage = 'Hi! Where would you like to travel?';
+        copilotMessage = 'Hi! Which destination in India would you like to explore?';
       } else if (!params.origin) {
         nextAskedField = 'origin';
-        copilotMessage = `Wonderful! Where will you be travelling from?`;
+        copilotMessage = `Great choice! Which Indian city will you be travelling from?`;
       } else if (!params.durationDays) {
         nextAskedField = 'duration';
         copilotMessage = `How many days would you like to spend in ${params.destination}?`;
       } else if (!params.travelMonth && !params.travelDates) {
         nextAskedField = 'dates';
-        copilotMessage = 'Do you have any travel dates in mind?';
+        copilotMessage = 'Do you have preferred travel dates or a month in mind?';
       } else if (!params.budget && !params.travelersCount) {
         nextAskedField = 'budget';
-        copilotMessage = 'No problem. Would you like to set a budget, or should I suggest one?';
+        copilotMessage = 'Would you like to set a budget in ₹ (INR), or should I estimate one for your group?';
       } else {
         isReadyToPlan = true;
         const budgetStr = params.budget ? `, targeting ₹${params.budget.toLocaleString('en-IN')}` : '';
-        copilotMessage = `Great. I'll plan a ${params.durationDays}-day ${params.destination} trip from ${params.origin || 'Ahmedabad'}${budgetStr}. I'll organize the route, itinerary, transportation, accommodation options, and estimated expenses.`;
+        copilotMessage = `Great. I'll plan a ${params.durationDays}-day ${params.destination} trip from ${params.origin || 'Ahmedabad'}${budgetStr}. I'll organize the route, day-wise itinerary, transport options, accommodation listings, nearby dining, and estimated INR expenses.`;
       }
     }
 

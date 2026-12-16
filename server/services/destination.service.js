@@ -1,4 +1,5 @@
 const Destination = require('../models/Destination');
+const destinationResolver = require('./destinationResolver.service');
 
 class DestinationService {
   async getDestinations(query = {}, isAdmin = false) {
@@ -8,9 +9,10 @@ class DestinationService {
 
     const filter = {};
 
-    // For non-admin public requests, only return active destinations
+    // For non-admin public requests, enforce India-only active destinations
     if (!isAdmin) {
       filter.isActive = true;
+      filter.country = /^india$/i;
     } else if (query.isActive !== undefined) {
       filter.isActive = query.isActive === 'true';
     }
@@ -116,6 +118,11 @@ class DestinationService {
   }
 
   async createDestination(data, userId) {
+    if (data.country && !/^india$/i.test(String(data.country).trim())) {
+      const err = new Error('TripPilot AI supports destinations within India only.');
+      err.statusCode = 400;
+      throw err;
+    }
     const slug = data.slug || Destination.generateSlug(data.name);
 
     // Check slug uniqueness
@@ -128,12 +135,18 @@ class DestinationService {
 
     const destination = new Destination({
       ...data,
+      country: 'India',
+      currency: 'INR',
       slug,
       createdBy: userId,
     });
 
     await destination.save();
     return destination;
+  }
+
+  async resolveAndResearchDestination(query) {
+    return destinationResolver.resolveDestination(query, { includeResearch: true });
   }
 
   async updateDestination(id, data) {

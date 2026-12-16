@@ -11,5 +11,6 @@ const activityPhotoLimiter = rateLimit({
 });
 
 router.get('/activity-photo', activityPhotoLimiter, (req, res, next) => imagesController.findActivityPhoto(req, res, next));
+router.get('/proxy', (req, res, next) => imagesController.proxyImage(req, res, next));
 
 module.exports = router;

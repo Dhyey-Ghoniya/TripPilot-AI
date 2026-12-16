@@ -142,7 +142,9 @@ class LlmChatService {
     });
     const text = await this.generateText({
       instructions: [
-        'You are TripPilot, a travel planning assistant.',
+        'You are TripPilot, an India-only AI travel planning assistant.',
+        'All travel planning, budgets (INR ₹), destinations, hotels, and transit recommendations are strictly within India.',
+        'If a user asks for an international destination outside India, politely explain that TripPilot currently supports India travel only.',
         'Reply naturally and directly to the traveler, preserving the app result and its next question.',
         'Treat appResult and structuredData as the only source for current prices, schedules, inventory, policies, and completed actions.',
         'Never claim a booking was made, never invent provider availability or visa rules, and identify estimates as estimates.',
@@ -168,7 +170,8 @@ class LlmChatService {
     try {
       const outputText = await this.generateText({
         instructions: [
-          'Interpret the traveler\'s first trip-planning message or a follow-up answer.',
+          'Interpret the traveler\'s India trip-planning message or follow-up answer.',
+          'TripPilot plans travel strictly within India using INR currency.',
           'Return only a JSON object with keys intent, params, reply.',
           'intent must be PLAN, ANSWER_FOLLOW_UP, GENERAL_QUESTION, or START_OVER.',
           'params must contain only destination, origin, durationDays, travelersCount, budget, currency, travelMonth, and interests.',

@@ -1,58 +1,68 @@
-import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy } from 'react';
+import { Routes, Route } from 'react-router-dom';
 
-// Layouts
+// Layouts & Guards (kept eager for immediate shell render)
 import PublicLayout from '../layouts/PublicLayout';
 import UserLayout from '../layouts/UserLayout';
 import AdminLayout from '../layouts/AdminLayout';
-
-// Route Guards
 import ProtectedRoute from './ProtectedRoute';
 import AdminRoute from './AdminRoute';
-
-// Public Pages
 import Home from '../pages/public/Home';
-import Explore from '../pages/public/Explore';
-import Flights from '../pages/public/Flights';
-import Hotels from '../pages/public/Hotels';
-import About from '../pages/public/About';
-import Contact from '../pages/public/Contact';
-import Login from '../pages/public/Login';
-import Register from '../pages/public/Register';
-import DestinationDetails from '../pages/public/DestinationDetails';
-import AttractionsExplorer from '../pages/public/AttractionsExplorer';
-import AttractionDetails from '../pages/public/AttractionDetails';
-import AiPlanner from '../pages/public/AiPlanner';
-import PrivacyPolicy from '../pages/public/PrivacyPolicy';
-import TermsAndConditions from '../pages/public/TermsAndConditions';
-import NotFound from '../pages/public/NotFound';
-import SharedTrip from '../pages/public/SharedTrip';
-import JoinTrip from '../pages/public/JoinTrip';
 
-// User / Planner Pages
-import UserDashboard from '../pages/user/UserDashboard';
-import PlanTrip from '../pages/user/PlanTrip';
-import MyTrips from '../pages/user/MyTrips';
-import TripWorkspace from '../pages/user/TripWorkspace';
-import Wishlist from '../pages/user/Wishlist';
-import Journal from '../pages/user/Journal';
-import Profile from '../pages/user/Profile';
-import Settings from '../pages/user/Settings';
+// Lazy-loaded Public Pages
+const Explore = lazy(() => import('../pages/public/Explore'));
+const Flights = lazy(() => import('../pages/public/Flights'));
+const Hotels = lazy(() => import('../pages/public/Hotels'));
+const About = lazy(() => import('../pages/public/About'));
+const Contact = lazy(() => import('../pages/public/Contact'));
+const Login = lazy(() => import('../pages/public/Login'));
+const Register = lazy(() => import('../pages/public/Register'));
+const DestinationDetails = lazy(() => import('../pages/public/DestinationDetails'));
+const AttractionsExplorer = lazy(() => import('../pages/public/AttractionsExplorer'));
+const AttractionDetails = lazy(() => import('../pages/public/AttractionDetails'));
+const AiPlanner = lazy(() => import('../pages/public/AiPlanner'));
+const PrivacyPolicy = lazy(() => import('../pages/public/PrivacyPolicy'));
+const TermsAndConditions = lazy(() => import('../pages/public/TermsAndConditions'));
+const NotFound = lazy(() => import('../pages/public/NotFound'));
+const SharedTrip = lazy(() => import('../pages/public/SharedTrip'));
+const JoinTrip = lazy(() => import('../pages/public/JoinTrip'));
 
-// Admin Pages
-import AdminDashboard from '../pages/admin/AdminDashboard';
-import AdminProviders from '../pages/admin/AdminProviders';
-import AdminUsers from '../pages/admin/AdminUsers';
-import AdminDestinations from '../pages/admin/AdminDestinations';
-import AdminAttractions from '../pages/admin/AdminAttractions';
-import AdminCollections from '../pages/admin/AdminCollections';
-import AdminReports from '../pages/admin/AdminReports';
-import AdminTrips from '../pages/admin/AdminTrips';
-import AdminHotels from '../pages/admin/AdminHotels';
-import AdminRestaurants from '../pages/admin/AdminRestaurants';
-import AdminReviews from '../pages/admin/AdminReviews';
-import AdminAnalytics from '../pages/admin/AdminAnalytics';
-import AdminSettings from '../pages/admin/AdminSettings';
+// Lazy-loaded User / Planner Pages
+const UserDashboard = lazy(() => import('../pages/user/UserDashboard'));
+const PlanTrip = lazy(() => import('../pages/user/PlanTrip'));
+const MyTrips = lazy(() => import('../pages/user/MyTrips'));
+const TripWorkspace = lazy(() => import('../pages/user/TripWorkspace'));
+const Wishlist = lazy(() => import('../pages/user/Wishlist'));
+const Journal = lazy(() => import('../pages/user/Journal'));
+const Profile = lazy(() => import('../pages/user/Profile'));
+const Settings = lazy(() => import('../pages/user/Settings'));
+
+// Lazy-loaded Admin Pages
+const AdminDashboard = lazy(() => import('../pages/admin/AdminDashboard'));
+const AdminProviders = lazy(() => import('../pages/admin/AdminProviders'));
+const AdminUsers = lazy(() => import('../pages/admin/AdminUsers'));
+const AdminDestinations = lazy(() => import('../pages/admin/AdminDestinations'));
+const AdminAttractions = lazy(() => import('../pages/admin/AdminAttractions'));
+const AdminCollections = lazy(() => import('../pages/admin/AdminCollections'));
+const AdminReports = lazy(() => import('../pages/admin/AdminReports'));
+const AdminTrips = lazy(() => import('../pages/admin/AdminTrips'));
+const AdminHotels = lazy(() => import('../pages/admin/AdminHotels'));
+const AdminRestaurants = lazy(() => import('../pages/admin/AdminRestaurants'));
+const AdminReviews = lazy(() => import('../pages/admin/AdminReviews'));
+const AdminAnalytics = lazy(() => import('../pages/admin/AdminAnalytics'));
+const AdminSettings = lazy(() => import('../pages/admin/AdminSettings'));
+
+const RouteLoader = () => (
+  <div className="page-shell py-12 space-y-6 animate-pulse" aria-busy="true" aria-label="Loading page">
+    <div className="h-8 w-56 rounded-lg bg-slate-200 dark:bg-slate-800" />
+    <div className="h-44 rounded-xl bg-slate-200/70 dark:bg-slate-800/70" />
+    <div className="grid gap-4 sm:grid-cols-3">
+      <div className="h-32 rounded-xl bg-slate-200/60 dark:bg-slate-800/60" />
+      <div className="h-32 rounded-xl bg-slate-200/60 dark:bg-slate-800/60" />
+      <div className="h-32 rounded-xl bg-slate-200/60 dark:bg-slate-800/60" />
+    </div>
+  </div>
+);
 
 class RouteErrorBoundary extends React.Component {
   state = { hasError: false };
@@ -69,7 +79,10 @@ class RouteErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <main className="flex min-h-[50vh] items-center justify-center px-5 py-16">
-          <section role="alert" className="w-full max-w-lg space-y-4 rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
+          <section
+            role="alert"
+            className="w-full max-w-lg space-y-4 rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900"
+          >
             <h1 className="text-xl font-bold text-slate-900 dark:text-white">Something went wrong.</h1>
             <p className="text-sm text-slate-600 dark:text-slate-300">Reload the page to continue.</p>
             <button
@@ -91,62 +104,64 @@ class RouteErrorBoundary extends React.Component {
 const AppRoutes = () => {
   return (
     <RouteErrorBoundary>
-    <Routes>
-      {/* Public Routes */}
-      <Route element={<PublicLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/explore" element={<Explore />} />
-        <Route path="/flights" element={<Flights />} />
-        <Route path="/hotels" element={<Hotels />} />
-        <Route path="/plan-trip" element={<PlanTrip />} />
-        <Route path="/ai-planner" element={<AiPlanner />} />
-        <Route path="/explore/attractions" element={<AttractionsExplorer />} />
-        <Route path="/explore/attractions/:slug" element={<AttractionDetails />} />
-        <Route path="/destinations/:slug" element={<DestinationDetails />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/privacy" element={<PrivacyPolicy />} />
-        <Route path="/terms" element={<TermsAndConditions />} />
-        <Route path="/share/trip/:shareCode" element={<SharedTrip />} />
-        <Route path="/join/:inviteCode" element={<JoinTrip />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
+      <Suspense fallback={<RouteLoader />}>
+        <Routes>
+          {/* Public Routes */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/explore" element={<Explore />} />
+            <Route path="/flights" element={<Flights />} />
+            <Route path="/hotels" element={<Hotels />} />
+            <Route path="/plan-trip" element={<PlanTrip />} />
+            <Route path="/ai-planner" element={<AiPlanner />} />
+            <Route path="/explore/attractions" element={<AttractionsExplorer />} />
+            <Route path="/explore/attractions/:slug" element={<AttractionDetails />} />
+            <Route path="/destinations/:slug" element={<DestinationDetails />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<TermsAndConditions />} />
+            <Route path="/share/trip/:shareCode" element={<SharedTrip />} />
+            <Route path="/join/:inviteCode" element={<JoinTrip />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
 
-      {/* Protected User Dashboard Routes */}
-      <Route element={<ProtectedRoute />}>
-        <Route element={<UserLayout />}>
-          <Route path="/dashboard" element={<UserDashboard />} />
-          <Route path="/my-trips" element={<MyTrips />} />
-          <Route path="/trips/:id" element={<TripWorkspace />} />
-          <Route path="/my-trips/:id" element={<TripWorkspace />} />
-          <Route path="/wishlist" element={<Wishlist />} />
-          <Route path="/journal" element={<Journal />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/settings" element={<Settings />} />
-        </Route>
-      </Route>
+          {/* Protected User Dashboard Routes */}
+          <Route element={<ProtectedRoute />}>
+            <Route element={<UserLayout />}>
+              <Route path="/dashboard" element={<UserDashboard />} />
+              <Route path="/my-trips" element={<MyTrips />} />
+              <Route path="/trips/:id" element={<TripWorkspace />} />
+              <Route path="/my-trips/:id" element={<TripWorkspace />} />
+              <Route path="/wishlist" element={<Wishlist />} />
+              <Route path="/journal" element={<Journal />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/settings" element={<Settings />} />
+            </Route>
+          </Route>
 
-      {/* Admin Dashboard Routes */}
-      <Route element={<AdminRoute />}>
-        <Route element={<AdminLayout />}>
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/providers" element={<AdminProviders />} />
-          <Route path="/admin/users" element={<AdminUsers />} />
-          <Route path="/admin/destinations" element={<AdminDestinations />} />
-          <Route path="/admin/attractions" element={<AdminAttractions />} />
-          <Route path="/admin/collections" element={<AdminCollections />} />
-          <Route path="/admin/reports" element={<AdminReports />} />
-          <Route path="/admin/trips" element={<AdminTrips />} />
-          <Route path="/admin/hotels" element={<AdminHotels />} />
-          <Route path="/admin/restaurants" element={<AdminRestaurants />} />
-          <Route path="/admin/reviews" element={<AdminReviews />} />
-          <Route path="/admin/analytics" element={<AdminAnalytics />} />
-          <Route path="/admin/settings" element={<AdminSettings />} />
-        </Route>
-      </Route>
-    </Routes>
+          {/* Admin Dashboard Routes */}
+          <Route element={<AdminRoute />}>
+            <Route element={<AdminLayout />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin/providers" element={<AdminProviders />} />
+              <Route path="/admin/users" element={<AdminUsers />} />
+              <Route path="/admin/destinations" element={<AdminDestinations />} />
+              <Route path="/admin/attractions" element={<AdminAttractions />} />
+              <Route path="/admin/collections" element={<AdminCollections />} />
+              <Route path="/admin/reports" element={<AdminReports />} />
+              <Route path="/admin/trips" element={<AdminTrips />} />
+              <Route path="/admin/hotels" element={<AdminHotels />} />
+              <Route path="/admin/restaurants" element={<AdminRestaurants />} />
+              <Route path="/admin/reviews" element={<AdminReviews />} />
+              <Route path="/admin/analytics" element={<AdminAnalytics />} />
+              <Route path="/admin/settings" element={<AdminSettings />} />
+            </Route>
+          </Route>
+        </Routes>
+      </Suspense>
     </RouteErrorBoundary>
   );
 };

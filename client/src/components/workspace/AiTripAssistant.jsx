@@ -18,6 +18,7 @@ import {
   X,
   Plane,
   Building2,
+  Star,
 } from 'lucide-react';
 import Card from '../common/Card';
 import FlightHandoffCard from '../common/FlightHandoffCard';
@@ -25,15 +26,15 @@ import Button from '../ui/Button';
 import affiliateLinksService from '../../services/affiliateLinksService';
 
 const COMMAND_PRESETS = [
-  'Make it cheaper',
-  'Add Kyoto',
-  'Add 2 days',
-  'Find hotel near my Day 3 activities',
-  'Find rooftop restaurants',
-  'Plan a road trip from Mumbai to Goa',
+  'Optimize trip under ₹40,000',
+  'Add Dudhsagar Falls to Day 5',
+  'Make Day 3 less crowded',
+  'Replace my hotel',
+  'Find a cheaper hotel',
+  'Suggest vegetarian restaurants',
+  'Change departure city to Mumbai',
+  'Add 1 day to my trip',
   'Give me a booking checklist',
-  'Travel requirements',
-  'Packing list',
 ];
 
 const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
@@ -43,7 +44,7 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
   const [chatLog, setChatLog] = useState([
     {
       sender: 'assistant',
-      text: 'Hello! I am your TripPilot AI Travel Agent. Tell me what changes or research you want to execute on your trip.',
+      text: 'Hello! I am your TripPilot India Travel Agent. Ask me to add Indian spots to any day, replace stays, find nearby vegetarian restaurants, change your departure city, or rebalance your ₹ budget.',
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -141,11 +142,10 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
               className={`flex items-start gap-2 ${isUser ? 'flex-row-reverse' : ''}`}
             >
               <div
-                className={`p-3.5 rounded-2xl max-w-[90%] leading-relaxed ${
-                  isUser
+                className={`p-3.5 rounded-2xl max-w-[90%] leading-relaxed ${isUser
                     ? 'bg-secondary-600 text-white rounded-tr-none shadow-sm'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-tl-none border border-slate-200/50 dark:border-slate-700/50 shadow-sm'
-                }`}
+                  }`}
               >
                 <div className="whitespace-pre-wrap">{msg.text}</div>
 
@@ -159,30 +159,47 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Neighborhood Hotel Fit Score</p>
                     {sData.hotels.slice(0, 3).map((hotel, idx) => (
                       <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 rounded-xl flex flex-col gap-2 shadow-sm">
-                        <div className="flex justify-between items-start">
+                        <div className="flex justify-between items-start gap-2">
                           <div>
                             <span className="font-bold text-[12px] text-slate-900 dark:text-white flex items-center gap-1.5">
                               <Building2 className="w-3.5 h-3.5 text-secondary-500" />
                               {hotel.name}
                             </span>
-                            <span className="text-[10px] text-slate-500">{hotel.neighborhood || hotel.address || 'Central Corridor'}</span>
+                            <span className="text-[10px] text-slate-500">{hotel.neighborhood || hotel.address || 'India Directory'}</span>
                           </div>
                           <div className="flex flex-col items-end">
-                            <span className="font-black text-emerald-600 dark:text-emerald-400 text-xs">₹{(hotel.pricePerNight?.amount || hotel.pricePerNight || 4500).toLocaleString()} / night</span>
+                            <span className="font-black text-emerald-600 dark:text-emerald-400 text-xs">
+                              {hotel.pricePerNight?.amount
+                                ? `~₹${Number(hotel.pricePerNight.amount).toLocaleString('en-IN')}/night`
+                                : hotel.pricePerNight > 0
+                                  ? `~₹${Number(hotel.pricePerNight).toLocaleString('en-IN')}/night`
+                                  : 'Check live rate'}
+                            </span>
                             {hotel.hotelFit?.fitScore && (
                               <span className="text-[9px] text-blue-600 font-bold border border-blue-200 bg-blue-50 px-1.5 py-0.5 rounded mt-0.5">Fit Score: {hotel.hotelFit.fitScore}</span>
                             )}
                           </div>
                         </div>
                         <div className="flex justify-between items-center text-[10px] text-slate-500 pt-1 border-t border-slate-100 dark:border-slate-800">
-                          <span>⭐ {hotel.rating || '4.8'} / 5 Rating</span>
-                          <button
-                            type="button"
-                            onClick={() => setHandoffModalItem({ type: 'Hotel', title: hotel.name, provider: hotel.providerName || 'Booking.com / Agoda', price: `₹${(hotel.pricePerNight?.amount || hotel.pricePerNight || 4500).toLocaleString()} / night` })}
-                            className="text-secondary-600 dark:text-secondary-400 font-bold hover:underline flex items-center gap-1"
-                          >
-                            <span>Book / Provider Handoff</span> <ExternalLink className="w-3 h-3" />
-                          </button>
+                          <span>{hotel.rating ? `Rating ${hotel.rating}/5` : hotel.providerName || 'Directory listing'}</span>
+                          {hotel.bookingUrl ? (
+                            <a
+                              href={hotel.bookingUrl}
+                              target="_blank"
+                              rel="noopener noreferrer sponsored"
+                              className="text-secondary-600 dark:text-secondary-400 font-bold hover:underline flex items-center gap-1"
+                            >
+                              <span>Compare Rates</span> <ExternalLink className="w-3 h-3" />
+                            </a>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setHandoffModalItem({ type: 'Hotel', title: hotel.name, provider: hotel.providerName || 'Booking.com', price: 'Check live tariff in INR' })}
+                              className="text-secondary-600 dark:text-secondary-400 font-bold hover:underline flex items-center gap-1"
+                            >
+                              <span>Provider Handoff</span> <ExternalLink className="w-3 h-3" />
+                            </button>
+                          )}
                         </div>
                       </div>
                     ))}
@@ -193,16 +210,40 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
                 {sData?.restaurants?.length > 0 && (
                   <div className="mt-3 space-y-2 w-full">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
-                      <Utensils className="w-3 h-3 text-amber-500" /> Curated Dining Options
+                      <Utensils className="w-3 h-3 text-amber-500" /> Nearby Indian Restaurants
                     </p>
-                    {sData.restaurants.map((rest, idx) => (
-                      <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2.5 rounded-xl flex flex-col gap-1 shadow-sm">
-                        <div className="flex justify-between items-center">
-                          <span className="font-bold text-[11px] text-slate-900 dark:text-white">🍽️ {rest.name}</span>
-                          <span className="font-bold text-amber-600 text-[10px]">⭐ {rest.rating}</span>
+                    {sData.restaurants.slice(0, 5).map((rest, idx) => (
+                      <div key={rest.restaurantId || idx} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2.5 rounded-xl flex items-center justify-between gap-2.5 shadow-sm">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          {rest.imageUrl && (
+                            <img
+                              src={rest.imageUrl.startsWith('/api/') ? rest.imageUrl : `/api/images/proxy?url=${encodeURIComponent(rest.imageUrl)}`}
+                              alt={rest.name}
+                              className="h-11 w-11 rounded-lg object-cover shrink-0"
+                            />
+                          )}
+                          <div className="min-w-0">
+                            <span className="font-bold text-[11px] text-slate-900 dark:text-white flex items-center gap-1 truncate">
+                              {rest.name}
+                            </span>
+                            <p className="text-[10px] text-slate-500 truncate">
+                              {rest.cuisine}{rest.vegetarianFriendly ? ' · Vegetarian' : ''}{rest.distanceKm !== null && rest.distanceKm !== undefined ? ` · ${rest.distanceKm} km` : ''}
+                            </p>
+                            {rest.priceRange && <p className="text-[9px] text-slate-400 truncate">{rest.priceRange}</p>}
+                          </div>
                         </div>
-                        <p className="text-[10px] text-slate-500">{rest.cuisine} · {rest.neighborhood}</p>
-                        <p className="text-[9px] text-slate-400">{rest.highlights}</p>
+                        <div className="flex flex-col items-end shrink-0">
+                          {rest.rating && (
+                            <span className="font-bold text-amber-600 text-[10px] inline-flex items-center gap-0.5">
+                              <Star className="w-3 h-3 fill-amber-500 text-amber-500" /> {rest.rating}
+                            </span>
+                          )}
+                          {rest.mapUrl && (
+                            <a href={rest.mapUrl} target="_blank" rel="noreferrer" className="text-[10px] font-semibold text-[#16A6A1] hover:underline">
+                              Map
+                            </a>
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -248,8 +289,8 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
                 {/* 6. TRAVEL REQUIREMENTS */}
                 {sData?.travelRequirements && (
                   <div className="mt-3 space-y-2 w-full bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[10px] text-slate-700 dark:text-slate-300">
-                    <p className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1">
-                      🛂 Entry & Requirement Summary
+                    <p className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-teal-600" /> Entry & Requirement Summary
                     </p>
                     <p><b>Visa:</b> {sData.travelRequirements.visa}</p>
                     <p><b>Passport:</b> {sData.travelRequirements.passportValidity}</p>
@@ -261,8 +302,8 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
                 {/* 7. PACKING LIST */}
                 {sData?.packingList?.length > 0 && (
                   <div className="mt-3 space-y-2 w-full bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[10px]">
-                    <p className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1">
-                      🧳 Trip Packing Blueprint
+                    <p className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <Package className="w-3.5 h-3.5 text-teal-600" /> Trip Packing Blueprint
                     </p>
                     {sData.packingList.map((cat, idx) => (
                       <div key={idx} className="space-y-1">

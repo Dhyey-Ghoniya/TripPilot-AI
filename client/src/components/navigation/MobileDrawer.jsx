@@ -14,12 +14,12 @@ const MobileDrawer = ({ isOpen, onClose, links = [], isAuthenticated, user, logo
     <div className="fixed inset-0 z-50 md:hidden overflow-hidden">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-[#101D2C]/65 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 
       {/* Drawer */}
-      <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-white dark:bg-slate-900 p-6 shadow-2xl flex flex-col justify-between border-l border-slate-100 dark:border-slate-800 transition-transform">
+      <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-white dark:bg-[#101D2C] p-6 shadow-modal flex flex-col justify-between border-l border-[#E4E7EB] dark:border-slate-800 transition-transform">
         <div>
           {/* Header */}
           <div className="flex items-center justify-between pb-6 border-b border-slate-100 dark:border-slate-800">
@@ -58,8 +58,8 @@ const MobileDrawer = ({ isOpen, onClose, links = [], isAuthenticated, user, logo
                   onClick={onClose}
                   className={`px-4 py-3 rounded-lg font-medium text-sm transition-colors duration-200 flex items-center gap-3 ${
                     isActive
-                      ? 'bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white font-semibold'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      ? 'bg-[#16A6A1]/10 text-[#128B87] dark:bg-[#16A6A1]/20 dark:text-[#76D1CE] font-semibold'
+                      : 'text-[#202B38] dark:text-slate-300 hover:bg-[#F7F8F5] dark:hover:bg-slate-800'
                   }`}
                 >
                   {link.label}
@@ -70,16 +70,23 @@ const MobileDrawer = ({ isOpen, onClose, links = [], isAuthenticated, user, logo
             {isAuthenticated && (
               <>
                 <Link
+                  to="/dashboard"
+                  onClick={onClose}
+                  className="px-4 py-3 rounded-lg font-medium text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3"
+                >
+                  <LayoutDashboard className="w-4 h-4" /> Dashboard
+                </Link>
+                <Link
                   to="/profile"
                   onClick={onClose}
-                  className="px-4 py-3 rounded-xl font-medium text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3"
+                  className="px-4 py-3 rounded-lg font-medium text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3"
                 >
                   <User className="w-4 h-4" /> My Profile
                 </Link>
                 <Link
                   to="/settings"
                   onClick={onClose}
-                  className="px-4 py-3 rounded-xl font-medium text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3"
+                  className="px-4 py-3 rounded-lg font-medium text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3"
                 >
                   <Settings className="w-4 h-4" /> Settings
                 </Link>

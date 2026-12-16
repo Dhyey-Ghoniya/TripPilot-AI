@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import authService from '../services/authService';
 import userPreferenceService from '../services/userPreferenceService';
 
@@ -135,19 +135,22 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const value = {
-    user,
-    isAuthenticated: Boolean(user),
-    isAdmin: user?.role === 'ADMIN',
-    isLoading,
-    login,
-    register,
-    logout,
-    updateProfile,
-    updateTravelPreferences,
-    changePassword,
-    refreshUser,
-  };
+  const value = useMemo(
+    () => ({
+      user,
+      isAuthenticated: Boolean(user),
+      isAdmin: user?.role === 'ADMIN',
+      isLoading,
+      login,
+      register,
+      logout,
+      updateProfile,
+      updateTravelPreferences,
+      changePassword,
+      refreshUser,
+    }),
+    [user, isLoading, refreshUser]
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

@@ -6,9 +6,10 @@ import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
 import Select from '../../components/ui/Select';
 import hotelService from '../../services/hotelService';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
 
 const Hotels = () => {
-  const [destination, setDestination] = useState('Dubai');
+  const [destination, setDestination] = useState('Goa');
   const [propertyType, setPropertyType] = useState('all');
   const [loading, setLoading] = useState(false);
   const [hotels, setHotels] = useState([]);
@@ -44,16 +45,16 @@ const Hotels = () => {
     <div className="page-shell space-y-8 pb-16 pt-8">
       <section className="scrapbook-paper rounded-xl px-4 py-10 text-stone-900 sm:px-8">
         <div className="mx-auto max-w-5xl space-y-4 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary-700">Hotels and stays</p>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-stone-900 sm:text-5xl">Find places to stay</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary-700">India Stays & Accommodation</p>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-stone-900 sm:text-5xl">Find places to stay across India</h1>
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-stone-700 sm:text-base">
-            Browse real hotel names and mapped locations from OpenStreetMap. Matching, licensed photos are shown when available. Rates and room availability need a booking provider.
+            Browse real Indian hotels, resorts, guest houses, and homestays from OpenStreetMap (and Google Places when configured), with matched photos and booking links.
           </p>
 
           <div className="mx-auto mt-6 grid max-w-4xl gap-4 rounded-xl border border-[#bca987] bg-[#fffaf1] p-5 text-left text-stone-900 shadow-card sm:grid-cols-[1fr_1fr_auto] sm:items-end sm:p-7">
             <Input
-              label="Destination"
-              placeholder="e.g. Dubai, Goa, Paris"
+              label="Indian Destination"
+              placeholder="e.g. Goa, Jaipur, Tirthan Valley, Udaipur"
               icon={MapPin}
               value={destination}
               onChange={(event) => setDestination(event.target.value)}
@@ -112,7 +113,7 @@ const Hotels = () => {
               <Card key={hotel.hotelId} className="overflow-hidden border border-slate-200/80 transition-shadow hover:shadow-xl dark:border-slate-800">
                 <div className="relative h-56 bg-[#efe7dc] dark:bg-slate-800">
                   {hotel.coverImage ? (
-                    <img src={hotel.coverImage} alt={`${hotel.name}, ${hotel.address}`} className="h-full w-full object-cover" loading="lazy" />
+                    <img src={getProxiedImageUrl(hotel.coverImage)} alt={`${hotel.name}, ${hotel.address}`} className="h-full w-full object-cover" loading="lazy" />
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center text-slate-500 dark:text-slate-400">
                       <Building2 className="h-8 w-8" aria-hidden="true" />
@@ -134,20 +135,40 @@ const Hotels = () => {
                       <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-secondary-600" />
                       {hotel.address || destination}
                     </p>
-                    <p className="mt-2 text-xs capitalize text-slate-500 dark:text-slate-400">{hotel.accommodationType?.replace(/_/g, ' ')}{hotel.neighborhood ? ` · ${hotel.neighborhood}` : ''}</p>
+                    <p className="mt-2 text-xs capitalize text-slate-500 dark:text-slate-400">
+                      {hotel.accommodationType?.replace(/_/g, ' ')}
+                      {hotel.neighborhood ? ` · ${hotel.neighborhood}` : ''}
+                      {hotel.distanceFromCenterKm !== null && hotel.distanceFromCenterKm !== undefined ? ` · ${hotel.distanceFromCenterKm} km from center` : ''}
+                      {hotel.rating ? ` · Rating ${hotel.rating}${hotel.reviewsCount ? ` (${hotel.reviewsCount} reviews)` : ''}` : ''}
+                    </p>
+                    {Array.isArray(hotel.amenities) && hotel.amenities.length > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {hotel.amenities.slice(0, 5).map((am) => (
+                          <span key={am} className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                            {am}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                     {hotel.sourceUpdatedAt && <p className="mt-1 text-[10px] text-slate-400">Map data snapshot: {new Date(hotel.sourceUpdatedAt).toLocaleString()}</p>}
                   </div>
 
                   <p className="border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                    Average nightly price is not available from this directory. Provider search can show current rates, which may vary by date.
+                    {hotel.pricePerNight?.amount
+                      ? `Estimated rate category: ~₹${Number(hotel.pricePerNight.amount).toLocaleString('en-IN')}/night (verify live tariff on booking provider).`
+                      : 'Live nightly rates in INR require checking the booking provider.'}
                   </p>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
-                    {hotel.bookingUrl && (
-                      <a href={hotel.bookingUrl} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800">
-                        <ExternalLink className="h-3.5 w-3.5" /> Compare current rates
-                      </a>
-                    )}
+                    <div className="flex flex-wrap gap-2">
+                      {(hotel.bookingOptions?.length ? hotel.bookingOptions.slice(0, 2) : [{ provider: 'Booking.com', url: hotel.bookingUrl }]).map((opt) => (
+                        opt?.url && (
+                          <a key={opt.provider} href={opt.url} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800">
+                            <ExternalLink className="h-3.5 w-3.5" /> {opt.provider}
+                          </a>
+                        )
+                      ))}
+                    </div>
                     {hotel.mapUrl && (
                       <a href={hotel.mapUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800">
                         <ExternalLink className="h-3.5 w-3.5" /> View mapped location

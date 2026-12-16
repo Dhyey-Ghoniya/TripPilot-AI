@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Sparkles,
   Send,
@@ -19,27 +20,26 @@ import { useToast } from '../../context/ToastContext';
 import { clearPendingTripSession, savePendingTripSession, getPendingTripSession } from '../../utils/pendingTripStorage';
 
 const DEFAULT_SUGGESTED_PROMPTS = [
-  'Plan a 5-day trip to Delhi from Ahmedabad for 2 people',
-  'Plan a 7-day trip to Japan with a budget of ₹80,000 for 2',
-  'Plan a 4-day trip to Reykjavik',
+  'Plan a 7-day trip from Ahmedabad to Goa for 2 people under ₹40,000',
+  'Plan a 4-day trip from Ahmedabad to Jaipur for 2 people',
+  'Plan a 5-day trip from Surat to Tirthan Valley',
   'Plan a road trip from Mumbai to Goa',
-  'Make my Tokyo trip cheaper',
-  'Keep my Goa trip under ₹50,000',
+  'Plan a 4-day trip to Gokarna under ₹25,000',
+  'Optimize my Goa trip under ₹20,000',
 ];
 
 const LANDING_PROMPTS = [
-  'Plan 5 days in Japan',
-  'Plan a long weekend in Goa',
-  'Make my trip more affordable',
+  '7 days from Ahmedabad to Goa for 2 under ₹40,000',
+  '4 days in Jaipur from Ahmedabad',
+  '5 days in Tirthan Valley, Himachal Pradesh',
 ];
 
 const STARTER_ACTIONS = [
-  { label: 'Plan a trip', prompt: 'Help me plan a complete trip. Ask for the destination, dates, travelers, origin, and budget.' },
-  { label: 'Flights', prompt: 'Open flight search links for my trip so I can compare current prices with providers.' },
-  { label: 'Hotels', prompt: 'Find hotel options for my trip with neighborhood fit, availability, and prices.' },
-  { label: 'Getting in', prompt: 'Find the best transport options for getting into my destination from the airport or station.' },
-  { label: 'Local SIM', prompt: 'Recommend local SIM and eSIM options for my destination, including practical setup details.' },
-  { label: 'Travel insurance', prompt: 'Compare suitable travel insurance considerations for my destination and trip length.' },
+  { label: 'Plan a trip', prompt: 'Help me plan a complete trip anywhere in India. Ask for destination, origin city, dates, travelers, and ₹ budget.' },
+  { label: 'Flights & Trains', prompt: 'Open travel route options (flights, trains, buses) for my India trip.' },
+  { label: 'Stays', prompt: 'Find hotel or homestay options for my Indian trip with neighborhood fit and photos.' },
+  { label: 'Restaurants', prompt: 'Suggest nearby Indian restaurants matching my route and food preferences.' },
+  { label: 'Travel requirements', prompt: 'Show domestic travel ID, permit, and packing guidance for this destination in India.' },
 ];
 
 const TripPilotChat = ({
@@ -70,7 +70,7 @@ const TripPilotChat = ({
   const [chatLog, setChatLog] = useState([
     {
       sender: 'assistant',
-      text: 'Hello! I am your TripPilot AI Travel Copilot. Tell me where you want to go or what kind of trip you are planning, and I will research, plan, and organize everything for you.',
+      text: 'Welcome to TripPilot India! Tell me any Indian destination (city, state, hill station, beach, village, or landmark), your starting city, days, and budget in ₹.',
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -248,31 +248,31 @@ const TripPilotChat = ({
   }, [autoSendInitialPrompt, initialPrompt, isExecuting]);
 
   return (
-    <div className={`${isLanding ? 'bg-transparent p-0 shadow-none border-0' : 'bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-xl shadow-soft border border-slate-200 dark:border-slate-800'} text-slate-900 dark:text-white max-w-4xl mx-auto text-left space-y-4 ${className}`}>
+    <div className={`${isLanding ? 'bg-transparent p-0 shadow-none border-0' : 'bg-white dark:bg-[#101D2C] p-4 sm:p-6 rounded-xl shadow-soft border border-[#E4E7EB] dark:border-slate-800'} text-[#202B38] dark:text-white max-w-4xl mx-auto text-left space-y-4 ${className}`}>
       {/* Workspace Header */}
       {isLanding ? (
-        <div className="border-b border-slate-100 pb-4 dark:border-slate-800">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#c53376] dark:text-pink-300">TripPilot planner</p>
-          <h2 className="planner-prompt-title mt-2 text-2xl font-bold tracking-tight text-slate-950 dark:text-white">Where would you like to go?</h2>
-          <p className="mt-1 text-sm leading-5 text-slate-500 dark:text-slate-400">Start with a destination, a few dates, or a question.</p>
+        <div className="border-b border-[#E4E7EB] pb-4 dark:border-slate-800">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#16A6A1]">TripPilot planner</p>
+          <h2 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-[#101D2C] dark:text-white">Where would you like to go?</h2>
+          <p className="mt-1 text-sm leading-5 text-[#788493] dark:text-slate-400">Start with a destination, dates, travelers, or budget.</p>
         </div>
       ) : (
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-        <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-secondary-500/10 text-secondary-500">
+      <div className="flex items-center justify-between pb-3 border-b border-[#E4E7EB] dark:border-slate-800">
+        <div className="flex items-center gap-2.5">
+          <div className="p-2 rounded-lg bg-[#16A6A1]/10 text-[#16A6A1]">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="font-display text-base font-bold text-[#101D2C] dark:text-white flex items-center gap-2">
               {title}
             </h3>
-            <p className="text-[11px] text-slate-400">Ask for a destination, adjust dates, or change an active trip</p>
+            <p className="text-[11px] text-[#788493]">Ask for a destination, adjust dates, or change an active trip</p>
           </div>
         </div>
 
         {!isAuthenticated && (
           <div className="hidden sm:flex items-center gap-2">
-            <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1 bg-amber-500/10 px-2.5 py-1 rounded-md border border-amber-500/20">
+            <span className="text-[10px] text-[#C4531D] dark:text-[#FF9F68] font-semibold flex items-center gap-1 bg-[#FF9F68]/15 px-2.5 py-1 rounded-md border border-[#FF9F68]/30">
               <LogIn className="w-3 h-3" /> Guest session saved locally
             </span>
           </div>
@@ -282,7 +282,7 @@ const TripPilotChat = ({
 
       {/* Suggested Prompts Strip */}
       <div className="space-y-1.5">
-        <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
+        <span className="text-[10px] font-semibold text-[#788493] uppercase tracking-wider block">
           {isLanding ? 'Try a prompt' : 'Suggested prompts'}
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -292,7 +292,7 @@ const TripPilotChat = ({
               type="button"
               onClick={() => handleSendMessage(promptText)}
               disabled={isExecuting}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#fff8f2] dark:bg-slate-800 hover:bg-[#fff0f5] dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-[#f0dfd8] dark:border-slate-700 transition-colors duration-200 flex items-center gap-1 text-left"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F7F8F5] dark:bg-slate-800 hover:bg-[#16A6A1]/10 dark:hover:bg-[#16A6A1]/20 text-[#202B38] dark:text-slate-200 border border-[#E4E7EB] dark:border-slate-700 hover:border-[#16A6A1]/50 transition-colors duration-200 flex items-center gap-1 text-left"
             >
               <span>{promptText}</span>
             </button>
@@ -333,6 +333,7 @@ const TripPilotChat = ({
           compact ? 'max-h-[280px]' : 'max-h-[380px]'
         }`}
       >
+        <AnimatePresence initial={false}>
         {chatLog.map((msg, idx) => {
           if (isLanding && idx === 0) return null;
           const isUser = msg.sender === 'user';
@@ -340,8 +341,11 @@ const TripPilotChat = ({
           const sData = meta?.structuredData;
 
           return (
-            <div
+            <motion.div
               key={idx}
+              initial={{ opacity: 0, y: 12, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               role="group"
               aria-label={isUser ? 'Your message' : 'TripPilot response'}
               className={`flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`}
@@ -442,15 +446,42 @@ const TripPilotChat = ({
 
                 <span className="text-[9px] opacity-60 block text-right mt-1.5">{msg.time}</span>
               </div>
-            </div>
+            </motion.div>
           );
         })}
+        </AnimatePresence>
 
         {isExecuting && (
-          <div className="flex items-center gap-2 text-xs text-slate-500 py-2">
-            <RefreshCw className="w-4 h-4 animate-spin text-secondary-500" />
-            <span>Looking up destinations, flights, and stays...</span>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex items-start gap-2.5 py-2"
+          >
+            <div className="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 bg-slate-900 text-teal-400 border border-slate-700/80">
+              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+            </div>
+            <div className="flex-1 max-w-md rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 space-y-2.5 shadow-sm">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-teal-700 dark:text-teal-300">
+                  Planning itinerary, routes, and stays...
+                </p>
+                <span className="inline-flex items-center gap-1">
+                  {[0, 1, 2].map((dot) => (
+                    <motion.span
+                      key={dot}
+                      className="h-1.5 w-1.5 rounded-sm bg-teal-500"
+                      animate={{ opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
+                      transition={{ duration: 0.9, repeat: Infinity, delay: dot * 0.18 }}
+                    />
+                  ))}
+                </span>
+              </div>
+              <div className="space-y-1.5">
+                <div className="h-2.5 w-4/5 rounded shimmer-bar" />
+                <div className="h-2.5 w-3/5 rounded shimmer-bar" />
+              </div>
+            </div>
+          </motion.div>
         )}
       </div>}
 
@@ -460,7 +491,7 @@ const TripPilotChat = ({
           e.preventDefault();
           handleSendMessage();
         }}
-        className={`${isLanding ? 'flex flex-col gap-2 rounded-lg border border-[#ead8e2] bg-white p-2 focus-within:border-[#ed4c98] dark:border-slate-700 dark:bg-slate-900' : 'flex items-center gap-2 pt-1'}`}
+        className={`${isLanding ? 'flex flex-col gap-2 rounded-xl border border-[#E4E7EB] bg-[#F7F8F5] p-2.5 focus-within:border-[#16A6A1] focus-within:bg-white dark:border-slate-700 dark:bg-slate-800/60 dark:focus-within:bg-[#101D2C] transition-colors duration-200' : 'flex items-center gap-2 pt-1'}`}
       >
         <textarea
           rows={isLanding ? 2 : 1}
@@ -481,7 +512,7 @@ const TripPilotChat = ({
           size="md"
           icon={Send}
           disabled={isExecuting || !promptInput.trim()}
-          className={`${isLanding ? 'self-end rounded-lg bg-[#3d2440] px-5 py-2.5 text-white hover:bg-[#5b315e]' : 'px-5 py-3'}`}
+          className={`${isLanding ? 'self-end rounded-lg px-5 py-2.5' : 'px-5 py-3'}`}
         >
           {isLanding ? 'Plan this trip' : 'Send'}
         </Button>

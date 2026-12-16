@@ -71,10 +71,10 @@ const Login = () => {
       <Card className="p-8 space-y-6">
         <div className="text-center space-y-2">
           <div className="flex justify-center mb-1">
-            <BrandLogo size="lg" to={null} />
+            <BrandLogo size="lg" to={null} showTagline />
           </div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">Sign in</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Access saved trips, wishlist, and the planner workspace</p>
+          <h1 className="font-display text-2xl font-bold text-[#101D2C] dark:text-white">Sign in</h1>
+          <p className="text-sm text-[#788493] dark:text-slate-400">Access saved trips, wishlist, and the planner workspace</p>
         </div>
 
         {errorMessage && (

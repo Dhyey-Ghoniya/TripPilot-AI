@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   LayoutGrid,
   Compass,
@@ -39,11 +40,12 @@ import InteractiveTimeline from '../../components/workspace/InteractiveTimeline'
 import TripIntelligence from '../../components/workspace/TripIntelligence';
 import ToursAndTickets from '../../components/workspace/ToursAndTickets';
 import AiTripAssistant from '../../components/workspace/AiTripAssistant';
-import BudgetView from '../../components/workspace/BudgetView';
-import MapView from '../../components/workspace/MapView';
 import TripHeader from '../../components/workspace/TripHeader';
 import ActivityPhoto from '../../components/common/ActivityPhoto';
 import TripDiscussion from '../../components/workspace/TripDiscussion';
+
+const BudgetView = lazy(() => import('../../components/workspace/BudgetView'));
+const MapView = lazy(() => import('../../components/workspace/MapView'));
 
 import tripService from '../../services/tripService';
 import itineraryService from '../../services/itineraryService';
@@ -232,7 +234,7 @@ const TripWorkspace = () => {
     { id: 'timeline', label: 'Detailed Itinerary', icon: Clock },
     { id: 'map', label: 'Route Map', icon: MapPin },
     { id: 'budget', label: 'Budget Manager', icon: Wallet },
-    { id: 'flights', label: 'Flights', icon: Plane },
+    { id: 'flights', label: 'Travel & Routes', icon: Plane },
     { id: 'stay', label: 'Stays', icon: Building2 },
     ...(!trip?.isReadOnly ? [{ id: 'ai_assistant', label: 'AI Copilot', icon: Bot }] : []),
     { id: 'discussion', label: 'Group Chat', icon: MessageCircle },
@@ -240,9 +242,21 @@ const TripWorkspace = () => {
 
   if (isLoading) {
     return (
-      <div className="py-24 flex flex-col items-center justify-center space-y-3">
-        <Spinner size="lg" />
-        <span className="text-xs text-slate-400 font-semibold">Loading Bento Trip Workspace...</span>
+      <div className="space-y-6 pb-20 animate-pulse">
+        <div className="h-48 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <div className="h-5 w-40 rounded bg-slate-200 dark:bg-slate-800" />
+          <div className="h-8 w-80 rounded bg-slate-200 dark:bg-slate-800" />
+          <div className="grid grid-cols-4 gap-4 pt-4">
+            <div className="h-10 rounded bg-slate-100 dark:bg-slate-800" />
+            <div className="h-10 rounded bg-slate-100 dark:bg-slate-800" />
+            <div className="h-10 rounded bg-slate-100 dark:bg-slate-800" />
+            <div className="h-10 rounded bg-slate-100 dark:bg-slate-800" />
+          </div>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-7 h-96 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" />
+          <div className="lg:col-span-5 h-96 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800" />
+        </div>
       </div>
     );
   }
@@ -336,13 +350,21 @@ const TripWorkspace = () => {
                     return (
                       <button
                         key={day.dayNumber}
+                        type="button"
                         onClick={() => setSelectedDay(day.dayNumber)}
-                        className={`px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all border ${
+                        className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors border ${
                           isSelected
-                            ? 'bg-secondary-600 text-white border-secondary-500 shadow-sm'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-slate-700 hover:bg-slate-200'
+                            ? 'text-white border-teal-500'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'
                         }`}
                       >
+                        {isSelected && (
+                          <motion.span
+                            layoutId="bento-day-pill"
+                            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                            className="absolute inset-0 rounded-[7px] bg-[#16A6A1] -z-10"
+                          />
+                        )}
                         Day {day.dayNumber}
                       </button>
                     );
@@ -356,15 +378,22 @@ const TripWorkspace = () => {
                       No activities planned for Day {selectedDay} yet.
                     </div>
                   ) : (
-                    currentActivities.map((act, idx) => {
+                    <AnimatePresence mode="popLayout">
+                    {currentActivities.map((act, idx) => {
+                      const transportModeText = act.distanceToNextKm
+                        ? `${act.distanceToNextKm} km · ~${act.transportDurationMinutes || 15} min via ${act.transportModeToNext || 'Cab'}`
+                        : `Transit: ~${act.transportDurationMinutes || 15} min via ${act.transportModeToNext || 'Local Transit'}`;
                       return (
-                        <div
-                          key={act._id || idx}
-                          className="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-slate-300 dark:hover:border-slate-700 transition space-y-3"
+                        <motion.div
+                          key={act._id || `${selectedDay}-${idx}`}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -8 }}
+                          transition={{ duration: 0.28, delay: Math.min(idx * 0.04, 0.2), ease: [0.22, 1, 0.36, 1] }}
+                          className="p-4 rounded-xl border border-[#E4E7EB] dark:border-slate-800 bg-[#F7F8F5] dark:bg-slate-800/40 hover:border-[#16A6A1]/50 dark:hover:border-[#16A6A1]/50 transition-colors space-y-3"
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex items-start gap-3">
-                              {/* Thumbnail */}
                               <ActivityPhoto
                                 activity={act}
                                 destination={destName}
@@ -372,12 +401,14 @@ const TripWorkspace = () => {
                                 activityKey={`${selectedDay}-${act._id || idx}`}
                                 className="h-16 w-16 rounded-lg border border-slate-200 object-cover dark:border-slate-700"
                               />
-
                               <div className="space-y-1">
-                                <div className="flex items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
                                   <span className="text-[10px] font-bold text-secondary-600 dark:text-secondary-400 uppercase tracking-wider">
                                     {act.time || 'Activity'}
                                   </span>
+                                  {act.durationMinutes && (
+                                    <span className="text-[10px] text-slate-500">{act.durationMinutes} mins</span>
+                                  )}
                                   {act.category && (
                                     <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-700/60 text-slate-700 dark:text-slate-300 font-semibold">
                                       {act.category}
@@ -390,14 +421,21 @@ const TripWorkspace = () => {
                                 <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
                                   {act.description || act.location}
                                 </p>
+                                {act.openingHours && (
+                                  <p className="text-[11px] text-slate-400">Hours: {act.openingHours}</p>
+                                )}
                               </div>
                             </div>
 
-                            {/* Cost & Delete Action */}
                             <div className="flex flex-col items-end gap-2 shrink-0">
                               <span className="text-xs font-black text-slate-900 dark:text-white">
-                                {act.cost > 0 ? `₹${act.cost.toLocaleString()}` : 'Free Access'}
+                                {act.estimatedCost > 0 ? `~₹${Number(act.estimatedCost).toLocaleString('en-IN')}` : 'Free / Local'}
                               </span>
+                              {act.mapUrl && (
+                                <a href={act.mapUrl} target="_blank" rel="noreferrer" className="text-[10px] font-semibold text-[#16A6A1] hover:underline">
+                                  Open Map
+                                </a>
+                              )}
                               <button
                                 onClick={() => handleDeleteActivity(selectedDay, act._id || idx)}
                                 className="text-slate-400 hover:text-rose-500 p-1 transition"
@@ -408,21 +446,60 @@ const TripWorkspace = () => {
                             </div>
                           </div>
 
-                          {/* Transit corridor note */}
-                          <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/50 flex items-center justify-between text-[11px] text-slate-500">
+                          <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/50 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
                             <span className="flex items-center gap-1">
                               <Navigation className="w-3 h-3 text-secondary-500" />
-                              Transit: ~15 min via Local Transit / Taxi
+                              {transportModeText}
                             </span>
                             <span className="font-medium text-slate-400">
-                              Location: {act.location || destName}
+                              {act.location || destName}
                             </span>
                           </div>
-                        </div>
+                        </motion.div>
                       );
-                    })
+                    })}
+                    </AnimatePresence>
                   )}
                 </div>
+
+                {/* Nearby Restaurants for Selected Day */}
+                {Array.isArray(currentDayObj?.recommendedRestaurants) && currentDayObj.recommendedRestaurants.length > 0 && (
+                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#16A6A1]">
+                        <Utensils className="w-3.5 h-3.5" /> Nearby Dining for Day {selectedDay}
+                      </span>
+                      <span className="text-[11px] text-slate-400">Near Day {selectedDay} route</span>
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-3">
+                      {currentDayObj.recommendedRestaurants.slice(0, 3).map((rest, rIdx) => (
+                        <div key={rest.restaurantId || rest.name || rIdx} className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 overflow-hidden flex flex-col justify-between">
+                          {rest.imageUrl ? (
+                            <img src={rest.imageUrl.startsWith('/api/') ? rest.imageUrl : `/api/images/proxy?url=${encodeURIComponent(rest.imageUrl)}`} alt={rest.name} className="h-24 w-full object-cover" loading="lazy" />
+                          ) : (
+                            <div className="h-16 flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-400 text-[10px]">
+                              <Utensils className="w-4 h-4 mr-1" /> Map dining directory
+                            </div>
+                          )}
+                          <div className="p-3 space-y-1 flex-1 flex flex-col justify-between">
+                            <div>
+                              <p className="font-bold text-xs text-slate-900 dark:text-white line-clamp-1">{rest.name}</p>
+                              <p className="text-[11px] text-slate-500 line-clamp-1">{rest.cuisine}{rest.vegetarianFriendly ? ' · Veg friendly' : ''}</p>
+                              {rest.distanceKm !== null && rest.distanceKm !== undefined && (
+                                <p className="text-[10px] text-slate-400">{rest.distanceKm} km from cluster</p>
+                              )}
+                            </div>
+                            {rest.mapUrl && (
+                              <a href={rest.mapUrl} target="_blank" rel="noreferrer" className="text-[10px] font-semibold text-[#16A6A1] hover:underline pt-1 inline-block">
+                                Open Map
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </Card>
             </div>
 
@@ -440,7 +517,9 @@ const TripWorkspace = () => {
                   Sequential attraction pins with real coordinates and route connectivity.
                 </p>
                 <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                  <MapView trip={trip} itinerary={itinerary} selectedDay={selectedDay} activeMode={selectedTransportMode} onModeChange={setSelectedTransportMode} onTelemetryChange={setMapTelemetry} />
+                  <Suspense fallback={<div className="h-64 bg-slate-100 dark:bg-slate-800 animate-pulse" />}>
+                    <MapView trip={trip} itinerary={itinerary} selectedDay={selectedDay} activeMode={selectedTransportMode} onModeChange={setSelectedTransportMode} onTelemetryChange={setMapTelemetry} />
+                  </Suspense>
                 </div>
               </Card>
 
@@ -486,15 +565,28 @@ const TripWorkspace = () => {
                   <Compass className="w-4 h-4" />
                   <h3 className="text-xs font-bold uppercase tracking-wider">Destination Dossier</h3>
                 </div>
-                <h4 className="text-lg font-black text-slate-900 dark:text-white">{destName}</h4>
+                <h4 className="text-lg font-black text-slate-900 dark:text-white">
+                  {destName}{trip.destinations?.[0]?.state ? `, ${trip.destinations[0].state}` : ''}
+                </h4>
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  {trip.destinations?.[0]?.country || 'Global Travel Corridor'} · {duration} Days Duration
+                  {trip.origin?.name ? `From ${trip.origin.name} · ` : ''}India · {duration} Days
+                  {trip.transportPlan?.roadDistanceKm ? ` · ~${trip.transportPlan.roadDistanceKm} km route` : ''}
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 flex items-center justify-between">
-                <span>Coordinates Resolved</span>
-                <span className="font-bold text-secondary-600">Active Blueprint</span>
-              </div>
+              {trip.hotels?.[0] ? (
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-slate-900 dark:text-white truncate">{trip.hotels[0].name}</span>
+                    <button onClick={() => setActiveTab('stay')} className="text-[#16A6A1] font-semibold hover:underline shrink-0 ml-2">Stays</button>
+                  </div>
+                  <p className="text-[11px] text-slate-400 truncate">{trip.hotels[0].address}</p>
+                </div>
+              ) : (
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 flex items-center justify-between">
+                  <span>Coordinates Resolved (India)</span>
+                  <span className="font-bold text-secondary-600">Active Blueprint</span>
+                </div>
+              )}
             </Card>
 
             {!trip.isReadOnly && <>
@@ -579,7 +671,9 @@ const TripWorkspace = () => {
           </div>
           <div className="lg:col-span-5 space-y-6">
             <TripIntelligence trip={trip} itinerary={itinerary} telemetry={mapTelemetry} />
-            <MapView trip={trip} itinerary={itinerary} selectedDay={selectedDay} activeMode={selectedTransportMode} onModeChange={setSelectedTransportMode} onTelemetryChange={setMapTelemetry} />
+            <Suspense fallback={<div className="h-64 rounded-xl bg-slate-100 dark:bg-slate-800 animate-pulse" />}>
+              <MapView trip={trip} itinerary={itinerary} selectedDay={selectedDay} activeMode={selectedTransportMode} onModeChange={setSelectedTransportMode} onTelemetryChange={setMapTelemetry} />
+            </Suspense>
             <ToursAndTickets destination={destName} />
           </div>
         </div>
@@ -588,49 +682,202 @@ const TripWorkspace = () => {
       {/* TAB 3: ROUTE MAP */}
       {activeTab === 'map' && (
         <Card className="p-6 border border-slate-200 dark:border-slate-800">
-          <MapView trip={trip} itinerary={itinerary} selectedDay={selectedDay} activeMode={selectedTransportMode} onModeChange={setSelectedTransportMode} onTelemetryChange={setMapTelemetry} />
+          <Suspense fallback={<div className="h-80 rounded-xl bg-slate-100 dark:bg-slate-800 animate-pulse" />}>
+            <MapView trip={trip} itinerary={itinerary} selectedDay={selectedDay} activeMode={selectedTransportMode} onModeChange={setSelectedTransportMode} onTelemetryChange={setMapTelemetry} />
+          </Suspense>
         </Card>
       )}
 
       {/* TAB 4: BUDGET */}
       {activeTab === 'budget' && (
-        <BudgetView trip={trip} itinerary={itinerary} />
+        <Suspense fallback={<div className="h-80 rounded-xl bg-slate-100 dark:bg-slate-800 animate-pulse" />}>
+          <BudgetView trip={trip} itinerary={itinerary} />
+        </Suspense>
       )}
 
-      {/* TAB 5: FLIGHTS */}
+      {/* TAB 5: MULTI-MODAL INDIA TRAVEL & TRANSPORT */}
       {activeTab === 'flights' && (
-        <Card className="p-8 space-y-4">
-          <div className="flex items-center gap-2 text-sky-600 dark:text-sky-400">
-            <Plane className="w-6 h-6" />
-            <h3 className="text-xl font-bold">Flight Corridor Intelligence</h3>
-          </div>
-          <p className="text-xs text-slate-500">
-            Outbound and return flight routes attached to {destName} from {trip.origin?.name || 'Ahmedabad'}.
-          </p>
-          {offerLoading && <Spinner size="md" />}
-          {offerError && <div className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">{offerError}</div>}
-          {!offerLoading && !offerError && flightSearch && <FlightHandoffCard searchParams={flightSearch.searchParams} handoffLinks={flightSearch.handoffLinks} />}
-        </Card>
+        <div className="space-y-6">
+          {trip.transportPlan && (
+            <Card className="p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                    India Route Options: {trip.transportPlan.origin} to {trip.transportPlan.destination}
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    {trip.transportPlan.roadDistanceKm ? `Road distance ~${trip.transportPlan.roadDistanceKm} km · ` : ''}
+                    Recommended mode: {trip.transportPlan.recommendedMode} (all fares are estimates; confirm live tickets with providers)
+                  </p>
+                </div>
+                {trip.transportPlan.mapsRouteUrl && (
+                  <a href={trip.transportPlan.mapsRouteUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200">
+                    Google Maps Route
+                  </a>
+                )}
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                {(trip.transportPlan.intercityOptions || []).map((opt, idx) => (
+                  <div key={`${opt.mode}-${idx}`} className={`rounded-xl border p-4 space-y-2 ${opt.recommended ? 'border-[#16A6A1] bg-[#16A6A1]/5' : 'border-slate-200 dark:border-slate-800'}`}>
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-sm text-slate-900 dark:text-white">{opt.mode}</span>
+                      {opt.recommended && <Badge variant="secondary" size="xs">Recommended</Badge>}
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-300">{opt.provider}</p>
+                    <p className="text-xs text-slate-500">{opt.departure} -&gt; {opt.arrival} · {opt.estimatedDurationText}</p>
+                    <p className="text-xs font-semibold text-[#101D2C] dark:text-white">
+                      Estimated fare range: ~₹{Number(opt.estimatedGroupRoundTripInr || 0).toLocaleString('en-IN')} round trip for group (~₹{Number(opt.estimatedCostPerPersonInr || 0).toLocaleString('en-IN')}/person)
+                    </p>
+                    <p className="text-[11px] text-slate-400">{opt.notes}</p>
+                    <div className="pt-1 flex flex-wrap gap-2">
+                      {opt.bookingUrl && (
+                        <a href={opt.bookingUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg bg-[#16A6A1] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#128B87]">
+                          Check Live Availability
+                        </a>
+                      )}
+                      {opt.secondaryBookingUrl && (
+                        <a href={opt.secondaryBookingUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200">
+                          IRCTC Portal
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {Array.isArray(trip.transportPlan.localTransportOptions) && trip.transportPlan.localTransportOptions.length > 0 && (
+                <div className="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-4 space-y-1.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Local Getting Around in {destName}</span>
+                  <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                    {trip.transportPlan.localTransportOptions.map((item) => (
+                      <li key={item}>- {item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </Card>
+          )}
+
+          <Card className="p-8 space-y-4">
+            <div className="flex items-center gap-2 text-sky-600 dark:text-sky-400">
+              <Plane className="w-6 h-6" />
+              <h3 className="text-xl font-bold">Domestic Flight Search Links</h3>
+            </div>
+            <p className="text-xs text-slate-500">
+              Compare live domestic fares from {trip.origin?.name || 'your origin'} to {destName} on partner search sites.
+            </p>
+            {offerLoading && <Spinner size="md" />}
+            {offerError && <div className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">{offerError}</div>}
+            {!offerLoading && !offerError && flightSearch && <FlightHandoffCard searchParams={flightSearch.searchParams} handoffLinks={flightSearch.handoffLinks} />}
+          </Card>
+        </div>
       )}
 
-      {/* TAB 6: STAY */}
+      {/* TAB 6: STAY (REAL INDIAN HOTEL DIRECTORY WITH PHOTOS) */}
       {activeTab === 'stay' && (
-        <Card className="p-8 space-y-4">
+        <Card className="p-8 space-y-5">
           <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400">
             <Building2 className="w-6 h-6" />
-            <h3 className="text-xl font-bold">Accommodation & Hotel Stay</h3>
+            <h3 className="text-xl font-bold">Accommodation Directory in {destName}</h3>
           </div>
           <p className="text-xs text-slate-500">
-            Hotel matching neighborhood vibe score for {destName}.
+            Real property listings sourced from OpenStreetMap (and Google Places when configured) with verified photos where available. Check provider links for live tariffs in INR (₹).
           </p>
-          {trip.hotels?.[0] && <div className="rounded-lg bg-emerald-50 p-4 text-sm text-emerald-900">Attached stay: {trip.hotels[0].name}</div>}
+          {trip.hotels?.[0] && (
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200">
+              Shortlisted Stay: <strong>{trip.hotels[0].name}</strong> · {trip.hotels[0].address}
+            </div>
+          )}
           {offerLoading && <Spinner size="md" />}
           {offerError && <div className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">{offerError}</div>}
-          {!offerLoading && !offerError && hotelResults.length === 0 && <p className="text-sm text-slate-500">No hotel offers were returned. Indicative stays are not presented as booked inventory.</p>}
-          <div className="grid gap-3 sm:grid-cols-2">
-            {hotelResults.slice(0, 6).map((hotel, index) => (
-              <div key={hotel.id || hotel.name || index} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800"><div className="flex items-start justify-between gap-3"><div><p className="font-bold text-slate-900 dark:text-white">{hotel.name || 'Hotel option'}</p><p className="text-xs text-slate-500">{hotel.address || hotel.neighborhood || destName}</p><p className="text-xs text-slate-500">{hotel.isIndicativeSuggestion ? 'Indicative estimate' : 'Provider result'}</p></div><span className="text-sm font-bold text-slate-900 dark:text-white">{hotel.pricePerNight?.amount ? `${hotel.pricePerNight.currency || 'INR'} ${hotel.pricePerNight.amount.toLocaleString()}/night` : 'Price unavailable'}</span></div><Button className="mt-3 w-full" size="sm" variant="outline" onClick={async () => { try { await hotelService.attachHotelToTrip(trip._id, hotel); await loadTripData(); addToast('Hotel option attached to this trip.', 'success'); } catch (error) { addToast('Hotel could not be attached.', 'error'); } }}>Attach stay</Button></div>
-            ))}
+          {!offerLoading && !offerError && hotelResults.length === 0 && (trip.hotels || []).length === 0 && (
+            <p className="text-sm text-slate-500">No directory listings found within 25 km. Check nearby towns on the booking providers.</p>
+          )}
+          <div className="grid gap-5 md:grid-cols-2">
+            {(hotelResults.length > 0 ? hotelResults : trip.hotels || []).slice(0, 8).map((hotel, index) => {
+              const imgSrc = hotel.coverImage || hotel.imageUrl;
+              return (
+                <div key={hotel.hotelId || hotel.name || index} className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between">
+                  <div className="h-44 bg-slate-100 dark:bg-slate-800 relative">
+                    {imgSrc ? (
+                      <img
+                        src={imgSrc.startsWith('/api/') ? imgSrc : `/api/images/proxy?url=${encodeURIComponent(imgSrc)}`}
+                        alt={`${hotel.name}, ${hotel.address || destName}`}
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="flex h-full flex-col items-center justify-center text-slate-400 text-xs">
+                        <Building2 className="h-7 w-7 mb-1" />
+                        No verified property photo available
+                      </div>
+                    )}
+                    <span className="absolute left-3 top-3 rounded-md bg-slate-950/80 px-2.5 py-1 text-[10px] font-semibold text-white">
+                      {hotel.providerName || 'Directory Listing'}
+                    </span>
+                  </div>
+                  <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
+                    <div className="space-y-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <h4 className="font-bold text-sm text-slate-900 dark:text-white">{hotel.name}</h4>
+                        <span className="text-xs font-bold text-[#16A6A1] shrink-0">
+                          {hotel.pricePerNight?.amount
+                            ? `~₹${Number(hotel.pricePerNight.amount).toLocaleString('en-IN')}/nt`
+                            : hotel.pricePerNight > 0
+                              ? `~₹${Number(hotel.pricePerNight).toLocaleString('en-IN')}/nt`
+                              : 'Verify live tariff'}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-500">{hotel.address || destName}</p>
+                      <p className="text-[11px] text-slate-400 capitalize">
+                        {(hotel.accommodationType || hotel.roomType || 'Stay').replace(/_/g, ' ')}
+                        {hotel.distanceFromCenterKm ? ` · ${hotel.distanceFromCenterKm} km from center` : ''}
+                        {hotel.rating ? ` · Rating ${hotel.rating}` : ''}
+                      </p>
+                      {Array.isArray(hotel.amenities) && hotel.amenities.length > 0 && (
+                        <div className="flex flex-wrap gap-1 pt-1">
+                          {hotel.amenities.slice(0, 4).map((am) => (
+                            <span key={am} className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] text-slate-600 dark:text-slate-300">{am}</span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={async () => {
+                          try {
+                            await hotelService.attachHotelToTrip(trip._id, hotel);
+                            await loadTripData();
+                            addToast('Hotel shortlisted on this trip.', 'success');
+                          } catch {
+                            addToast('Could not attach hotel.', 'error');
+                          }
+                        }}
+                      >
+                        Shortlist Stay
+                      </Button>
+                      {(hotel.bookingOptions?.length ? hotel.bookingOptions.slice(0, 2) : [{ provider: 'Booking Link', url: hotel.bookingUrl }]).map((opt) => (
+                        opt?.url && (
+                          <a
+                            key={opt.provider}
+                            href={opt.url}
+                            target="_blank"
+                            rel="noopener noreferrer sponsored"
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                          >
+                            {opt.provider}
+                          </a>
+                        )
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </Card>
       )}

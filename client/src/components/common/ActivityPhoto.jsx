@@ -1,13 +1,39 @@
 import React, { useEffect, useState } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
 import activityPhotoService from '../../services/activityPhotoService';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
 
 const ActivityPhoto = ({ activity, destination, tripId = '', activityKey = '', className = '' }) => {
-  const [photo, setPhoto] = useState(null);
+  const preResolvedUrl = activity?.imageUrl || '';
+  const [photo, setPhoto] = useState(
+    preResolvedUrl
+      ? {
+          url: preResolvedUrl,
+          sourceUrl: activity.imageSourceUrl || '',
+          title: activity.activity || activity.title || 'Location',
+          attribution: activity.imageAttribution || '',
+          licenseName: activity.imageLicenseName || '',
+          licenseUrl: activity.imageLicenseUrl || '',
+        }
+      : null
+  );
+
   const title = activity?.activity || activity?.title || 'Activity';
   const location = activity?.location || '';
 
   useEffect(() => {
+    if (preResolvedUrl) {
+      setPhoto({
+        url: preResolvedUrl,
+        sourceUrl: activity.imageSourceUrl || '',
+        title,
+        attribution: activity.imageAttribution || '',
+        licenseName: activity.imageLicenseName || '',
+        licenseUrl: activity.imageLicenseUrl || '',
+      });
+      return undefined;
+    }
+
     let active = true;
     setPhoto(null);
 
@@ -15,44 +41,47 @@ const ActivityPhoto = ({ activity, destination, tripId = '', activityKey = '', c
       .then((result) => {
         if (active) setPhoto(result);
       })
-      .catch((error) => {
-        console.warn('[ActivityPhoto] Could not load a sourced photo:', error.message);
+      .catch(() => {
         if (active) setPhoto(null);
       });
 
     return () => {
       active = false;
     };
-  }, [title, location, destination, tripId, activityKey]);
+  }, [preResolvedUrl, title, location, destination, tripId, activityKey]);
 
   if (!photo?.url) {
     return (
-      <div className={`flex flex-col items-center justify-center bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500 ${className}`} aria-label="No verified photo available">
+      <div
+        className={`flex flex-col items-center justify-center rounded-lg bg-[#EDF0F3] text-[#788493] dark:bg-slate-800 dark:text-slate-500 ${className}`}
+        aria-label="No verified photo available"
+      >
         <ImageIcon className="h-5 w-5" aria-hidden="true" />
-        <span className="mt-1 text-center text-[8px] leading-3">No verified photo</span>
+        <span className="mt-1 px-1 text-center text-[8px] leading-3">Photo unavailable</span>
       </div>
     );
   }
 
   return (
     <div className="shrink-0">
-      <img src={photo.url} alt={title} className={className} loading="lazy" />
-      <p className="mt-1 max-w-36 break-words text-[9px] leading-3 text-slate-500 dark:text-slate-400">
-        <a href={photo.sourceUrl} target="_blank" rel="noreferrer" className="underline decoration-slate-400/50">
-          {photo.matchType === 'reference' ? 'Reference photo' : 'Photo'}: {photo.title}
-        </a>
-        {photo.attribution && <span> by {photo.attribution}</span>}
-        {photo.licenseName && (
-          <>
-            {' · '}
-            {photo.licenseUrl ? (
-              <a href={photo.licenseUrl} target="_blank" rel="noreferrer" className="underline decoration-slate-400/50">
-                {photo.licenseName}
-              </a>
-            ) : photo.licenseName}
-          </>
-        )}
-      </p>
+      <img
+        src={getProxiedImageUrl(photo.url)}
+        alt={`${title}${location ? ` in ${location}` : ''}`}
+        className={className}
+        loading="lazy"
+        decoding="async"
+      />
+      {(photo.sourceUrl || photo.attribution) && (
+        <p className="mt-1 max-w-36 truncate text-[9px] leading-3 text-slate-500 dark:text-slate-400">
+          {photo.sourceUrl ? (
+            <a href={photo.sourceUrl} target="_blank" rel="noreferrer" className="underline decoration-slate-400/50">
+              {photo.attribution || 'Verified photo source'}
+            </a>
+          ) : (
+            <span>{photo.attribution}</span>
+          )}
+        </p>
+      )}
     </div>
   );
 };

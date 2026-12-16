@@ -27,6 +27,7 @@ import destinationService from '../../services/destinationService';
 import attractionService from '../../services/attractionService';
 import AttractionCard from '../../components/common/AttractionCard';
 import useWishlist from '../../hooks/useWishlist';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
 
 const DestinationDetails = () => {
   const { slug } = useParams();
@@ -122,7 +123,7 @@ const DestinationDetails = () => {
       <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative h-[65vh] min-h-[420px] w-full rounded-3xl overflow-hidden shadow-2xl">
           <img
-            src={destination.coverImage}
+            src={getProxiedImageUrl(destination.coverImage)}
             alt={destination.name}
             className="w-full h-full object-cover"
           />
@@ -356,7 +357,7 @@ const DestinationDetails = () => {
                   }}
                   className="relative h-28 rounded-xl overflow-hidden cursor-pointer group"
                 >
-                  <img src={img} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
+                  <img src={getProxiedImageUrl(img)} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
                   <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/40 transition flex items-center justify-center text-white opacity-0 group-hover:opacity-100">
                     <Maximize2 className="w-4 h-4" />
                   </div>

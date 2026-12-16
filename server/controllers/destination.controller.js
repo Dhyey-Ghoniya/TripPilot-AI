@@ -12,6 +12,25 @@ class DestinationController {
     }
   }
 
+  async researchDestination(req, res, next) {
+    try {
+      const query = String(req.query.q || req.query.destination || '').trim();
+      if (!query) {
+        return ApiResponse.error(res, 'Query parameter q is required.', 400);
+      }
+      const data = await destinationService.resolveAndResearchDestination(query);
+      if (data?.isInternational || data?.isSpecialDestination) {
+        return ApiResponse.error(res, data.message || 'TripPilot AI currently supports Indian destinations only.', 400, data);
+      }
+      if (!data?.isResolved && !data?.isAmbiguous) {
+        return ApiResponse.error(res, data?.message || 'Destination could not be resolved in India.', 404, data);
+      }
+      return ApiResponse.success(res, data, 'Indian destination researched successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async getDestinationBySlug(req, res, next) {
     try {
       const destination = await destinationService.getDestinationBySlug(req.params.slug);

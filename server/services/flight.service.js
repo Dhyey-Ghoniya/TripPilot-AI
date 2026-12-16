@@ -1,5 +1,6 @@
 const FlightSearch = require('../models/FlightSearch');
 const Trip = require('../models/Trip');
+const destinationResolver = require('./destinationResolver.service');
 const { buildFlightHandoff } = require('./flightHandoff.service');
 
 class FlightService {
@@ -9,6 +10,20 @@ class FlightService {
   async searchFlights(searchParams = {}, userId = null) {
     const handoff = buildFlightHandoff(searchParams);
     const { origin, destination, departureDate, returnDate, travelersCount, cabinClass } = handoff.searchParams;
+
+    for (const [label, loc] of [['origin', origin], ['destination', destination]]) {
+      if (loc && !/^[A-Z]{3}$/.test(loc)) {
+        const resolved = await destinationResolver.resolveDestination(loc, { includeResearch: false });
+        if (resolved?.isInternational || resolved?.isSpecialDestination) {
+          const err = new Error(
+            resolved.message ||
+            `TripPilot AI supports domestic travel within India only. International ${label} "${loc}" is not supported.`
+          );
+          err.statusCode = 400;
+          throw err;
+        }
+      }
+    }
     const formattedParams = {
       originAirport: origin,
       destinationAirport: destination,

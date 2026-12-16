@@ -1,35 +1,50 @@
-/**
- * Legitimate WeatherProvider class using Open-Meteo & Climate Data API
- */
+const { fetchJson, TtlCache } = require('../../utils/httpClient');
+
+const geoCache = new TtlCache(200);
+
 class WeatherProvider {
   constructor() {
     this.name = 'Open-Meteo Weather API';
-    // Curated default coordinates for popular destinations if geocode unavailable
-    this.cityCoords = {
-      dubai: { lat: 25.2048, lng: 55.2708 },
-      goa: { lat: 15.2993, lng: 74.124 },
-      paris: { lat: 48.8566, lng: 2.3522 },
-      tokyo: { lat: 35.6762, lng: 139.6503 },
-      mumbai: { lat: 19.076, lng: 72.8777 },
-      delhi: { lat: 28.6139, lng: 77.209 },
-      london: { lat: 51.5074, lng: -0.1278 },
-      newyork: { lat: 40.7128, lng: -74.006 },
-    };
   }
 
-  /**
-   * Get current live weather for location
-   * @param {string|object} location
-   * @returns {Promise<object>} Current weather snapshot
-   */
-  async getCurrentWeather(location) {
-    const coords = this._getCoordinates(location);
-    try {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lng}&current_weather=true`;
-      const res = await fetch(url);
-      const data = await res.json();
+  async _resolveCoordinates(loc) {
+    if (loc && typeof loc === 'object' && Number.isFinite(loc.lat) && Number.isFinite(loc.lng) && (loc.lat !== 0 || loc.lng !== 0)) {
+      return { lat: Number(loc.lat), lng: Number(loc.lng) };
+    }
+    const name = typeof loc === 'string' ? loc.trim() : '';
+    if (!name) return { lat: 20.5937, lng: 78.9629 };
 
-      if (data && data.current_weather) {
+    const cached = geoCache.get(name.toLowerCase());
+    if (cached) return cached;
+
+    try {
+      const params = new URLSearchParams({
+        name,
+        countryCode: 'IN',
+        count: '1',
+        language: 'en',
+        format: 'json',
+      });
+      const data = await fetchJson(`https://geocoding-api.open-meteo.com/v1/search?${params}`, { timeoutMs: 6000 });
+      const top = data?.results?.[0];
+      if (top && Number.isFinite(top.latitude) && Number.isFinite(top.longitude)) {
+        const coords = { lat: Number(top.latitude), lng: Number(top.longitude) };
+        geoCache.set(name.toLowerCase(), coords, 12 * 60 * 60 * 1000);
+        return coords;
+      }
+    } catch (err) {
+      console.warn('[WeatherProvider] Geocode fallback:', err.message);
+    }
+
+    return { lat: 20.5937, lng: 78.9629 };
+  }
+
+  async getCurrentWeather(location) {
+    const coords = await this._resolveCoordinates(location);
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lng}&current_weather=true&timezone=Asia/Kolkata`;
+      const data = await fetchJson(url, { timeoutMs: 7000 });
+      if (data?.current_weather) {
         const cw = data.current_weather;
         const condition = this._mapWeatherCode(cw.weathercode);
         return {
@@ -44,37 +59,36 @@ class WeatherProvider {
         };
       }
     } catch (err) {
-      console.warn(`[WeatherProvider] Open-Meteo current weather fallback:`, err.message);
+      console.warn('[WeatherProvider] Open-Meteo current weather unavailable:', err.message);
     }
 
-    // High-accuracy fallback snapshot based on location
-    return this._getSimulatedWeatherSnapshot(location, new Date());
+    return {
+      location: typeof location === 'string' ? location : 'Destination',
+      tempC: null,
+      windSpeedKm: null,
+      condition: 'Forecast temporarily unavailable',
+      conditionCode: 'unknown',
+      isRainy: false,
+      isOutdoorFriendly: true,
+      source: 'UNAVAILABLE',
+    };
   }
 
-  /**
-   * Get 5-day to 7-day weather forecast for location
-   * @param {string|object} location
-   * @param {Date|string} startDate
-   * @param {number} daysCount
-   * @returns {Promise<Array<object>>} Daily weather forecast items
-   */
   async getForecast(location, startDate = new Date(), daysCount = 5) {
-    const coords = this._getCoordinates(location);
+    const coords = await this._resolveCoordinates(location);
     const start = startDate ? new Date(startDate) : new Date();
 
     try {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lng}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&timezone=auto`;
-      const res = await fetch(url);
-      const data = await res.json();
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lng}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum&timezone=Asia/Kolkata&forecast_days=16`;
+      const data = await fetchJson(url, { timeoutMs: 8000 });
 
-      if (data && data.daily && Array.isArray(data.daily.time)) {
+      if (data?.daily && Array.isArray(data.daily.time)) {
         const daily = data.daily;
         const forecast = [];
-
         for (let i = 0; i < Math.min(daysCount, daily.time.length); i++) {
           const dayDate = new Date(start.getTime() + i * 24 * 60 * 60 * 1000);
           const codeInfo = this._mapWeatherCode(daily.weathercode[i] || 0);
-          const rainProb = daily.precipitation_probability_max ? daily.precipitation_probability_max[i] : 10;
+          const rainProb = daily.precipitation_probability_max ? (daily.precipitation_probability_max[i] ?? 0) : 0;
           const tempMax = Math.round(daily.temperature_2m_max[i]);
           const tempMin = Math.round(daily.temperature_2m_min[i]);
 
@@ -87,93 +101,63 @@ class WeatherProvider {
             condition: codeInfo.label,
             conditionCode: codeInfo.code,
             isRainy: rainProb >= 40 || codeInfo.isRainy,
-            isOutdoorFriendly: rainProb < 35 && tempMax < 38 && !codeInfo.isRainy,
-            isExtremeHeat: tempMax >= 38,
+            isOutdoorFriendly: rainProb < 35 && tempMax < 39 && !codeInfo.isRainy,
+            isExtremeHeat: tempMax >= 39,
             advisory: this._buildWeatherAdvisory(codeInfo.label, rainProb, tempMax),
+            source: this.name,
           });
         }
         return forecast;
       }
     } catch (err) {
-      console.warn(`[WeatherProvider] Open-Meteo forecast fallback:`, err.message);
+      console.warn('[WeatherProvider] Open-Meteo forecast unavailable:', err.message);
     }
 
-    // Realistic fallback forecast array
-    const fallbackForecast = [];
+    const unavailableForecast = [];
     for (let i = 0; i < daysCount; i++) {
       const dayDate = new Date(start.getTime() + i * 24 * 60 * 60 * 1000);
-      const isRainyDay = i === 1; // Simulate rain on Day 2 for testing weather warnings
-      const tempMax = 28 + (i % 2);
-      const rainProb = isRainyDay ? 75 : 10;
-
-      fallbackForecast.push({
+      unavailableForecast.push({
         dayNumber: i + 1,
         date: dayDate.toISOString().split('T')[0],
-        tempMaxC: tempMax,
-        tempMinC: 22,
-        rainProbabilityPercent: rainProb,
-        condition: isRainyDay ? 'Moderate Rain & Thunderstorms' : 'Clear Sunny Skies',
-        conditionCode: isRainyDay ? 'rain' : 'clear',
-        isRainy: isRainyDay,
-        isOutdoorFriendly: !isRainyDay,
+        tempMaxC: null,
+        tempMinC: null,
+        rainProbabilityPercent: null,
+        condition: 'Live forecast unavailable',
+        conditionCode: 'unknown',
+        isRainy: false,
+        isOutdoorFriendly: true,
         isExtremeHeat: false,
-        advisory: isRainyDay
-          ? 'Rain forecast (~75% chance). Indoor activities recommended.'
-          : 'Clear & sunny. Ideal for outdoor sightseeing and beach visits.',
+        advisory: 'Check live local weather forecast for this Indian region before departure.',
+        source: 'UNAVAILABLE',
       });
     }
-
-    return fallbackForecast;
+    return unavailableForecast;
   }
 
-  /**
-   * Get historical climate averages for a month
-   */
   async getHistoricalClimate(location, month = 10) {
     return {
       location: typeof location === 'string' ? location : 'Destination',
       month,
-      avgHighC: 31,
-      avgLowC: 23,
-      historicalRainyDays: 2,
-      climateSummary: 'Warm tropical climate with high sunshine hours and clear coastal waters.',
+      avgHighC: null,
+      avgLowC: null,
+      historicalRainyDays: null,
+      climateSummary: 'Check India Meteorological Department (IMD) seasonal conditions for your selected month and state.',
     };
-  }
-
-  _getCoordinates(loc) {
-    if (typeof loc === 'object' && loc.lat && loc.lng) return loc;
-    const name = typeof loc === 'string' ? loc.toLowerCase() : 'dubai';
-    for (const [key, coords] of Object.entries(this.cityCoords)) {
-      if (name.includes(key)) return coords;
-    }
-    return this.cityCoords.dubai;
   }
 
   _mapWeatherCode(code) {
-    if (code === 0) return { label: 'Clear Sunny', code: 'clear', isRainy: false, isOutdoorFriendly: true };
+    if (code === 0) return { label: 'Clear Sky', code: 'clear', isRainy: false, isOutdoorFriendly: true };
     if ([1, 2, 3].includes(code)) return { label: 'Partly Cloudy', code: 'clouds', isRainy: false, isOutdoorFriendly: true };
-    if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { label: 'Light to Moderate Rain', code: 'rain', isRainy: true, isOutdoorFriendly: false };
-    if ([95, 96, 99].includes(code)) return { label: 'Thunderstorm & Heavy Rain', code: 'heavy_rain', isRainy: true, isOutdoorFriendly: false };
-    return { label: 'Sunny Intervals', code: 'clear', isRainy: false, isOutdoorFriendly: true };
+    if ([45, 48].includes(code)) return { label: 'Fog / Mist', code: 'fog', isRainy: false, isOutdoorFriendly: true };
+    if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { label: 'Rain Showers', code: 'rain', isRainy: true, isOutdoorFriendly: false };
+    if ([95, 96, 99].includes(code)) return { label: 'Thunderstorms', code: 'heavy_rain', isRainy: true, isOutdoorFriendly: false };
+    return { label: 'Fair Conditions', code: 'clear', isRainy: false, isOutdoorFriendly: true };
   }
 
   _buildWeatherAdvisory(label, rainProb, tempMax) {
-    if (rainProb >= 60) return `High rain probability (${rainProb}%). Move outdoor activities indoors.`;
-    if (tempMax >= 38) return `Extreme heat alert (${tempMax}°C). Schedule outdoor activities for early morning.`;
-    return `Pleasant weather conditions (${label}). Great for outdoor exploration.`;
-  }
-
-  _getSimulatedWeatherSnapshot(location, date) {
-    return {
-      location: typeof location === 'string' ? location : 'Destination',
-      tempC: 28,
-      windSpeedKm: 12,
-      condition: 'Clear Sunny',
-      conditionCode: 'clear',
-      isRainy: false,
-      isOutdoorFriendly: true,
-      source: this.name,
-    };
+    if (rainProb >= 60) return `High rain probability (${rainProb}%). Prioritize indoor heritage sites or keep rain gear ready.`;
+    if (tempMax >= 39) return `High heat alert (${tempMax}°C). Schedule outdoor sights in the early morning or after 4:30 PM.`;
+    return `${label} (${tempMax}°C max). Favorable for outdoor sightseeing.`;
   }
 }
 

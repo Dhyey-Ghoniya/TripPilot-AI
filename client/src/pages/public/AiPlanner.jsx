@@ -34,11 +34,11 @@ import { cleanDestinationName } from '../../utils/activityImageResolver';
 import { savePendingTripSession } from '../../utils/pendingTripStorage';
 
 const PRESET_PROMPTS = [
-  'Plan a 5-day trip to Dubai from Ahmedabad for 2 people.',
-  'Plan 5 days in Goa from Ahmedabad for 2.',
-  'Plan 7 days in Tokyo.',
-  'Plan Bali under ₹80,000.',
-  'Plan a 4-day trip to Reykjavik Iceland.',
+  'Plan a 7-day trip from Ahmedabad to Goa for 2 people under ₹40,000.',
+  'Plan a 4-day trip from Ahmedabad to Jaipur for 2 people.',
+  'Plan a 5-day trip from Surat to Tirthan Valley for 2.',
+  'Plan a 4-day trip from Mumbai to Gokarna under ₹25,000.',
+  'Plan a trip to Ziro Valley, Arunachal Pradesh.',
 ];
 
 const AiPlanner = () => {
@@ -298,7 +298,7 @@ const AiPlanner = () => {
                 type="text"
                 value={inputPrompt}
                 onChange={(e) => setInputPrompt(e.target.value)}
-                placeholder="Ask TripPilot AI (e.g. 'Plan 5 days in Dubai from Ahmedabad for 2')..."
+                placeholder="Ask TripPilot India (e.g. 'Plan a 7-day trip from Ahmedabad to Goa under ₹40,000')..."
                 className="flex-1 px-4 py-3 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary-500"
               />
               <Button

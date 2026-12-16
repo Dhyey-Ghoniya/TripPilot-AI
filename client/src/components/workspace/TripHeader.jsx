@@ -9,13 +9,14 @@ import {
   AlertCircle,
   Printer,
   Bookmark,
+  ArrowRight,
 } from 'lucide-react';
 import Card from '../common/Card';
 import Button from '../ui/Button';
 import Badge from '../ui/Badge';
 import { getG8TripDestinationPhoto } from '../../utils/g8TripDestinationPhotos';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
 import ActivityPhoto from '../common/ActivityPhoto';
-import ScrapbookDoodles from '../common/ScrapbookDoodles';
 
 const TripHeader = ({ trip, itinerary, onBookFlights, onShareTrip, onExportTrip, onSaveTrip, isReadOnly = false }) => {
   if (!trip) return null;
@@ -23,17 +24,17 @@ const TripHeader = ({ trip, itinerary, onBookFlights, onShareTrip, onExportTrip,
   const originName = trip.origin?.name || trip.origin?.city || 'Ahmedabad';
   const destName = trip.destinations?.[0]?.name || trip.destination?.name || 'Destination';
   const destinationPhoto = getG8TripDestinationPhoto(destName);
-  const scrapbookPhotos = [
+  const galleryPhotos = [
     { activity: `${destName} coastline and beaches`, location: destName, caption: `${destName} coastline` },
     { activity: `${destName} historic landmarks and architecture`, location: destName, caption: `${destName} historic sites` },
     { activity: `${destName} local cuisine and food`, location: destName, caption: `${destName} local food` },
   ].slice(0, destinationPhoto ? 2 : 3);
+
   const duration = trip.dates?.durationDays || itinerary?.days?.length || 1;
   const travelersCount = trip.travelers?.count || 2;
   const totalBudget = trip.budget?.total || 50000;
   const currency = trip.budget?.currency === 'INR' ? '₹' : (trip.budget?.currency || '₹');
 
-  // Format dates
   const formatDate = (dateStr) => {
     if (!dateStr) return null;
     const d = new Date(dateStr);
@@ -45,149 +46,135 @@ const TripHeader = ({ trip, itinerary, onBookFlights, onShareTrip, onExportTrip,
   const hasDates = Boolean(startDateFormatted && endDateFormatted);
 
   return (
-    <Card className="relative overflow-hidden scrapbook-paper p-6 text-stone-900 space-y-5">
-      <ScrapbookDoodles className="right-0 top-0 h-32 w-56 opacity-70" />
-      {/* Top Row: Meta Badges & Quick Action Buttons */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-dashed border-[#bca987]">
+    <Card className="relative overflow-hidden p-6 space-y-5">
+      {/* Top Row: Status & Actions */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E4E7EB] dark:border-slate-800">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="accent" size="sm" className="font-bold">
+          <Badge variant="secondary" size="sm">
             {trip.status?.toUpperCase() || 'PLANNING'}
           </Badge>
-          <span className="scrapbook-stamp px-3 py-1 text-xs text-stone-800 font-typewriter">ID: {trip.shareSettings?.shareCode || trip._id?.slice(-6) || 'TPS-882'}</span>
+          <span className="rounded-md border border-[#E4E7EB] bg-[#F7F8F5] px-2.5 py-1 font-mono text-xs font-semibold text-[#202B38] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            ID: {trip.shareSettings?.shareCode || trip._id?.slice(-6) || 'TPS-882'}
+          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {!isReadOnly && onSaveTrip && (
-            <Button
-              variant="outline"
-              size="sm"
-              icon={Bookmark}
-              className="border-[#bca987] text-stone-700 hover:bg-[#f4ead9] hover:text-stone-900"
-              onClick={onSaveTrip}
-            >
+            <Button variant="outline" size="sm" icon={Bookmark} onClick={onSaveTrip}>
               Save Itinerary
             </Button>
           )}
 
-          <Button
-            variant="outline"
-            size="sm"
-            icon={Printer}
-            className="border-[#bca987] text-stone-700 hover:bg-[#f4ead9] hover:text-stone-900"
-            onClick={onExportTrip || (() => window.print())}
-          >
+          <Button variant="outline" size="sm" icon={Printer} onClick={onExportTrip || (() => window.print())}>
             Export / Print
           </Button>
 
-          {!isReadOnly && <Button
-            variant="outline"
-            size="sm"
-            icon={Share2}
-            className="border-[#bca987] text-stone-700 hover:bg-[#f4ead9] hover:text-stone-900"
-            onClick={onShareTrip}
-          >
-            Share
-          </Button>}
+          {!isReadOnly && (
+            <Button variant="outline" size="sm" icon={Share2} onClick={onShareTrip}>
+              Share
+            </Button>
+          )}
 
           {onBookFlights && (
-            <Button
-              variant="primary"
-              size="sm"
-              icon={Plane}
-              className="bg-[#f2a7a0] hover:bg-[#e78b84] text-stone-900 font-bold"
-              onClick={onBookFlights}
-            >
+            <Button variant="teal" size="sm" icon={Plane} onClick={onBookFlights}>
               Flight Corridors
             </Button>
           )}
         </div>
       </div>
 
-      {(scrapbookPhotos.length > 0 || destinationPhoto) && (
-        <div className="relative z-10 flex min-h-40 items-center justify-center gap-3 py-3 sm:min-h-48 sm:justify-end sm:pr-8">
-      {destinationPhoto && (
-            <figure className="scrapbook-polaroid scrapbook-wiggle w-[30%] max-w-40 rotate-[-6deg]">
-              <img src={destinationPhoto} alt={`${destName} destination`} className="h-24 w-full object-cover sm:h-32" loading="lazy" />
-              <figcaption className="font-scrap-note mt-2 text-center text-base font-bold leading-tight text-stone-800">
-                {destName} <a href="https://g8trip.com/" target="_blank" rel="noreferrer" className="text-xs underline">G8Trip</a>
-              </figcaption>
-            </figure>
-          )}
-          {scrapbookPhotos.map((activity, index) => (
-            <figure key={activity.caption} className={`scrapbook-polaroid scrapbook-wiggle w-[30%] max-w-40 ${['rotate-[2deg]', 'rotate-[8deg]', '-rotate-[3deg]'][index]}`}>
-              <ActivityPhoto
-                activity={activity}
-                destination={destName}
-                activityKey={`scrapbook-${destName}-${activity.caption}`}
-                className="h-24 w-full object-cover sm:h-32"
-              />
-              <figcaption className="font-scrap-note mt-2 line-clamp-2 text-center text-base font-bold leading-tight text-stone-800">
-                {activity.caption}
-              </figcaption>
-            </figure>
-          ))}
-          <span className="scrapbook-stamp absolute bottom-0 left-2 rotate-[-5deg] px-2 py-1 text-[9px] font-semibold text-stone-800">TRIP NOTES · {destName.toUpperCase()}</span>
-        </div>
-      )}
+      {/* Main Title & Photo Gallery Strip */}
+      <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#16A6A1]">
+            <span>{originName}</span>
+            <ArrowRight className="h-3.5 w-3.5 text-[#788493]" aria-hidden="true" />
+            <span>{destName}</span>
+          </div>
 
-      {/* Main Title & Route Row */}
-      <div className="relative z-10 space-y-1.5">
-        <div className="flex items-center gap-2 text-[#954440] text-xs font-bold uppercase tracking-wider">
-          <span>{originName}</span>
-          <span className="text-stone-400">→</span>
-          <span>{destName}</span>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#101D2C] dark:text-white tracking-tight">
+            {trip.title || `${duration}-Day Journey to ${destName}`}
+          </h1>
         </div>
 
-        <h1 className="relative z-10 text-2xl sm:text-4xl font-black text-stone-900 tracking-tight">
-          {trip.title || `${duration}-Day Journey to ${destName}`}
-        </h1>
+        {(galleryPhotos.length > 0 || destinationPhoto) && (
+          <div className="grid grid-cols-3 gap-2.5">
+            {destinationPhoto && (
+              <figure className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
+                <img
+                  src={getProxiedImageUrl(destinationPhoto)}
+                  alt={`${destName} destination`}
+                  className="h-20 w-full object-cover sm:h-24"
+                  decoding="async"
+                />
+                <figcaption className="truncate px-2 py-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  {destName}
+                </figcaption>
+              </figure>
+            )}
+            {galleryPhotos.map((activity) => (
+              <figure
+                key={activity.caption}
+                className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800"
+              >
+                <ActivityPhoto
+                  activity={activity}
+                  destination={destName}
+                  activityKey={`scrapbook-${destName}-${activity.caption}`}
+                  className="h-20 w-full object-cover sm:h-24"
+                />
+                <figcaption className="truncate px-2 py-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  {activity.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Structured Info Bar */}
-      <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 border-t border-dashed border-[#bca987] text-xs">
-        {/* Dates */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-200/80 dark:border-slate-800 text-xs">
         <div className="space-y-1">
-          <span className="text-stone-500 font-medium flex items-center gap-1">
-            <Calendar className="w-3.5 h-3.5 text-[#4b7d67]" />
+          <span className="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
             Travel Dates
           </span>
           {hasDates ? (
-            <p className="font-bold text-stone-900 text-sm">
+            <p className="font-semibold text-slate-900 dark:text-white text-sm">
               {startDateFormatted} to {endDateFormatted}
             </p>
           ) : (
-            <span className="text-amber-400 font-semibold flex items-center gap-1">
-              <AlertCircle className="w-3 h-3" />
+            <span className="text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" />
               Dates to be confirmed
             </span>
           )}
         </div>
 
-        {/* Duration */}
         <div className="space-y-1">
-          <span className="text-stone-500 font-medium flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5 text-[#4b7d67]" />
+          <span className="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
             Total Duration
           </span>
-          <p className="font-bold text-stone-900 text-sm">{duration} Days ({Math.max(1, duration - 1)} Nights)</p>
+          <p className="font-semibold text-slate-900 dark:text-white text-sm">
+            {duration} Days ({Math.max(1, duration - 1)} Nights)
+          </p>
         </div>
 
-        {/* Travelers */}
         <div className="space-y-1">
-          <span className="text-stone-500 font-medium flex items-center gap-1">
-            <Users className="w-3.5 h-3.5 text-[#4b7d67]" />
+          <span className="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+            <Users className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
             Travelers
           </span>
-          <p className="font-bold text-stone-900 text-sm">{travelersCount} Traveler(s)</p>
+          <p className="font-semibold text-slate-900 dark:text-white text-sm">{travelersCount} Traveler(s)</p>
         </div>
 
-        {/* Total Budget */}
         <div className="space-y-1">
-          <span className="text-stone-500 font-medium flex items-center gap-1">
-            <Wallet className="w-3.5 h-3.5 text-[#4b7d67]" />
+          <span className="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+            <Wallet className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
             Estimated Budget
           </span>
-          <p className="font-bold text-[#954440] text-sm">
+          <p className="font-bold text-[#16A6A1] text-sm">
             {currency}{totalBudget.toLocaleString()}
           </p>
         </div>

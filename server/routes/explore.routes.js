@@ -9,4 +9,7 @@ router.get('/', optionalAuth, (req, res, next) => exploreController.getExploreDa
 // POST /api/v1/explore/ai-discovery - Natural language AI discovery
 router.post('/ai-discovery', optionalAuth, (req, res, next) => exploreController.handleAiDiscovery(req, res, next));
 
+// GET /api/explore/restaurants - Real OpenStreetMap / Google Places restaurants in India
+router.get('/restaurants', optionalAuth, (req, res, next) => exploreController.searchRestaurants(req, res, next));
+
 module.exports = router;

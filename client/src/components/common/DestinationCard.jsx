@@ -4,6 +4,8 @@ import { Star, MapPin, Heart, ArrowRight, Wallet } from 'lucide-react';
 import Card from './Card';
 import Badge from '../ui/Badge';
 import Button from '../ui/Button';
+import { TiltCard } from './MotionPrimitives';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
 
 const DestinationCard = ({
   destination,
@@ -15,10 +17,11 @@ const DestinationCard = ({
 
   const destId = destination._id || destination.id;
   const slug = destination.slug || destination.id;
-  const coverImg =
+  const coverImg = getProxiedImageUrl(
     destination.coverImage ||
     destination.imageUrl ||
-    'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80';
+    'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80'
+  );
 
   const categoryName =
     Array.isArray(destination.categories) && destination.categories.length > 0
@@ -42,18 +45,20 @@ const DestinationCard = ({
   };
 
   return (
+    <TiltCard className={`h-full rounded-xl ${className}`}>
     <Card
       hover
-      className={`group overflow-hidden flex flex-col p-0 border border-slate-100 dark:border-slate-800 ${className}`}
+      className="group h-full overflow-hidden flex flex-col p-0 border border-slate-200/80 dark:border-slate-800"
     >
       {/* Image Banner */}
       <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
         <img
           src={coverImg}
           alt={destination.name || destination.title}
-          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
+          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
           loading="lazy"
         />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-85 transition-opacity duration-300" />
 
         {/* Wishlist Heart Toggle */}
         <button
@@ -124,6 +129,7 @@ const DestinationCard = ({
         </div>
       </div>
     </Card>
+    </TiltCard>
   );
 };
 

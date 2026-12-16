@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Clock,
   MapPin,
@@ -13,6 +14,7 @@ import {
   MoveRight,
   Info,
   Navigation,
+  Utensils,
 } from 'lucide-react';
 import Card from '../common/Card';
 import Button from '../ui/Button';
@@ -93,19 +95,27 @@ const InteractiveTimeline = ({
       {/* Day Picker & Header Controls */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-slate-800">
         {/* Day Selector Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full scrollbar-none">
           {days.map((d) => {
             const isSelected = d.dayNumber === selectedDay;
             return (
               <button
                 key={d.dayNumber}
+                type="button"
                 onClick={() => onSelectDay(d.dayNumber)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 ${
+                className={`relative px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-colors flex items-center gap-1.5 ${
                   isSelected
-                    ? 'bg-secondary-600 text-white shadow-md'
+                    ? 'text-white'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
+                {isSelected && (
+                  <motion.span
+                    layoutId="timeline-day-pill"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-[#16A6A1] shadow-sm -z-10"
+                  />
+                )}
                 <span>Day {d.dayNumber}</span>
                 <span className="text-[10px] opacity-80">({d.activities?.length || 0})</span>
               </button>
@@ -136,17 +146,17 @@ const InteractiveTimeline = ({
 
       {/* Selected Day Theme Banner */}
       {currentDayObj && (
-        <Card className="p-4 bg-gradient-to-r from-primary-950 via-slate-900 to-primary-900 text-white border-none flex items-center justify-between">
+        <Card className="p-4 bg-[#101D2C] text-white border-none flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-secondary-400 block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF9F68] block">
               Day {currentDayObj.dayNumber} Focus
             </span>
-            <h3 className="text-lg font-black">{currentDayObj.title || `Day ${currentDayObj.dayNumber}`}</h3>
+            <h3 className="font-display text-lg font-bold text-white">{currentDayObj.title || `Day ${currentDayObj.dayNumber}`}</h3>
             <p className="text-xs text-slate-300 mt-0.5">{currentDayObj.summary}</p>
           </div>
           <div className="text-right shrink-0">
-            <span className="text-[10px] text-slate-400 uppercase font-bold block">Estimated Cost</span>
-            <span className="text-base font-black text-emerald-400">
+            <span className="text-[10px] text-[#788493] uppercase font-bold block">Estimated Cost</span>
+            <span className="text-base font-bold text-[#16A6A1]">
               ₹{(currentDayObj.estimatedDayCost || 0).toLocaleString()}
             </span>
           </div>
@@ -166,16 +176,24 @@ const InteractiveTimeline = ({
         </Card>
       ) : (
         <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
+          <AnimatePresence mode="popLayout">
           {currentDayObj.activities.map((item, index) => {
             const categoryStyle =
               CATEGORY_COLORS[item.category] ||
               'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200';
 
             return (
-              <div key={item._id || index} className="relative group">
+              <motion.div
+                key={item._id || `${selectedDay}-${index}`}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
+                className="relative group"
+              >
                 {/* Node Timeline Marker */}
-                <div className="absolute -left-6 sm:-left-8 top-4 w-6 h-6 rounded-full bg-white dark:bg-slate-900 border-2 border-secondary-500 text-secondary-600 flex items-center justify-center shadow-md">
-                  <div className="w-2 h-2 rounded-full bg-secondary-500" />
+                <div className="absolute -left-6 sm:-left-8 top-4 w-6 h-6 rounded-md bg-white dark:bg-slate-900 border-2 border-secondary-500 text-secondary-600 flex items-center justify-center shadow-md">
+                  <div className="w-2 h-2 rounded-sm bg-secondary-500" />
                 </div>
 
                 <Card className="p-0 overflow-hidden hover:shadow-lg transition border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row">
@@ -250,12 +268,17 @@ const InteractiveTimeline = ({
                       <div className="flex items-center gap-4 text-slate-600 dark:text-slate-400">
                         <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                           <DollarSign className="w-3.5 h-3.5" />
-                          ₹{(item.estimatedCost || 0).toLocaleString()}{item.notes?.includes('Estimated flight allowance for budgeting, not a fare') ? ' estimated allowance' : ''}
+                          {item.estimatedCost > 0 ? `~₹${Number(item.estimatedCost).toLocaleString('en-IN')} est.` : 'Free / Open Access'}
                         </span>
                         <span className="flex items-center gap-1 text-[11px]">
                           <Navigation className="w-3 h-3 text-sky-500" />
-                          Next Transit: {item.transportModeToNext || 'Taxi'} ({item.transportDurationMinutes || 15} mins)
+                          {item.distanceToNextKm ? `${item.distanceToNextKm} km · ` : ''}{item.transportModeToNext || 'Cab'} ({item.transportDurationMinutes || 15} mins)
                         </span>
+                        {item.mapUrl && (
+                          <a href={item.mapUrl} target="_blank" rel="noreferrer" className="text-[11px] font-semibold text-[#16A6A1] hover:underline">
+                            Map
+                          </a>
+                        )}
                       </div>
 
                       {item.notes && (
@@ -266,10 +289,49 @@ const InteractiveTimeline = ({
                     </div>
                   </div>
                 </Card>
-              </div>
+              </motion.div>
             );
           })}
+          </AnimatePresence>
         </div>
+      )}
+
+      {/* Nearby Restaurants for Current Day */}
+      {Array.isArray(currentDayObj?.recommendedRestaurants) && currentDayObj.recommendedRestaurants.length > 0 && (
+        <Card className="p-5 space-y-3 border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#16A6A1]">
+            <Utensils className="w-4 h-4" />
+            <span>Nearby Indian Dining Options for Day {selectedDay}</span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {currentDayObj.recommendedRestaurants.map((rest, idx) => (
+              <div key={rest.restaurantId || rest.name || idx} className="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-800/40">
+                {rest.imageUrl ? (
+                  <img
+                    src={rest.imageUrl.startsWith('/api/') ? rest.imageUrl : `/api/images/proxy?url=${encodeURIComponent(rest.imageUrl)}`}
+                    alt={rest.name}
+                    className="h-24 w-full object-cover"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="h-14 flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-400">
+                    No photo available
+                  </div>
+                )}
+                <div className="p-3 space-y-1">
+                  <p className="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">{rest.name}</p>
+                  <p className="text-[11px] text-slate-500 line-clamp-1">{rest.cuisine}{rest.vegetarianFriendly ? ' · Vegetarian' : ''}</p>
+                  {rest.priceRange && <p className="text-[10px] text-slate-400">{rest.priceRange}</p>}
+                  {rest.mapUrl && (
+                    <a href={rest.mapUrl} target="_blank" rel="noreferrer" className="text-[10px] font-semibold text-[#16A6A1] hover:underline inline-block pt-1">
+                      Open Map
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
       )}
 
       {/* ADD ACTIVITY MODAL */}
@@ -286,7 +348,7 @@ const InteractiveTimeline = ({
             </label>
             <input
               type="text"
-              placeholder="e.g. Visit Burj Khalifa Observation Deck"
+              placeholder="e.g. Visit Fort Aguada or Sunset Point"
               value={newActivityForm.activity}
               onChange={(e) => setNewActivityForm({ ...newActivityForm, activity: e.target.value })}
               className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold"
@@ -326,7 +388,7 @@ const InteractiveTimeline = ({
             </label>
             <input
               type="text"
-              placeholder="Downtown Dubai"
+              placeholder="e.g. North Goa / Old City"
               value={newActivityForm.location}
               onChange={(e) => setNewActivityForm({ ...newActivityForm, location: e.target.value })}
               className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"

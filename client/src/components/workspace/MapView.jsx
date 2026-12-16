@@ -25,8 +25,8 @@ const isValidCoordinate = (coordinates) => (
   Number.isFinite(coordinates?.lat) && Number.isFinite(coordinates?.lng) && (coordinates.lat !== 0 || coordinates.lng !== 0)
 );
 
-const markerColor = (marker) => marker.category === 'hotel' ? '#d97706' : marker.category === 'restaurant' ? '#ea580c' : '#0d9488';
-const routeColor = (mode) => mode === 'Walking' ? '#0d9488' : mode === 'Metro' ? '#2563eb' : mode === 'Train' ? '#7c3aed' : mode === 'Car' ? '#ea580c' : '#0891b2';
+const markerColor = (marker) => marker.category === 'hotel' ? '#d97706' : marker.category === 'restaurant' ? '#ea580c' : '#16A6A1';
+const routeColor = (mode) => mode === 'Walking' ? '#16A6A1' : mode === 'Metro' ? '#0284c7' : mode === 'Train' ? '#101D2C' : mode === 'Car' ? '#FF9F68' : '#0d9488';
 
 const MapView = ({ trip, itinerary, selectedDay = 1, activeMode: selectedMode, onModeChange, onTelemetryChange }) => {
   const mapContainerRef = useRef(null);

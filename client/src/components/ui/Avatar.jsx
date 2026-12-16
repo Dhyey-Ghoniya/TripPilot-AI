@@ -1,4 +1,5 @@
 import React from 'react';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
 
 const Avatar = ({ src, alt = 'User avatar', name = '', size = 'md', className = '' }) => {
   const sizes = {
@@ -21,7 +22,7 @@ const Avatar = ({ src, alt = 'User avatar', name = '', size = 'md', className = 
   return (
     <div className={`relative inline-block rounded-full overflow-hidden shrink-0 ${sizes[size]} ${className}`}>
       {src ? (
-        <img src={src} alt={alt} className="w-full h-full object-cover" />
+        <img src={getProxiedImageUrl(src)} alt={alt} className="w-full h-full object-cover" />
       ) : (
         <div className="w-full h-full bg-[#f2a7a0] text-stone-900 font-semibold flex items-center justify-center">
           {getInitials(name)}

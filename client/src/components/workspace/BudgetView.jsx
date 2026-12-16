@@ -464,9 +464,7 @@ const BudgetView = ({ trip, itinerary }) => {
     return formatCurrency(value, source);
   };
 
-  const availableCurrencies = exchangeRates
-    ? Object.keys(exchangeRates.rates).filter((code) => ['INR', 'USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD', 'SGD', 'CHF'].includes(code)).sort()
-    : [];
+  const availableCurrencies = ['INR'];
   const hasConvertedAmounts = activeCurrency !== currency || expenses.some((expense) => expense.currency && expense.currency !== activeCurrency);
 
   // Donut segments

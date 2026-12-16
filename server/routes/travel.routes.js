@@ -28,4 +28,38 @@ const optionalAuthenticate = (req, res, next) => {
 
 router.post('/plan', optionalAuthenticate, aiController.planTrip);
 
+router.post('/transport', optionalAuthenticate, async (req, res, next) => {
+  try {
+    const destinationResolver = require('../services/destinationResolver.service');
+    const transportService = require('../services/transport.service');
+    const ApiResponse = require('../utils/apiResponse');
+    const { origin, destination, departureDate, returnDate, travelersCount = 2, budget = null, preferRoadTrip = false } = req.body || {};
+    if (!origin || !destination) {
+      return ApiResponse.error(res, 'Both origin and destination in India are required.', 400);
+    }
+    const [originContext, destinationContext] = await Promise.all([
+      destinationResolver.resolveDestination(origin, { includeResearch: false }),
+      destinationResolver.resolveDestination(destination, { includeResearch: false }),
+    ]);
+    if (!originContext?.isResolved) {
+      return ApiResponse.error(res, originContext?.message || 'Origin must be within India.', 400);
+    }
+    if (!destinationContext?.isResolved) {
+      return ApiResponse.error(res, destinationContext?.message || 'Destination must be within India.', 400);
+    }
+    const plan = await transportService.planRoute({
+      originContext,
+      destinationContext,
+      departureDate,
+      returnDate,
+      travelersCount: Number(travelersCount) || 2,
+      budgetTotal: budget ? Number(budget) : null,
+      preferRoadTrip: Boolean(preferRoadTrip),
+    });
+    return ApiResponse.success(res, plan, 'Indian transport route calculated');
+  } catch (err) {
+    next(err);
+  }
+});
+
 module.exports = router;

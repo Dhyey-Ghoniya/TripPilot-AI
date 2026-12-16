@@ -113,7 +113,7 @@ const AdminSettings = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Select
               label="Default Base Currency"
-              options={['INR', 'USD', 'EUR', 'GBP', 'AED']}
+              options={['INR']}
               value={config.defaultCurrency || 'INR'}
               onChange={(e) => setConfig({ ...config, defaultCurrency: e.target.value })}
             />

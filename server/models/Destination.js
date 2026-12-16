@@ -69,7 +69,7 @@ const DestinationSchema = new mongoose.Schema(
     description: { type: String, required: true },
     shortDescription: { type: String, required: true },
     images: [{ type: String }],
-    coverImage: { type: String, required: true },
+    coverImage: { type: String, default: '' },
     categories: [{ type: String, enum: CATEGORIES_ENUM }],
     tags: [{ type: String }],
     estimatedBudget: { type: EstimatedBudgetSchema, required: true },

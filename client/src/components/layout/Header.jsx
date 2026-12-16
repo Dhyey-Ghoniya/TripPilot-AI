@@ -1,17 +1,28 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Bell, User, Settings, LogOut, Menu } from 'lucide-react';
+import { Search, User, Settings, LogOut, Menu, Sun, Moon } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import Avatar from '../ui/Avatar';
 import Dropdown from '../common/Dropdown';
 
 const Header = ({ title = 'Dashboard', onMobileMenuToggle }) => {
   const { user, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleLogout = async () => {
     await logout();
     navigate('/');
+  };
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    if (!q) return;
+    navigate(`/plan-trip?destination=${encodeURIComponent(q)}`);
+    setSearchQuery('');
   };
 
   const userMenuItems = [
@@ -23,54 +34,51 @@ const Header = ({ title = 'Dashboard', onMobileMenuToggle }) => {
   const fullName = user ? `${user.firstName} ${user.lastName}` : 'Traveler';
 
   return (
-    <header className="h-16 md:h-20 bg-[#fffaf1]/95 dark:bg-stone-900/95 backdrop-blur-md border-b border-[#bca987] px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 transition-colors">
-      <div className="flex items-center gap-4">
+    <header className="h-16 bg-white dark:bg-[#101D2C] border-b border-[#E4E7EB] dark:border-slate-800 px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30 transition-colors">
+      <div className="flex items-center gap-3">
         {onMobileMenuToggle && (
           <button
+            type="button"
             onClick={onMobileMenuToggle}
-            className="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+            aria-label="Open navigation menu"
+            className="lg:hidden p-2 rounded-lg text-[#202B38] dark:text-slate-300 hover:bg-[#F7F8F5] dark:hover:bg-slate-800 transition-colors"
           >
-            <Menu className="w-6 h-6" />
+            <Menu className="w-5 h-5" />
           </button>
         )}
-        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="font-display text-lg sm:text-xl font-bold text-[#101D2C] dark:text-white tracking-tight">
           {title}
         </h1>
       </div>
 
-      {/* Right Header Actions */}
-      <div className="flex items-center gap-3 sm:gap-4">
-        {/* Search Input (Desktop) */}
-        <div className="hidden md:flex relative w-64">
+      <div className="flex items-center gap-2.5 sm:gap-3">
+        <form onSubmit={handleSearchSubmit} className="hidden md:flex relative w-64">
           <input
             type="text"
-            placeholder="Search trips, places..."
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-none focus:outline-none focus:ring-2 focus:ring-secondary-500"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Quick plan a destination..."
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-[#F7F8F5] dark:bg-slate-800 text-[#202B38] dark:text-slate-200 border border-[#E4E7EB] dark:border-slate-700 placeholder-[#788493] focus:border-[#16A6A1] focus:bg-white dark:focus:bg-[#101D2C] focus:outline-none transition-colors"
           />
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-        </div>
+          <Search className="w-4 h-4 text-[#788493] absolute left-3 top-2.5" aria-hidden="true" />
+        </form>
 
-        {/* Notifications Icon */}
         <button
-          className="relative p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-          title="Notifications"
+          type="button"
+          onClick={toggleTheme}
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="p-2 rounded-lg text-[#788493] dark:text-slate-400 hover:bg-[#F7F8F5] dark:hover:bg-slate-800 hover:text-[#202B38] dark:hover:text-white transition-colors"
         >
-          <Bell className="w-5 h-5" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-accent-500 ring-2 ring-white dark:ring-slate-900 animate-pulse" />
+          {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
 
-        {/* Profile Dropdown */}
         <Dropdown
           trigger={
-            <div className="flex items-center gap-3 p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-              <Avatar
-                src={user?.profileImage}
-                name={fullName}
-                size="md"
-              />
+            <div className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-[#F7F8F5] dark:hover:bg-slate-800 transition-colors cursor-pointer">
+              <Avatar src={user?.profileImage} name={fullName} size="sm" />
               <div className="hidden sm:block text-left">
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">{fullName}</p>
-                <p className="text-[11px] text-slate-400">{user?.role || 'Explorer'}</p>
+                <p className="text-xs font-semibold text-[#202B38] dark:text-slate-200 leading-tight">{fullName}</p>
+                <p className="text-[11px] text-[#788493] leading-tight">{user?.role || 'Explorer'}</p>
               </div>
             </div>
           }

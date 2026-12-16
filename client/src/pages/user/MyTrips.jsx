@@ -9,6 +9,7 @@ import Modal from '../../components/common/Modal';
 import tripService from '../../services/tripService';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
 import {
   Plane,
   Calendar,
@@ -306,15 +307,15 @@ const MyTrips = () => {
       `}</style>
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E4E7EB] dark:border-slate-800 pb-6">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">My Trips</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm">
-            Central Trip Management Engine: manage upcoming journeys, drafts, saved blueprints, and completed travel history
+          <h1 className="font-display text-3xl font-bold text-[#101D2C] dark:text-white tracking-tight">My Trips</h1>
+          <p className="text-[#788493] dark:text-slate-400 text-sm mt-1">
+            Manage upcoming journeys, drafts, saved blueprints, and completed travel history
           </p>
         </div>
         <Link to="/plan-trip">
-          <Button variant="primary" size="md" icon={Plus} className="shadow-lg shadow-primary-500/20">
+          <Button variant="primary" size="md" icon={Plus}>
             Plan New Trip
           </Button>
         </Link>
@@ -388,9 +389,10 @@ const MyTrips = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {trips.map((trip) => {
             const destName = trip.destination?.name || 'Destination';
-            const imgUrl =
+            const imgUrl = getProxiedImageUrl(
               trip.destination?.coverImage ||
-              'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80';
+              'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80'
+            );
             const totalBudget = trip.budget?.total || 0;
 
             return (

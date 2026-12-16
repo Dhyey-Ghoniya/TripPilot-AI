@@ -1,6 +1,7 @@
 const AiSession = require('../models/AiSession');
 const travelOrchestrator = require('./travelOrchestrator.service');
 const aiExtractor = require('./aiExtractor.service');
+const destinationResolver = require('./destinationResolver.service');
 const llmChat = require('./llmChat.service');
 const planningBrief = require('./planningBrief.service');
 
@@ -23,7 +24,7 @@ class AiSessionService {
         messages: [
           {
             sender: 'assistant',
-            content: 'Hi! Where would you like to travel?',
+            content: 'Welcome to TripPilot India! Which Indian destination would you like to plan a trip for?',
             timestamp: new Date(),
           },
         ],
@@ -178,12 +179,22 @@ class AiSessionService {
         lowerMsg.includes('remove') ||
         lowerMsg.includes('hotel') ||
         lowerMsg.includes('restaurant') ||
+        lowerMsg.includes('food') ||
+        lowerMsg.includes('vegetarian') ||
         lowerMsg.includes('flight') ||
+        lowerMsg.includes('train') ||
+        lowerMsg.includes('bus') ||
+        lowerMsg.includes('departure') ||
+        lowerMsg.includes('origin') ||
+        lowerMsg.includes('less crowded') ||
+        lowerMsg.includes('crowded') ||
         lowerMsg.includes('checklist') ||
-        lowerMsg.includes('visa') ||
+        lowerMsg.includes('requirement') ||
         lowerMsg.includes('pack') ||
         lowerMsg.includes('road trip') ||
-        /\b(rain|raining|indoors|indoor|swap|replace|move|weather|optimi[sz]e|route|change day)\b/.test(lowerMsg));
+        lowerMsg.includes('budget') ||
+        lowerMsg.includes('under') ||
+        /\b(rain|raining|indoors|indoor|swap|replace|move|weather|optimi[sz]e|route|change\s+day|beaches|more\s+)\b/.test(lowerMsg));
 
     if (isExistingTripCmd) {
       const orchestratorResult = await travelOrchestrator.orchestrateTripPlanning({
@@ -227,6 +238,70 @@ class AiSessionService {
         }
       } catch (error) {
         console.warn('[AI session] Planning interpretation failed; keeping rule-based extraction:', error.message);
+      }
+    }
+
+    // Eager India-Only Validation before multi-turn follow-up prompts
+    if (!effectiveTripId && extraction.params?.destination && !['GREETING', 'START_OVER', 'GENERAL_QUESTION'].includes(extraction.intent)) {
+      const destCheck = await destinationResolver.resolveDestination(extraction.params.destination, { includeResearch: false });
+      if (destCheck?.isInternational || destCheck?.isSpecialDestination) {
+        const clearedParams = { ...extraction.params, destination: '' };
+        session.draftRequirements = clearedParams;
+        session.extractedParams = clearedParams;
+        session.lastAskedField = 'destination';
+        session.missingFields = ['destination', ...(extraction.missingFields || []).filter((f) => f !== 'destination')];
+        session.messages.push({ sender: 'assistant', content: destCheck.message, timestamp: new Date() });
+        await session.save();
+        return {
+          session,
+          orchestratorResult: {
+            status: 'international_rejected',
+            isComplete: false,
+            isInternational: true,
+            action: 'INDIA_ONLY_VALIDATION',
+            copilotMessage: destCheck.message,
+            draftRequirements: clearedParams,
+            missingFields: session.missingFields,
+            lastAskedField: 'destination',
+          },
+        };
+      }
+      if (destCheck?.isAmbiguous) {
+        session.draftRequirements = extraction.params;
+        session.extractedParams = extraction.params;
+        session.lastAskedField = 'destination';
+        session.messages.push({ sender: 'assistant', content: destCheck.copilotMessage, timestamp: new Date() });
+        await session.save();
+        return {
+          session,
+          orchestratorResult: {
+            status: 'need_clarification',
+            isComplete: false,
+            isAmbiguous: true,
+            action: 'AMBIGUOUS_DESTINATION',
+            copilotMessage: destCheck.copilotMessage,
+            candidates: destCheck.candidates,
+            draftRequirements: extraction.params,
+          },
+        };
+      }
+      if (destCheck && !destCheck.isResolved) {
+        const clearedParams = { ...extraction.params, destination: '' };
+        session.draftRequirements = clearedParams;
+        session.extractedParams = clearedParams;
+        session.lastAskedField = 'destination';
+        session.messages.push({ sender: 'assistant', content: destCheck.message, timestamp: new Date() });
+        await session.save();
+        return {
+          session,
+          orchestratorResult: {
+            status: 'need_clarification',
+            isComplete: false,
+            action: 'DESTINATION_NOT_FOUND',
+            copilotMessage: destCheck.message,
+            draftRequirements: clearedParams,
+          },
+        };
       }
     }
 

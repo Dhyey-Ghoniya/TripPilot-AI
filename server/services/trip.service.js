@@ -4,6 +4,7 @@ const Itinerary = require('../models/Itinerary');
 const Expense = require('../models/Expense');
 const User = require('../models/User');
 const { isTripOwner, canViewTrip, canEditTrip, assertTripEditAccess } = require('../utils/tripAccess');
+const destinationResolver = require('./destinationResolver.service');
 require('../models/Activity');
 
 class TripService {
@@ -103,27 +104,57 @@ class TripService {
     const endDate = dates?.endDate ? new Date(dates.endDate) : new Date(startDate.getTime() + 5 * 24 * 60 * 60 * 1000);
     const durationDays = dates?.durationDays || Math.max(1, Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1);
 
-    const destinationObj = typeof destination === 'string'
-      ? {
-          name: destination,
-          city: destination,
-          country: 'India',
-        }
-      : {
-          name: destination?.name || 'Destination',
-          city: destination?.city || '',
-          state: destination?.state || '',
-          country: destination?.country || 'India',
-          coordinates: destination?.coordinates || { lat: 0, lng: 0 },
-          coverImage: destination?.coverImage || 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80',
-        };
+    const rawDestQuery = typeof destination === 'string' ? destination : destination?.name || destination?.city || '';
+    const resolvedDest = rawDestQuery
+      ? await destinationResolver.resolveDestination(rawDestQuery, { includeResearch: true })
+      : null;
+
+    if (resolvedDest && !resolvedDest.isResolved) {
+      const err = new Error(resolvedDest.message || 'TripPilot AI currently supports travel planning within India only.');
+      err.statusCode = 400;
+      throw err;
+    }
+
+    let resolvedOrigin = null;
+    const rawOriginQuery = typeof origin === 'string' ? origin : origin?.name || origin?.city || '';
+    if (rawOriginQuery) {
+      resolvedOrigin = await destinationResolver.resolveDestination(rawOriginQuery, { includeResearch: false });
+      if (resolvedOrigin?.isInternational || resolvedOrigin?.isSpecialDestination) {
+        const err = new Error(resolvedOrigin.message || 'Origin city must be located within India.');
+        err.statusCode = 400;
+        throw err;
+      }
+    }
+
+    const destinationObj = {
+      name: resolvedDest?.name || destination?.name || rawDestQuery || 'India Destination',
+      city: resolvedDest?.city || destination?.city || rawDestQuery || '',
+      state: resolvedDest?.state || destination?.state || '',
+      country: 'India',
+      destinationType: resolvedDest?.destinationType || 'CITY',
+      coordinates: resolvedDest
+        ? { lat: resolvedDest.latitude, lng: resolvedDest.longitude }
+        : destination?.coordinates || { lat: 0, lng: 0 },
+      coverImage: resolvedDest?.coverImage || destination?.coverImage || '',
+    };
 
     const newTrip = new Trip({
       userId,
       title: title || `Trip to ${destinationObj.name}`,
       status: status || 'planning',
+      countryScope: 'India',
       destinations: [destinationObj],
-      origin: typeof origin === 'string' ? { name: origin, city: origin } : origin,
+      origin: resolvedOrigin?.isResolved
+        ? {
+            name: resolvedOrigin.name,
+            city: resolvedOrigin.city,
+            state: resolvedOrigin.state,
+            country: 'India',
+            coordinates: { lat: resolvedOrigin.latitude, lng: resolvedOrigin.longitude },
+          }
+        : typeof origin === 'string'
+          ? { name: origin, city: origin, country: 'India' }
+          : { ...(origin || {}), country: 'India' },
       dates: {
         startDate,
         endDate,
@@ -191,18 +222,33 @@ class TripService {
 
     assertTripEditAccess(trip, userId);
 
+    if (updateData.destination || updateData.destinations) {
+      const targetList = Array.isArray(updateData.destinations)
+        ? updateData.destinations.map((d) => d?.name || d?.city).filter(Boolean)
+        : [typeof updateData.destination === 'string' ? updateData.destination : updateData.destination?.name].filter(Boolean);
+      for (const q of targetList) {
+        const check = await destinationResolver.resolveDestination(q, { includeResearch: false });
+        if (!check?.isResolved) {
+          const err = new Error(check?.message || 'TripPilot AI currently supports travel planning within India only.');
+          err.statusCode = 400;
+          throw err;
+        }
+      }
+    }
+
     const allowedFields = [
       'title',
       'status',
-      'destination',
+      'destinations',
       'origin',
       'dates',
       'travelers',
       'budget',
       'flights',
-      'hotel',
+      'hotels',
       'activities',
-      'transport',
+      'restaurants',
+      'transportSegments',
       'travelStyle',
       'tags',
       'notes',

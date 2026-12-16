@@ -15,6 +15,7 @@ const optionalAuth = (req, res, next) => {
 
 // Public read routes
 router.get('/', optionalAuth, destinationController.getDestinations);
+router.get('/research', optionalAuth, destinationController.researchDestination);
 router.get('/slug/:slug', destinationController.getDestinationBySlug);
 router.get('/:id', destinationController.getDestinationById);
 router.get('/:destinationId/attractions', attractionController.getAttractionsByDestination);

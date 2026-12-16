@@ -1,6 +1,8 @@
 const Activity = require('../models/Activity');
 const Trip = require('../models/Trip');
 const Itinerary = require('../models/Itinerary');
+const destinationResolver = require('./destinationResolver.service');
+const indiaResearch = require('./indiaResearch.service');
 
 class ActivityService {
   constructor() {
@@ -44,7 +46,7 @@ class ActivityService {
    * Search activities across 14 categories with filtering & fit scoring
    */
   async searchActivities(searchParams = {}, userId = null) {
-    const destination = (searchParams.destination || 'Dubai').trim();
+    const destination = (searchParams.destination || 'Goa').trim();
     const category = searchParams.category && searchParams.category !== 'all' ? searchParams.category : null;
     const maxPrice = searchParams.price || searchParams.maxPrice ? Number(searchParams.price || searchParams.maxPrice) : null;
     const maxDuration = searchParams.duration ? Number(searchParams.duration) : null;
@@ -52,9 +54,16 @@ class ActivityService {
       ? (Array.isArray(searchParams.interests) ? searchParams.interests : searchParams.interests.split(',')).map((i) => i.trim().toLowerCase())
       : [];
 
+    const resolvedDest = await destinationResolver.resolveDestination(destination, { includeResearch: false });
+    if (resolvedDest?.isInternational || resolvedDest?.isSpecialDestination || !resolvedDest?.isResolved) {
+      const err = new Error(resolvedDest?.message || `TripPilot AI supports attractions within India only.`);
+      err.statusCode = 400;
+      throw err;
+    }
+
     // Query DB first
     let dbQuery = {
-      destinationName: { $regex: new RegExp(destination, 'i') },
+      destinationName: { $regex: new RegExp(resolvedDest.name, 'i') },
       isActive: true,
     };
 
@@ -64,10 +73,28 @@ class ActivityService {
 
     let results = await Activity.find(dbQuery).lean();
 
-    // If DB results are sparse, generate rich curated catalog for destination
+    // If DB results are sparse, dynamically research real Indian attractions via Overpass + Wikipedia
     if (!results || results.length < 5) {
-      const curated = this._getCuratedActivitiesCatalog(destination);
-      results = curated;
+      const researched = await indiaResearch.researchIndianDestination(resolvedDest);
+      results = (researched.attractions || []).map((spot) => ({
+        id: spot.id,
+        name: spot.name,
+        title: spot.name,
+        description: spot.description,
+        category: spot.category,
+        coordinates: spot.coordinates,
+        location: { address: spot.location, city: resolvedDest.name, latitude: spot.coordinates?.lat, longitude: spot.coordinates?.lng },
+        durationMinutes: spot.durationMinutes,
+        openingHours: spot.openingHours ? { open: spot.openingHours, close: '' } : null,
+        isIndoor: spot.isIndoor,
+        coverImage: spot.imageUrl || '',
+        images: spot.imageUrl ? [spot.imageUrl] : [],
+        imageSourceUrl: spot.imageSourceUrl || '',
+        imageAttribution: spot.imageAttribution || '',
+        mapUrl: spot.mapUrl,
+        price: { amount: 0, currency: 'INR' },
+        tags: [spot.category, resolvedDest.state].filter(Boolean),
+      }));
     }
 
     // Apply Filters
@@ -121,11 +148,11 @@ class ActivityService {
    * Calculate Activity Fit considering user interests, trip budget, itinerary location, opening hours, weather & transit
    */
   getActivityFit(activity, trip = null, searchParams = {}) {
-    const actLat = activity.coordinates?.lat || activity.location?.latitude || 25.1972;
-    const actLng = activity.coordinates?.lng || activity.location?.longitude || 55.2744;
+    const actLat = activity.coordinates?.lat || activity.location?.latitude || 20.5937;
+    const actLng = activity.coordinates?.lng || activity.location?.longitude || 78.9629;
 
-    const stayLat = trip?.hotel?.coordinates?.lat || trip?.destination?.coordinates?.lat || 25.1972;
-    const stayLng = trip?.hotel?.coordinates?.lng || trip?.destination?.coordinates?.lng || 55.2744;
+    const stayLat = trip?.hotels?.[0]?.coordinates?.lat || trip?.destinations?.[0]?.coordinates?.lat || 20.5937;
+    const stayLng = trip?.hotels?.[0]?.coordinates?.lng || trip?.destinations?.[0]?.coordinates?.lng || 78.9629;
 
     const distanceToStayKm = this.calculateDistanceKm(actLat, actLng, stayLat, stayLng);
     const estimatedTravelMinutes = Math.round(distanceToStayKm * 4 + 5);

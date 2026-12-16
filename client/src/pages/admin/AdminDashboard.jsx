@@ -4,6 +4,8 @@ import Card from '../../components/common/Card';
 import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
 import LoadingState from '../../components/common/LoadingState';
+import StatCard from '../../components/ui/StatCard';
+import PageHeader from '../../components/common/PageHeader';
 import {
   ShieldAlert,
   Users,
@@ -74,84 +76,50 @@ const AdminDashboard = () => {
 
   return (
     <div className="space-y-8 pb-12">
-      {/* Header Banner */}
-      <div className="bg-slate-900 border border-slate-800 p-8 rounded-3xl text-white space-y-4 shadow-2xl">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
-            <ShieldAlert className="w-4 h-4" />
-            <span>Administrative Control Center: Administration Hub</span>
-          </div>
-          <Badge variant="accent" size="sm">Admin Authorized</Badge>
-        </div>
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-black">TripPilot AI System Control</h1>
-          <p className="text-slate-400 text-xs sm:text-sm mt-1 max-w-2xl">
-            Manage users, curated content, travel collections, content moderation flags, system configurations, and external provider integration health.
-          </p>
-        </div>
+      <PageHeader
+        kicker="Administrative Control Center"
+        title="TripPilot AI System Control"
+        description="Manage users, curated content, travel collections, moderation flags, system configurations, and external provider integration health."
+        actions={<Badge variant="accent" size="sm">Admin Authorized</Badge>}
+      />
 
-        {/* Mandatory Infrastructure Notice */}
-        <div className="pt-4 border-t border-slate-800 flex items-center gap-3 text-xs text-amber-300 font-medium">
-          <Info className="w-5 h-5 shrink-0 text-amber-400" />
-          <span>
-            <strong>Architectural Guideline:</strong> {stats?.infrastructureNotice || 'The destination database is supporting infrastructure, NOT the primary product.'}
-          </span>
-        </div>
+      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center gap-3 text-xs text-slate-700 dark:text-slate-300">
+        <Info className="w-4 h-4 shrink-0 text-teal-600 dark:text-teal-400" />
+        <span>
+          <strong>Architectural Guideline:</strong> {stats?.infrastructureNotice || 'The destination database is supporting infrastructure, NOT the primary product.'}
+        </span>
       </div>
 
       {/* Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="p-6 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs uppercase font-bold text-slate-400">Total Users</span>
-            <Users className="w-5 h-5 text-sky-500" />
-          </div>
-          <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-            {stats?.users?.total || 0}
-          </h2>
-          <span className="text-[11px] font-semibold text-slate-500">
-            {stats?.users?.active || 0} Active • {stats?.users?.admins || 0} Admins
-          </span>
-        </Card>
-
-        <Card className="p-6 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs uppercase font-bold text-slate-400">Destinations</span>
-            <MapPin className="w-5 h-5 text-emerald-500" />
-          </div>
-          <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-            {stats?.destinations?.total || 0}
-          </h2>
-          <span className="text-[11px] font-semibold text-slate-500">
-            {stats?.destinations?.featured || 0} Featured Spots
-          </span>
-        </Card>
-
-        <Card className="p-6 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs uppercase font-bold text-slate-400">Curated Content</span>
-            <Compass className="w-5 h-5 text-amber-500" />
-          </div>
-          <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-            {(stats?.curatedContent?.activities || 0) + (stats?.curatedContent?.attractions || 0)}
-          </h2>
-          <span className="text-[11px] font-semibold text-slate-500">
-            {stats?.curatedContent?.collections || 0} Collections • {stats?.curatedContent?.activities || 0} Activities
-          </span>
-        </Card>
-
-        <Card className="p-6 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs uppercase font-bold text-slate-400">Pending Flags</span>
-            <Flag className="w-5 h-5 text-rose-500" />
-          </div>
-          <h2 className="text-3xl font-black text-slate-900 dark:text-white">
-            {stats?.reports?.pending || 0}
-          </h2>
-          <span className="text-[11px] font-semibold text-slate-500">
-            Community moderation queue
-          </span>
-        </Card>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <StatCard
+          label="Total Users"
+          value={stats?.users?.total || 0}
+          helper={`${stats?.users?.active || 0} Active · ${stats?.users?.admins || 0} Admins`}
+          icon={Users}
+          tone="teal"
+        />
+        <StatCard
+          label="Destinations"
+          value={stats?.destinations?.total || 0}
+          helper={`${stats?.destinations?.featured || 0} Featured Spots`}
+          icon={MapPin}
+          tone="emerald"
+        />
+        <StatCard
+          label="Curated Content"
+          value={(stats?.curatedContent?.activities || 0) + (stats?.curatedContent?.attractions || 0)}
+          helper={`${stats?.curatedContent?.collections || 0} Collections · ${stats?.curatedContent?.activities || 0} Activities`}
+          icon={Compass}
+          tone="amber"
+        />
+        <StatCard
+          label="Pending Flags"
+          value={stats?.reports?.pending || 0}
+          helper="Community moderation queue"
+          icon={Flag}
+          tone="slate"
+        />
       </div>
 
       {/* Provider Status Quick Summary Section */}

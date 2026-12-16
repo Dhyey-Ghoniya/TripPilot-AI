@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { getProxiedImageUrl } from '../../utils/imageUrl';
 
 const ImageLightboxModal = ({ isOpen, onClose, images = [], currentIndex = 0, onNavigate }) => {
   useEffect(() => {
@@ -55,7 +56,7 @@ const ImageLightboxModal = ({ isOpen, onClose, images = [], currentIndex = 0, on
       {/* Main Enlarged Image */}
       <div className="relative z-40 max-w-5xl max-h-[85vh] p-2">
         <img
-          src={images[currentIndex]}
+          src={getProxiedImageUrl(images[currentIndex])}
           alt={`Destination image ${currentIndex + 1}`}
           className="max-w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl mx-auto"
         />
