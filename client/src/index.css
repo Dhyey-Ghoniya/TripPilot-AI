@@ -4,42 +4,37 @@
 
 @layer base {
   :root {
-    --brand-navy: #101D2C;
-    --brand-teal: #16A6A1;
-    --brand-orange: #FF9F68;
-    --brand-bg: #F7F8F5;
+    --brand-navy: #0F1E2E;
+    --brand-teal: #226867;
+    --brand-orange: #D97736;
+    --brand-forest: #1B4332;
+    --brand-bg: #FAF8F5;
     --brand-surface: #FFFFFF;
-    --brand-text: #202B38;
-    --brand-muted: #788493;
-    --brand-border: #E4E7EB;
+    --brand-surface-low: #F5F1EB;
+    --brand-surface-container: #EFEAE2;
+    --brand-text: #1A1917;
+    --brand-muted: #57534E;
+    --brand-border: #DFD9D0;
   }
 
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    @apply min-h-screen flex flex-col bg-[#F7F8F5] text-[#202B38] dark:bg-[#0B141E] dark:text-slate-100 transition-colors duration-200;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    @apply min-h-screen flex flex-col bg-[#FAF8F5] text-[#1A1917] dark:bg-[#0F1722] dark:text-[#F5F1EB] transition-colors duration-200;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4 {
+  h1, h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  h3, h4 {
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  }
-
-  h1 {
-    @apply text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[#101D2C] dark:text-white;
-  }
-
-  h2 {
-    @apply text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#101D2C] dark:text-white;
-  }
-
-  h3 {
-    @apply text-lg sm:text-xl font-semibold tracking-[-0.015em] text-[#202B38] dark:text-white;
   }
 }
 
@@ -49,49 +44,19 @@
   }
 
   .section-kicker {
-    @apply inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#16A6A1]/10 text-[#128B87] border border-[#16A6A1]/25 dark:bg-[#16A6A1]/15 dark:text-[#76D1CE] dark:border-[#16A6A1]/30 text-[11px] font-semibold uppercase tracking-wider;
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#E6F4F3] text-[#226867] border border-[#226867]/20 dark:bg-[#00504F]/40 dark:text-[#90D2D0] dark:border-[#90D2D0]/25 text-[12px] font-semibold uppercase tracking-wider;
   }
 
   .planner-field {
-    @apply w-full px-4 py-2.5 rounded-lg bg-white dark:bg-[#101D2C] border border-[#E4E7EB] dark:border-slate-700 text-[#202B38] dark:text-white placeholder-[#788493] text-sm focus:outline-none focus:ring-2 focus:ring-[#16A6A1] focus:border-[#16A6A1] transition duration-200;
+    @apply w-full px-4 py-2.5 rounded-lg bg-white dark:bg-[#0B111A] border border-[#DFD9D0] dark:border-[#2C3A50] text-[#1A1917] dark:text-[#F5F1EB] placeholder-[#78716C] dark:placeholder-[#8E9196] text-sm focus:outline-none focus:ring-2 focus:ring-[#226867] focus:border-[#226867] transition duration-150;
   }
 
-  /* Navy + Teal + subtle Sunset Orange atmospheric gradient */
-  .hero-aurora-bg {
-    background:
-      radial-gradient(62% 72% at 14% 20%, rgba(22, 166, 161, 0.24), transparent 62%),
-      radial-gradient(45% 55% at 88% 22%, rgba(255, 159, 104, 0.14), transparent 58%),
-      #101D2C;
-  }
-
-  .subtle-grid-bg {
-    background-image: radial-gradient(rgba(16, 29, 44, 0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  .dark .subtle-grid-bg {
-    background-image: radial-gradient(rgba(120, 132, 147, 0.1) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-
-  .scrapbook-bg {
-    @apply bg-[#F7F8F5] dark:bg-[#0B141E];
-  }
-
-  .scrapbook-paper {
-    @apply bg-white dark:bg-[#101D2C] border border-[#E4E7EB] dark:border-slate-800 rounded-xl shadow-soft;
-  }
-
-  .scrapbook-polaroid {
-    @apply relative p-1.5 bg-white dark:bg-[#101D2C] border border-[#E4E7EB] dark:border-slate-700 rounded-xl shadow-card transition-transform duration-300;
-  }
-
-  .scrapbook-stamp {
-    @apply rounded-md border border-[#16A6A1]/30 bg-[#16A6A1]/10 text-[#128B87] dark:text-[#76D1CE] font-mono;
+  .editorial-card {
+    @apply bg-white dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] rounded-lg shadow-soft;
   }
 
   .shimmer-bar {
-    background: linear-gradient(90deg, rgba(120, 132, 147, 0.12) 25%, rgba(22, 166, 161, 0.18) 50%, rgba(120, 132, 147, 0.12) 75%);
+    background: linear-gradient(90deg, rgba(120, 113, 108, 0.12) 25%, rgba(34, 104, 103, 0.18) 50%, rgba(120, 113, 108, 0.12) 75%);
     background-size: 200% 100%;
     animation: shimmerSlide 1.5s infinite linear;
   }
@@ -116,11 +81,11 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-[#F7F8F5] dark:bg-[#0B141E];
+  @apply bg-[#FAF8F5] dark:bg-[#0F1722];
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-[#CBD3DC] dark:bg-slate-700 rounded-lg hover:bg-[#788493] dark:hover:bg-slate-600 transition-colors;
+  @apply bg-[#DFD9D0] dark:bg-[#2C3A50] rounded-lg hover:bg-[#78716C] dark:hover:bg-[#8E9196] transition-colors;
 }
 
 @keyframes shimmerSlide {
@@ -148,8 +113,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shimmer-bar,
-  .animate-fadeIn {
-    animation: none;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

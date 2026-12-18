@@ -5,19 +5,19 @@ const Badge = ({ children, variant = 'primary', size = 'md', className = '' }) =
   const baseStyles = 'inline-flex items-center gap-1 border font-semibold rounded-md tracking-wide';
 
   const variants = {
-    primary: 'bg-[#101D2C]/5 text-[#101D2C] border-[#E4E7EB] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
-    secondary: 'bg-[#16A6A1]/10 text-[#128B87] border-[#16A6A1]/25 dark:bg-[#16A6A1]/15 dark:text-[#76D1CE] dark:border-[#16A6A1]/30',
-    accent: 'bg-[#FF9F68]/15 text-[#9E4018] border-[#FF9F68]/35 dark:bg-[#FF9F68]/15 dark:text-[#FFCAAD] dark:border-[#FF9F68]/30',
-    emerald: 'bg-[#16A6A1]/10 text-[#128B87] border-[#16A6A1]/25 dark:bg-[#16A6A1]/15 dark:text-[#76D1CE] dark:border-[#16A6A1]/30',
-    success: 'bg-[#16A6A1]/10 text-[#128B87] border-[#16A6A1]/25 dark:bg-[#16A6A1]/15 dark:text-[#76D1CE] dark:border-[#16A6A1]/30',
-    warning: 'bg-[#FF9F68]/15 text-[#9E4018] border-[#FF9F68]/35 dark:bg-[#FF9F68]/15 dark:text-[#FFCAAD] dark:border-[#FF9F68]/30',
-    danger: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60',
-    neutral: 'bg-[#F7F8F5] text-[#788493] border-[#E4E7EB] dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+    primary: 'bg-[#0F1E2E]/5 text-[#0F1E2E] border-[#DFD9D0] dark:bg-[#233142] dark:text-[#E9F1FF] dark:border-[#2C3A50]',
+    secondary: 'bg-[#E6F4F3] text-[#226867] border-[#226867]/20 dark:bg-[#00504F]/50 dark:text-[#ABEFED] dark:border-[#90D2D0]/25',
+    accent: 'bg-[#FFEDE5] text-[#B95E1E] border-[#D97736]/30 dark:bg-[#753400]/50 dark:text-[#FFB68C] dark:border-[#FFB68C]/25',
+    emerald: 'bg-[#1B4332]/10 text-[#1B4332] border-[#1B4332]/25 dark:bg-[#1B4332]/40 dark:text-[#90D2D0] dark:border-[#1B4332]/60',
+    success: 'bg-[#1B4332]/10 text-[#1B4332] border-[#1B4332]/25 dark:bg-[#1B4332]/40 dark:text-[#90D2D0] dark:border-[#1B4332]/60',
+    warning: 'bg-[#FFEDE5] text-[#B95E1E] border-[#D97736]/30 dark:bg-[#753400]/50 dark:text-[#FFB68C] dark:border-[#FFB68C]/25',
+    danger: 'bg-[#BA1A1A]/10 text-[#BA1A1A] border-[#BA1A1A]/25 dark:bg-[#BA1A1A]/20 dark:text-rose-300 dark:border-[#BA1A1A]/40',
+    neutral: 'bg-[#F5F1EB] text-[#57534E] border-[#DFD9D0] dark:bg-[#1B2638] dark:text-[#C4C6CC] dark:border-[#2C3A50]',
   };
 
   const sizes = {
     xs: 'px-1.5 py-0.5 text-[10px]',
-    sm: 'px-2 py-0.5 text-[11px]',
+    sm: 'px-2.5 py-0.5 text-[11px]',
     md: 'px-2.5 py-1 text-xs',
     lg: 'px-3 py-1 text-sm',
   };

@@ -3,35 +3,35 @@ import { Link } from 'react-router-dom';
 import { cn } from '../../utils/cn';
 
 /**
- * Custom TripPilot AI Brand Mark (AI Compass + Trajectory Vector).
- * Works standalone (showText={false}) or with wordmark + optional tagline.
+ * Custom TripPilot AI Brand Mark matching the Stitch Editorial Travel Copilot identity.
  */
-export const BrandMark = ({ className = 'h-8 w-8', inverted = false }) => (
-  <svg
-    viewBox="0 0 40 40"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+export const BrandMark = ({ className = 'h-9 w-9', inverted = false }) => (
+  <div
     aria-hidden="true"
-    className={cn('shrink-0', className)}
+    className={cn(
+      'flex items-center justify-center rounded-xl shrink-0 shadow-sm border transition-transform duration-150',
+      inverted
+        ? 'bg-white/10 text-white border-white/15'
+        : 'bg-[#0F1E2E] text-white border-[#0F1E2E]/10 dark:bg-[#1B2638] dark:border-[#2C3A50]',
+      className
+    )}
   >
-    <rect
-      width="40"
-      height="40"
-      rx="10"
-      fill={inverted ? '#162436' : '#101D2C'}
-      stroke={inverted ? 'rgba(255,255,255,0.16)' : 'rgba(16,29,44,0.08)'}
-      strokeWidth="1"
-    />
-    <path
-      d="M28.5 22.8A10.5 10.5 0 1 1 17.2 9.8"
-      stroke="#16A6A1"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-    />
-    <path d="M14.5 25.5L18.4 17.2L26.5 13.5L22.6 21.6L14.5 25.5Z" fill="#FFFFFF" />
-    <path d="M18.4 17.2L22.6 21.6L14.5 25.5L18.4 17.2Z" fill="#16A6A1" />
-    <circle cx="29" cy="11" r="2.7" fill="#FF9F68" />
-  </svg>
+    <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <path
+        d="M5 19.5C9.5 19.5 13 16 14 9.5C15 16 18.5 19.5 23 19.5"
+        stroke="#90D2D0"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M14 4L21.5 21L14 17.2L6.5 21L14 4Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <circle cx="14" cy="11.5" r="2.1" fill="#D97736" />
+    </svg>
+  </div>
 );
 
 const BrandLogo = ({
@@ -43,31 +43,40 @@ const BrandLogo = ({
   textColor = 'auto',
 }) => {
   const textSizes = { sm: 'text-base', md: 'text-lg', lg: 'text-xl' };
-  const iconSizes = { sm: 'h-7 w-7', md: 'h-8 w-8', lg: 'h-10 w-10' };
+  const iconSizes = { sm: 'h-8 w-8', md: 'h-10 w-10', lg: 'h-11 w-11' };
   const textClass =
     textColor === 'white'
       ? 'text-white'
       : textColor === 'dark'
-        ? 'text-[#101D2C]'
-        : 'text-[#101D2C] dark:text-white';
+        ? 'text-[#0F1E2E]'
+        : 'text-[#0F1E2E] dark:text-[#F5F1EB]';
   const taglineClass =
     textColor === 'white'
       ? 'text-slate-300'
-      : 'text-[#788493] dark:text-slate-400';
+      : 'text-[#57534E] dark:text-[#C4C6CC]';
 
   const content = (
     <div className={cn('inline-flex items-center gap-2.5 select-none', className)}>
-      <BrandMark
-        inverted={textColor === 'white'}
-        className={cn('transition-transform duration-200 group-hover:scale-105', iconSizes[size] || iconSizes.md)}
-      />
+      <BrandMark inverted={textColor === 'white'} className={cn('group-hover:scale-[1.03]', iconSizes[size] || iconSizes.md)} />
       {showText && (
         <div className="flex flex-col leading-none">
-          <span className={cn('font-display font-bold tracking-[-0.025em]', textSizes[size] || textSizes.md, textClass)}>
-            TripPilot <span className="text-[#16A6A1]">AI</span>
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className={cn('font-headline font-semibold tracking-tight', textSizes[size] || textSizes.md, textClass)}>
+              TripPilot
+            </span>
+            <span
+              className={cn(
+                'rounded-md px-2 py-0.5 font-mono text-[11px] font-medium tracking-wider',
+                textColor === 'white'
+                  ? 'bg-white/15 text-[#90D2D0]'
+                  : 'bg-[#E6F4F3] text-[#226867] dark:bg-[#00504F] dark:text-[#ABEFED]'
+              )}
+            >
+              AI
+            </span>
+          </div>
           {showTagline && (
-            <span className={cn('mt-1 text-[10px] font-medium tracking-wide', taglineClass)}>
+            <span className={cn('mt-1 text-[11px] font-medium tracking-wide', taglineClass)}>
               Your AI Travel Copilot
             </span>
           )}
@@ -80,7 +89,7 @@ const BrandLogo = ({
     <Link
       to={to}
       aria-label="TripPilot AI home"
-      className="group inline-flex items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16A6A1]"
+      className="group inline-flex items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#226867]"
     >
       {content}
     </Link>

@@ -13,30 +13,30 @@ const Button = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center rounded-lg font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B141E] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99]';
+    'inline-flex items-center justify-center rounded-lg font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#226867] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0F1722] disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99]';
 
   const variants = {
     primary:
-      'bg-[#16A6A1] hover:bg-[#128B87] text-white shadow-sm focus-visible:ring-[#16A6A1]',
+      'bg-[#0F1E2E] hover:bg-[#226867] text-white shadow-sm dark:bg-[#90D2D0] dark:text-[#003736] dark:hover:bg-[#ABEFED]',
     navy:
-      'bg-[#101D2C] hover:bg-[#162436] text-white shadow-sm focus-visible:ring-[#16A6A1] dark:bg-[#16A6A1] dark:hover:bg-[#128B87]',
+      'bg-[#0F1E2E] hover:bg-[#1B2638] text-white shadow-sm dark:bg-[#233142] dark:hover:bg-[#2C3A50]',
     teal:
-      'bg-[#16A6A1] hover:bg-[#128B87] text-white shadow-sm focus-visible:ring-[#16A6A1]',
+      'bg-[#226867] hover:bg-[#0F1E2E] text-white shadow-sm dark:bg-[#00504F] dark:text-[#ABEFED] dark:hover:bg-[#226867]',
     secondary:
-      'bg-[#EDF0F3] hover:bg-[#D9DFE6] text-[#202B38] dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-100 focus-visible:ring-[#788493]',
+      'bg-[#F5F1EB] hover:bg-[#EFEAE2] text-[#0F1E2E] border border-[#DFD9D0] dark:bg-[#1B2638] dark:hover:bg-[#233044] dark:text-[#F5F1EB] dark:border-[#2C3A50]',
     accent:
-      'bg-[#FF9F68] hover:bg-[#F58445] text-[#101D2C] shadow-sm focus-visible:ring-[#FF9F68]',
+      'bg-[#D97736] hover:bg-[#B95E1E] text-white shadow-sm',
     outline:
-      'border border-[#E4E7EB] dark:border-slate-700 bg-white dark:bg-[#101D2C] text-[#202B38] dark:text-slate-200 hover:bg-[#F7F8F5] dark:hover:bg-slate-800 focus-visible:ring-[#16A6A1]',
+      'border border-[#DFD9D0] dark:border-[#2C3A50] bg-white dark:bg-[#151F2E] text-[#0F1E2E] dark:text-[#F5F1EB] hover:bg-[#F5F1EB] dark:hover:bg-[#1B2638] hover:border-[#226867]/50',
     ghost:
-      'bg-transparent text-[#788493] dark:text-slate-300 hover:bg-[#EDF0F3] dark:hover:bg-slate-800 hover:text-[#202B38] dark:hover:text-white focus-visible:ring-[#788493]',
+      'bg-transparent text-[#57534E] dark:text-[#C4C6CC] hover:bg-[#F5F1EB] dark:hover:bg-[#1B2638] hover:text-[#0F1E2E] dark:hover:text-[#F5F1EB]',
     danger:
-      'bg-rose-600 hover:bg-rose-700 text-white shadow-sm focus-visible:ring-rose-500',
+      'bg-[#BA1A1A] hover:bg-[#93000A] text-white shadow-sm',
   };
 
   const sizes = {
-    sm: 'px-3 py-1.5 text-xs gap-1.5',
-    md: 'px-4 py-2.5 text-sm gap-2',
+    sm: 'px-3.5 py-1.5 text-xs gap-1.5',
+    md: 'px-5 py-2.5 text-sm gap-2',
     lg: 'px-6 py-3 text-base gap-2.5',
   };
 

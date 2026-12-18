@@ -7,7 +7,7 @@ const UserLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F7F8F5] dark:bg-[#0B141E] flex transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#0F1722] flex transition-colors duration-200">
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
         <Header onMobileMenuToggle={() => setIsSidebarOpen(true)} />
