@@ -248,31 +248,31 @@ const TripPilotChat = ({
   }, [autoSendInitialPrompt, initialPrompt, isExecuting]);
 
   return (
-    <div className={`${isLanding ? 'bg-transparent p-0 shadow-none border-0' : 'bg-white dark:bg-[#101D2C] p-4 sm:p-6 rounded-xl shadow-soft border border-[#E4E7EB] dark:border-slate-800'} text-[#202B38] dark:text-white max-w-4xl mx-auto text-left space-y-4 ${className}`}>
+    <div className={`${isLanding ? 'bg-transparent p-0 shadow-none border-0' : 'bg-white dark:bg-[#151F2E] p-5 sm:p-6 rounded-xl shadow-soft border border-[#DFD9D0] dark:border-[#2C3A50]'} text-[#1A1917] dark:text-[#F5F1EB] max-w-4xl mx-auto text-left space-y-4 ${className}`}>
       {/* Workspace Header */}
       {isLanding ? (
-        <div className="border-b border-[#E4E7EB] pb-4 dark:border-slate-800">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#16A6A1]">TripPilot planner</p>
-          <h2 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-[#101D2C] dark:text-white">Where would you like to go?</h2>
-          <p className="mt-1 text-sm leading-5 text-[#788493] dark:text-slate-400">Start with a destination, dates, travelers, or budget.</p>
+        <div className="border-b border-[#DFD9D0] pb-4 dark:border-[#2C3A50]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#226867] dark:text-[#90D2D0]">TripPilot planner</p>
+          <h2 className="font-display mt-1.5 text-2xl font-semibold tracking-tight text-[#0F1E2E] dark:text-[#F5F1EB]">Where would you like to go?</h2>
+          <p className="mt-1 text-sm leading-5 text-[#57534E] dark:text-[#C4C6CC]">Start with an Indian destination, dates, travelers, or rupee budget.</p>
         </div>
       ) : (
-      <div className="flex items-center justify-between pb-3 border-b border-[#E4E7EB] dark:border-slate-800">
+      <div className="flex items-center justify-between pb-3 border-b border-[#DFD9D0] dark:border-[#2C3A50]">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-[#16A6A1]/10 text-[#16A6A1]">
+          <div className="p-2 rounded-lg bg-[#E6F4F3] dark:bg-[#00504F] text-[#226867] dark:text-[#90D2D0]">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-display text-base font-bold text-[#101D2C] dark:text-white flex items-center gap-2">
+            <h3 className="font-headline text-base font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] flex items-center gap-2">
               {title}
             </h3>
-            <p className="text-[11px] text-[#788493]">Ask for a destination, adjust dates, or change an active trip</p>
+            <p className="text-xs text-[#57534E] dark:text-[#C4C6CC]">India-wide conversational planner - Maintains trip context</p>
           </div>
         </div>
 
         {!isAuthenticated && (
           <div className="hidden sm:flex items-center gap-2">
-            <span className="text-[10px] text-[#C4531D] dark:text-[#FF9F68] font-semibold flex items-center gap-1 bg-[#FF9F68]/15 px-2.5 py-1 rounded-md border border-[#FF9F68]/30">
+            <span className="text-[11px] text-[#B95E1E] dark:text-[#FFB68C] font-semibold flex items-center gap-1 bg-[#FFEDE5] dark:bg-[#753400]/50 px-2.5 py-1 rounded-md border border-[#D97736]/30">
               <LogIn className="w-3 h-3" /> Guest session saved locally
             </span>
           </div>
@@ -282,7 +282,7 @@ const TripPilotChat = ({
 
       {/* Suggested Prompts Strip */}
       <div className="space-y-1.5">
-        <span className="text-[10px] font-semibold text-[#788493] uppercase tracking-wider block">
+        <span className="text-[11px] font-semibold text-[#78716C] dark:text-[#8E9196] uppercase tracking-wider block">
           {isLanding ? 'Try a prompt' : 'Suggested prompts'}
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -292,7 +292,7 @@ const TripPilotChat = ({
               type="button"
               onClick={() => handleSendMessage(promptText)}
               disabled={isExecuting}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F7F8F5] dark:bg-slate-800 hover:bg-[#16A6A1]/10 dark:hover:bg-[#16A6A1]/20 text-[#202B38] dark:text-slate-200 border border-[#E4E7EB] dark:border-slate-700 hover:border-[#16A6A1]/50 transition-colors duration-200 flex items-center gap-1 text-left"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F5F1EB] dark:bg-[#0B111A] hover:bg-[#E6F4F3] dark:hover:bg-[#00504F] text-[#1A1917] dark:text-[#F5F1EB] border border-[#DFD9D0] dark:border-[#2C3A50] hover:border-[#226867] transition-colors duration-150 flex items-center gap-1 text-left"
             >
               <span>{promptText}</span>
             </button>
@@ -300,9 +300,9 @@ const TripPilotChat = ({
         </div>
       </div>
 
-      {/* One-step planning entry points, matching the reference workflow */}
+      {/* One-step planning entry points */}
       {!isLanding && <div className="space-y-1.5">
-        <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
+        <span className="text-[11px] font-semibold text-[#78716C] dark:text-[#8E9196] uppercase tracking-wider block">
           Start with one thing
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -312,14 +312,14 @@ const TripPilotChat = ({
               type="button"
               onClick={() => handleSendMessage(prompt)}
               disabled={isExecuting}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-secondary-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors duration-200 disabled:opacity-50"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-[#0B111A] hover:bg-[#E6F4F3] dark:hover:bg-[#1B2638] text-[#0F1E2E] dark:text-[#F5F1EB] border border-[#DFD9D0] dark:border-[#2C3A50] transition-colors duration-150 disabled:opacity-50"
             >
               {label}
             </button>
           ))}
           <Link
             to="/contact"
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-secondary-700 dark:text-secondary-300 border border-secondary-200 dark:border-secondary-800 hover:bg-secondary-50 dark:hover:bg-secondary-950/30 transition-colors duration-200"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#226867] dark:text-[#90D2D0] border border-[#226867]/30 hover:bg-[#E6F4F3] dark:hover:bg-[#00504F]/40 transition-colors duration-150"
           >
             Talk to an expert
           </Link>
@@ -329,8 +329,8 @@ const TripPilotChat = ({
       {/* Chat Stream History */}
       {(!isLanding || chatLog.length > 1) && <div
         ref={chatContainerRef}
-        className={`bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800/80 rounded-xl p-4 overflow-y-auto space-y-4 text-sm ${
-          compact ? 'max-h-[280px]' : 'max-h-[380px]'
+        className={`bg-[#FAF8F5] dark:bg-[#0B111A] border border-[#DFD9D0] dark:border-[#2C3A50] rounded-xl p-4 overflow-y-auto space-y-4 text-sm ${
+          compact ? 'max-h-[280px]' : 'max-h-[400px]'
         }`}
       >
         <AnimatePresence initial={false}>
@@ -343,26 +343,28 @@ const TripPilotChat = ({
           return (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 12, scale: 0.985 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               role="group"
               aria-label={isUser ? 'Your message' : 'TripPilot response'}
               className={`flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`}
             >
               <div
-                className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 font-bold text-xs ${
-                  isUser ? 'bg-secondary-600 text-white' : 'bg-slate-900 text-secondary-400 border border-slate-700/80 shadow-sm'
+                className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 font-bold text-xs ${
+                  isUser
+                    ? 'bg-[#0F1E2E] text-white dark:bg-[#90D2D0] dark:text-[#003736]'
+                    : 'bg-[#E6F4F3] text-[#226867] dark:bg-[#00504F] dark:text-[#90D2D0] border border-[#226867]/20'
                 }`}
               >
                 {isUser ? 'U' : <Bot className="w-4 h-4" />}
               </div>
 
               <div
-                className={`p-4 rounded-2xl max-w-[88%] leading-relaxed ${
+                className={`p-4 rounded-xl max-w-[88%] leading-relaxed ${
                   isUser
-                    ? 'bg-secondary-600 text-white rounded-tr-none'
-                    : 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-tl-none border border-slate-200 dark:border-slate-800 shadow-sm'
+                    ? 'bg-[#0F1E2E] text-white dark:bg-[#233142] dark:text-[#F5F1EB] rounded-tr-sm'
+                    : 'bg-white dark:bg-[#151F2E] text-[#1A1917] dark:text-[#F5F1EB] rounded-tl-sm border border-[#DFD9D0] dark:border-[#2C3A50] shadow-soft'
                 }`}
               >
                 <div className="whitespace-pre-wrap">{msg.text}</div>
@@ -503,8 +505,8 @@ const TripPilotChat = ({
               handleSendMessage();
             }
           }}
-          placeholder={isLanding ? 'Example: 5 days in Kyoto, flying from Mumbai, under ₹90,000' : "Ask TripPilot anything... e.g. 'Plan 5 days in Delhi' or 'Make it cheaper'..."}
-          className={`${isLanding ? 'w-full resize-none border-0 bg-transparent px-3 py-2 text-sm leading-6' : 'flex-1 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium'} text-slate-900 dark:bg-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-0`}
+          placeholder={isLanding ? 'Example: 5 days in Goa, flying from Ahmedabad, under ₹40,000' : "Ask TripPilot anything... e.g. 'Plan 5 days in Goa' or 'Add Dudhsagar Falls to Day 4'..."}
+          className={`${isLanding ? 'w-full resize-none border-0 bg-transparent px-3 py-2 text-sm leading-6' : 'flex-1 rounded-lg border border-[#DFD9D0] dark:border-[#2C3A50] bg-[#FAF8F5] dark:bg-[#0B111A] px-4 py-3 text-sm font-medium'} text-[#1A1917] dark:text-[#F5F1EB] placeholder-[#78716C] focus:outline-none focus:ring-1 focus:ring-[#226867]`}
         />
         <Button
           type="submit"

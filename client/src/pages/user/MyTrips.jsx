@@ -307,11 +307,12 @@ const MyTrips = () => {
       `}</style>
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E4E7EB] dark:border-slate-800 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-6">
         <div>
-          <h1 className="font-display text-3xl font-bold text-[#101D2C] dark:text-white tracking-tight">My Trips</h1>
-          <p className="text-[#788493] dark:text-slate-400 text-sm mt-1">
-            Manage upcoming journeys, drafts, saved blueprints, and completed travel history
+          <span className="text-xs font-semibold text-[#226867] dark:text-[#90D2D0] uppercase tracking-wider">Trip Management</span>
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] tracking-tight">My Trips</h1>
+          <p className="text-[#57534E] dark:text-[#C4C6CC] text-sm mt-1">
+            Manage upcoming journeys, drafts, saved itineraries, and completed travel history across India
           </p>
         </div>
         <Link to="/plan-trip">
@@ -368,47 +369,48 @@ const MyTrips = () => {
       {isLoading ? (
         <div className="py-20 flex flex-col items-center justify-center space-y-3">
           <Spinner size="lg" />
-          <span className="text-xs text-slate-400 font-semibold">Loading trip management data...</span>
+          <span className="text-xs text-[#57534E] dark:text-[#C4C6CC] font-semibold">Loading trip management data...</span>
         </div>
       ) : trips.length === 0 ? (
-        <Card className="p-12 text-center space-y-4 max-w-lg mx-auto border-dashed border-2 border-slate-300 dark:border-slate-700">
-          <div className="w-12 h-12 rounded-2xl bg-secondary-50 dark:bg-secondary-900/30 text-secondary-600 flex items-center justify-center mx-auto">
+        <Card className="p-12 text-center space-y-4 max-w-lg mx-auto border border-[#DFD9D0] dark:border-[#2C3A50]">
+          <div className="w-12 h-12 rounded-lg bg-[#E6F4F3] dark:bg-[#00504F] text-[#226867] dark:text-[#90D2D0] flex items-center justify-center mx-auto">
             <Sparkles className="w-6 h-6" />
           </div>
-          <h3 className="text-lg font-bold text-slate-800 dark:text-slate-200">No trips found in "{activeTab}"</h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
-            Create an AI-engineered trip blueprint or duplicate an existing itinerary to start managing your journey.
+          <h3 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+            No trips found in &quot;{activeTab}&quot;
+          </h3>
+          <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] max-w-sm mx-auto">
+            You haven&apos;t planned any trips in this tab yet. Discover somewhere new across India with TripPilot AI.
           </p>
-          <Link to="/plan-trip">
+          <Link to="/plan-trip" className="inline-block">
             <Button variant="primary" size="md" icon={Sparkles}>
-              Plan New Trip with AI
+              Plan Your First Trip
             </Button>
           </Link>
         </Card>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {trips.map((trip) => {
             const destName = trip.destination?.name || 'Destination';
             const imgUrl = getProxiedImageUrl(
-              trip.destination?.coverImage ||
-              'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80'
+              trip.destination?.coverImage || '/images/stitch/dest_hampi_heritage.jpg'
             );
             const totalBudget = trip.budget?.total || 0;
 
             return (
               <Card
                 key={trip._id}
-                className="overflow-hidden hover:shadow-xl transition-all border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between group"
+                padding="p-0"
+                className="overflow-hidden hover:shadow-card transition-all border border-[#DFD9D0] dark:border-[#2C3A50] flex flex-col justify-between group"
               >
                 <div>
-                  {/* Card Cover */}
-                  <div className="relative h-48 overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#EFEAE2] dark:bg-[#1B2638]">
                     <img
                       src={imgUrl}
                       alt={trip.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F1E2E]/85 via-transparent to-transparent" />
 
                     <div className="absolute top-3 left-3">
                       <Badge
@@ -418,7 +420,7 @@ const MyTrips = () => {
                             : trip.status === 'archived'
                             ? 'neutral'
                             : trip.status === 'upcoming'
-                            ? 'success'
+                            ? 'secondary'
                             : 'accent'
                         }
                         size="sm"
@@ -427,63 +429,65 @@ const MyTrips = () => {
                       </Badge>
                     </div>
 
-                    {/* Quick Toolbar */}
                     <div className="absolute top-3 right-3 flex items-center gap-1">
-                      {trip.isOwner !== false && <>
-                      <button
-                        onClick={() => handleShareClick(trip)}
-                        className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-900 text-white transition backdrop-blur-md"
-                        title="Share Trip Link"
-                      >
-                        <Share2 className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        onClick={() => handleDuplicateTrip(trip._id)}
-                        className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-900 text-white transition backdrop-blur-md"
-                        title="Duplicate (1-Click Clone)"
-                      >
-                        <Copy className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        onClick={() => openEditModal(trip)}
-                        className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-900 text-white transition backdrop-blur-md"
-                        title="Edit Trip"
-                      >
-                        <Edit3 className="w-3.5 h-3.5" />
-                      </button>
-                      </>}
+                      {trip.isOwner !== false && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => handleShareClick(trip)}
+                            className="p-2 rounded-lg bg-[#0F1E2E]/85 hover:bg-[#0F1E2E] text-white transition"
+                            title="Share Trip Link"
+                          >
+                            <Share2 className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDuplicateTrip(trip._id)}
+                            className="p-2 rounded-lg bg-[#0F1E2E]/85 hover:bg-[#0F1E2E] text-white transition"
+                            title="Duplicate Trip"
+                          >
+                            <Copy className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(trip)}
+                            className="p-2 rounded-lg bg-[#0F1E2E]/85 hover:bg-[#0F1E2E] text-white transition"
+                            title="Edit Trip"
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                          </button>
+                        </>
+                      )}
                     </div>
 
                     <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <span className="text-[10px] uppercase font-bold text-slate-300 block">
-                        {trip.dates?.durationDays || 5} Days · {trip.travelers?.count || 1} Travelers
+                      <span className="font-mono text-[11px] uppercase text-[#90D2D0] block">
+                        {trip.dates?.durationDays || 5} Days - {trip.travelers?.count || 1} Travelers
                       </span>
-                      <h3 className="text-xl font-black truncate">{trip.title}</h3>
+                      <h3 className="font-headline text-lg font-semibold truncate">{trip.title}</h3>
                     </div>
                   </div>
 
-                  {/* Body Content */}
-                  <div className="p-5 space-y-4">
-                    <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                      <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-300">
-                        <MapPin className="w-3.5 h-3.5 text-secondary-500" />
+                  <div className="p-5 space-y-2">
+                    <div className="flex items-center justify-between text-xs text-[#57534E] dark:text-[#C4C6CC]">
+                      <span className="flex items-center gap-1 font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                        <MapPin className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0]" />
                         {destName}
                       </span>
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                        Budget: {formatCurrency(totalBudget)}
+                      <span className="font-mono font-semibold text-[#1B4332] dark:text-[#90D2D0]">
+                        {formatCurrency(totalBudget)}
                       </span>
                     </div>
 
                     {trip.notes && (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 italic">
-                        "{trip.notes}"
+                      <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] line-clamp-2 italic">
+                        &quot;{trip.notes}&quot;
                       </p>
                     )}
                   </div>
                 </div>
 
-                {/* Card Actions Row */}
-                <div className="p-5 pt-0 border-t border-slate-100 dark:border-slate-800 space-y-2 mt-2">
+                <div className="p-5 pt-0 border-t border-[#DFD9D0] dark:border-[#2C3A50] space-y-2.5 mt-1">
                   <div className="grid grid-cols-2 gap-2 pt-3">
                     <Link to={`/trips/${trip._id}`}>
                       <Button variant="primary" size="sm" icon={ExternalLink} className="w-full">
@@ -501,37 +505,45 @@ const MyTrips = () => {
                   </div>
 
                   <div className="flex items-center justify-between pt-1 text-xs">
-                    {trip.isOwner !== false && <>
-                    {trip.status === 'completed' ? (
-                      <button
-                        onClick={() => navigate('/journal')}
-                        className="text-teal-600 dark:text-teal-400 font-bold hover:underline flex items-center gap-1"
-                      >
-                        <BookOpen className="w-3.5 h-3.5" /> Travel Journal
-                      </button>
-                    ) : (
-                      <button
-                        onClick={() => handleMarkCompleted(trip._id)}
-                        className="text-emerald-600 dark:text-emerald-400 font-bold hover:underline flex items-center gap-1"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Mark Completed
-                      </button>
+                    {trip.isOwner !== false && (
+                      <>
+                        {trip.status === 'completed' ? (
+                          <button
+                            type="button"
+                            onClick={() => navigate('/journal')}
+                            className="text-[#226867] dark:text-[#90D2D0] font-semibold hover:underline flex items-center gap-1"
+                          >
+                            <BookOpen className="w-3.5 h-3.5" /> Travel Journal
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleMarkCompleted(trip._id)}
+                            className="text-[#1B4332] dark:text-[#90D2D0] font-semibold hover:underline flex items-center gap-1"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" /> Mark Completed
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleArchiveTrip(trip._id)}
+                          className="text-[#57534E] hover:text-[#0F1E2E] dark:text-[#C4C6CC] dark:hover:text-white font-medium flex items-center gap-1"
+                        >
+                          <Archive className="w-3.5 h-3.5" />
+                          {trip.status === 'archived' ? 'Unarchive' : 'Archive'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteConfirmTripId(trip._id)}
+                          className="text-[#BA1A1A] hover:underline font-medium flex items-center gap-1"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" /> Delete
+                        </button>
+                      </>
                     )}
-                    <button
-                      onClick={() => handleArchiveTrip(trip._id)}
-                      className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-semibold flex items-center gap-1"
-                    >
-                      <Archive className="w-3.5 h-3.5" />
-                      {trip.status === 'archived' ? 'Unarchive' : 'Archive'}
-                    </button>
-                    <button
-                      onClick={() => setDeleteConfirmTripId(trip._id)}
-                      className="text-red-400 hover:text-red-600 font-semibold flex items-center gap-1"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" /> Delete
-                    </button>
-                    </>}
-                    {trip.isOwner === false && <span className="text-xs font-semibold text-slate-500">Shared with you</span>}
+                    {trip.isOwner === false && (
+                      <span className="text-xs font-semibold text-[#57534E]">Shared with you</span>
+                    )}
                   </div>
                 </div>
               </Card>

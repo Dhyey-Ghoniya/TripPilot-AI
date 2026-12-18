@@ -95,14 +95,14 @@ const MapView = ({ trip, itinerary, selectedDay = 1, activeMode: selectedMode, o
       waypoints.push([marker.coordinates.lat, marker.coordinates.lng]);
     });
 
-      (telemetry.routeSegments || []).forEach((segment) => {
+    (telemetry.routeSegments || []).forEach((segment) => {
       const points = (segment.pathCoordinates || []).filter(isValidCoordinate).map((point) => [point.lat, point.lng]);
-        if (points.length > 1) L.polyline(points, {
-          color: routeColor(segment.mode || telemetry.activeMode),
-          weight: 5,
-          opacity: 0.95,
-          dashArray: segment.mode === 'Walking' ? '7 8' : undefined,
-        }).addTo(map);
+      if (points.length > 1) L.polyline(points, {
+        color: routeColor(segment.mode || telemetry.activeMode),
+        weight: 5,
+        opacity: 0.95,
+        dashArray: segment.mode === 'Walking' ? '7 8' : undefined,
+      }).addTo(map);
     });
 
     if (waypoints.length > 1 && !(telemetry.routeSegments || []).length) map.fitBounds(L.latLngBounds(waypoints), { padding: [50, 50] });
@@ -154,18 +154,21 @@ const MapView = ({ trip, itinerary, selectedDay = 1, activeMode: selectedMode, o
       {mapError && <div className="flex items-start gap-2 border-b border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /><span>{mapError}</span></div>}
       <div className="relative min-h-[440px] bg-slate-100 dark:bg-slate-950">
         {hasMap ? <div ref={mapContainerRef} className="h-[440px] w-full" /> : <div className="flex min-h-[440px] items-center justify-center px-8 text-center"><div className="max-w-sm space-y-3"><div className="mx-auto flex h-12 w-12 items-center justify-center bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><Building2 className="h-5 w-5" /></div><h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">Map data is not ready yet</h3><p className="text-sm leading-6 text-slate-600 dark:text-slate-400">TripPilot will show the route once this trip has verified destination and activity coordinates. No estimated markers are drawn here.</p></div></div>}
-        {hasMap && <div className="absolute bottom-3 left-3 right-3 z-20 flex flex-col gap-2 border-2 border-stone-900 bg-[#fffaf0]/95 p-3 text-xs text-stone-700 shadow-[3px_3px_0_#191919] backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+        {hasMap && <div className="absolute bottom-3 left-3 right-3 z-20 flex flex-col gap-2 rounded-lg border border-[#DFD9D0] dark:border-[#2C3A50] bg-white/95 dark:bg-[#151F2E]/95 p-3 text-xs text-[#57534E] dark:text-[#C4C6CC] shadow-soft backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
           <div aria-live="polite" className="space-y-0.5">
-            <span className="block font-bold text-stone-900">{loading ? `Updating ${activeMode.toLowerCase()} estimate...` : `${telemetry?.activeMode || activeMode} route estimate`}</span>
+            <span className="block font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">{loading ? `Updating ${activeMode.toLowerCase()} estimate...` : `${telemetry?.activeMode || activeMode} route estimate`}</span>
             {telemetry?.routeSegments?.length ? (
-              <span className="block text-stone-600">
-                {telemetry.tripIntelligence?.dailyDistanceKm} km · {telemetry.tripIntelligence?.dailyTravelTimeText}
+              <span className="block font-mono text-[#57534E] dark:text-[#C4C6CC]">
+                {telemetry.tripIntelligence?.dailyDistanceKm} km - {telemetry.tripIntelligence?.dailyTravelTimeText}
               </span>
             ) : (
-              <span className="block text-stone-600">No verified route segments for this day yet.</span>
+              <span className="block text-[#78716C]">No verified route segments for this day yet.</span>
             )}
           </div>
-          <button onClick={handleOptimizeRoute} disabled={loading} className="scrapbook-button inline-flex items-center gap-1.5 bg-accent-200 px-4 py-1.5 text-xs font-bold text-stone-900 disabled:opacity-60"><Sparkles className="h-3.5 w-3.5" />Optimize verified stops</button><Badge variant="secondary" size="sm">OpenStreetMap</Badge>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={handleOptimizeRoute} disabled={loading} className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F1E2E] hover:bg-[#226867] text-white dark:bg-[#90D2D0] dark:text-[#003736] px-3.5 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60"><Sparkles className="h-3.5 w-3.5" />Optimize verified stops</button>
+            <Badge variant="secondary" size="sm">OpenStreetMap</Badge>
+          </div>
         </div>}
       </div>
     </Card>

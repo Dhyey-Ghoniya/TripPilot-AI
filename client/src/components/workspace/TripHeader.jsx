@@ -48,12 +48,12 @@ const TripHeader = ({ trip, itinerary, onBookFlights, onShareTrip, onExportTrip,
   return (
     <Card className="relative overflow-hidden p-6 space-y-5">
       {/* Top Row: Status & Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E4E7EB] dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#DFD9D0] dark:border-[#2C3A50]">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="secondary" size="sm">
             {trip.status?.toUpperCase() || 'PLANNING'}
           </Badge>
-          <span className="rounded-md border border-[#E4E7EB] bg-[#F7F8F5] px-2.5 py-1 font-mono text-xs font-semibold text-[#202B38] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <span className="rounded-md border border-[#DFD9D0] bg-[#F5F1EB] px-2.5 py-1 font-mono text-xs font-semibold text-[#0F1E2E] dark:border-[#2C3A50] dark:bg-[#1B2638] dark:text-[#F5F1EB]">
             ID: {trip.shareSettings?.shareCode || trip._id?.slice(-6) || 'TPS-882'}
           </span>
         </div>
@@ -86,13 +86,13 @@ const TripHeader = ({ trip, itinerary, onBookFlights, onShareTrip, onExportTrip,
       {/* Main Title & Photo Gallery Strip */}
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#16A6A1]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#226867] dark:text-[#90D2D0]">
             <span>{originName}</span>
-            <ArrowRight className="h-3.5 w-3.5 text-[#788493]" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 text-[#78716C]" aria-hidden="true" />
             <span>{destName}</span>
           </div>
 
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#101D2C] dark:text-white tracking-tight">
+          <h1 className="font-display text-2xl sm:text-4xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] tracking-tight">
             {trip.title || `${duration}-Day Journey to ${destName}`}
           </h1>
         </div>
@@ -100,14 +100,14 @@ const TripHeader = ({ trip, itinerary, onBookFlights, onShareTrip, onExportTrip,
         {(galleryPhotos.length > 0 || destinationPhoto) && (
           <div className="grid grid-cols-3 gap-2.5">
             {destinationPhoto && (
-              <figure className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
+              <figure className="overflow-hidden rounded-lg border border-[#DFD9D0] bg-[#FAF8F5] dark:border-[#2C3A50] dark:bg-[#0B111A]">
                 <img
                   src={getProxiedImageUrl(destinationPhoto)}
                   alt={`${destName} destination`}
                   className="h-20 w-full object-cover sm:h-24"
                   decoding="async"
                 />
-                <figcaption className="truncate px-2 py-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <figcaption className="truncate px-2 py-1.5 text-[11px] font-medium text-[#57534E] dark:text-[#C4C6CC]">
                   {destName}
                 </figcaption>
               </figure>
@@ -115,15 +115,15 @@ const TripHeader = ({ trip, itinerary, onBookFlights, onShareTrip, onExportTrip,
             {galleryPhotos.map((activity) => (
               <figure
                 key={activity.caption}
-                className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800"
+                className="overflow-hidden rounded-lg border border-[#DFD9D0] bg-[#FAF8F5] dark:border-[#2C3A50] dark:bg-[#0B111A]"
               >
                 <ActivityPhoto
                   activity={activity}
                   destination={destName}
-                  activityKey={`scrapbook-${destName}-${activity.caption}`}
+                  activityKey={`trip-header-${destName}-${activity.caption}`}
                   className="h-20 w-full object-cover sm:h-24"
                 />
-                <figcaption className="truncate px-2 py-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <figcaption className="truncate px-2 py-1.5 text-[11px] font-medium text-[#57534E] dark:text-[#C4C6CC]">
                   {activity.caption}
                 </figcaption>
               </figure>
@@ -133,18 +133,18 @@ const TripHeader = ({ trip, itinerary, onBookFlights, onShareTrip, onExportTrip,
       </div>
 
       {/* Structured Info Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-200/80 dark:border-slate-800 text-xs">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#DFD9D0] dark:border-[#2C3A50] text-xs">
         <div className="space-y-1">
-          <span className="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
+          <span className="text-[#57534E] dark:text-[#C4C6CC] font-medium flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0]" />
             Travel Dates
           </span>
           {hasDates ? (
-            <p className="font-semibold text-slate-900 dark:text-white text-sm">
+            <p className="font-mono font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] text-sm">
               {startDateFormatted} to {endDateFormatted}
             </p>
           ) : (
-            <span className="text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1">
+            <span className="text-[#B95E1E] dark:text-[#FFB68C] font-semibold flex items-center gap-1">
               <AlertCircle className="w-3.5 h-3.5" />
               Dates to be confirmed
             </span>
@@ -152,30 +152,30 @@ const TripHeader = ({ trip, itinerary, onBookFlights, onShareTrip, onExportTrip,
         </div>
 
         <div className="space-y-1">
-          <span className="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
+          <span className="text-[#57534E] dark:text-[#C4C6CC] font-medium flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0]" />
             Total Duration
           </span>
-          <p className="font-semibold text-slate-900 dark:text-white text-sm">
+          <p className="font-mono font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] text-sm">
             {duration} Days ({Math.max(1, duration - 1)} Nights)
           </p>
         </div>
 
         <div className="space-y-1">
-          <span className="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
+          <span className="text-[#57534E] dark:text-[#C4C6CC] font-medium flex items-center gap-1.5">
+            <Users className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0]" />
             Travelers
           </span>
-          <p className="font-semibold text-slate-900 dark:text-white text-sm">{travelersCount} Traveler(s)</p>
+          <p className="font-mono font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] text-sm">{travelersCount} Traveler(s)</p>
         </div>
 
         <div className="space-y-1">
-          <span className="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
-            <Wallet className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
+          <span className="text-[#57534E] dark:text-[#C4C6CC] font-medium flex items-center gap-1.5">
+            <Wallet className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0]" />
             Estimated Budget
           </span>
-          <p className="font-bold text-[#16A6A1] text-sm">
-            {currency}{totalBudget.toLocaleString()}
+          <p className="font-mono font-bold text-[#1B4332] dark:text-[#90D2D0] text-sm">
+            {currency}{totalBudget.toLocaleString('en-IN')}
           </p>
         </div>
       </div>

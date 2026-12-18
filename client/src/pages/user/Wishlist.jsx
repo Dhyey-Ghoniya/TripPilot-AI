@@ -13,17 +13,17 @@ const Wishlist = () => {
   return (
     <div className="space-y-8 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-5">
         <div>
-          <Badge variant="secondary" size="sm" className="mb-1">
+          <Badge variant="secondary" size="sm" className="mb-1.5">
             Bookmarked Places
           </Badge>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white">Saved Wishlist</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm">
-            Destinations you have saved for future trip planning
+          <h1 className="font-display text-3xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Saved Wishlist</h1>
+          <p className="text-[#57534E] dark:text-[#C4C6CC] text-sm mt-1">
+            Indian destinations you have saved for future trip planning
           </p>
         </div>
-        <span className="text-xs font-semibold text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full">
+        <span className="font-mono text-xs font-semibold text-[#57534E] dark:text-[#C4C6CC] bg-[#F5F1EB] dark:bg-[#1B2638] border border-[#DFD9D0] dark:border-[#2C3A50] px-3 py-1.5 rounded-lg">
           {wishlistItems.length} Saved {wishlistItems.length === 1 ? 'Destination' : 'Destinations'}
         </span>
       </div>

@@ -362,7 +362,7 @@ const TripWorkspace = () => {
                           <motion.span
                             layoutId="bento-day-pill"
                             transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                            className="absolute inset-0 rounded-[7px] bg-[#16A6A1] -z-10"
+                            className="absolute inset-0 rounded-[7px] bg-[#0F1E2E] dark:bg-[#226867] -z-10"
                           />
                         )}
                         Day {day.dayNumber}
@@ -390,7 +390,7 @@ const TripWorkspace = () => {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -8 }}
                           transition={{ duration: 0.28, delay: Math.min(idx * 0.04, 0.2), ease: [0.22, 1, 0.36, 1] }}
-                          className="p-4 rounded-xl border border-[#E4E7EB] dark:border-slate-800 bg-[#F7F8F5] dark:bg-slate-800/40 hover:border-[#16A6A1]/50 dark:hover:border-[#16A6A1]/50 transition-colors space-y-3"
+                          className="p-4 rounded-lg border border-[#DFD9D0] dark:border-[#2C3A50] bg-[#FAF8F5] dark:bg-[#0B111A] hover:border-[#226867]/60 transition-colors space-y-3"
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex items-start gap-3">

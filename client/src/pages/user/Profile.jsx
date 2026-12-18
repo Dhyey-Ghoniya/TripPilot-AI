@@ -163,11 +163,12 @@ const Profile = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-12">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-5">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white">User Profile</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm">
-            Manage your personal identity, credentials, and AI travel agent context
+          <span className="text-xs font-semibold text-[#226867] dark:text-[#90D2D0] uppercase tracking-wider">Account &amp; Preferences</span>
+          <h1 className="font-display text-3xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Traveler Profile</h1>
+          <p className="text-[#57534E] dark:text-[#C4C6CC] text-sm">
+            Manage your personal details and AI travel agent context for India routes
           </p>
         </div>
         <Button
@@ -190,28 +191,28 @@ const Profile = () => {
       </div>
 
       {/* Profile Card Header */}
-      <Card className="p-8">
+      <Card className="p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
           <Avatar
-            src={user?.avatar || user?.profileImage}
+            src={user?.avatar || user?.profileImage || '/images/stitch/avatar_traveler.jpg'}
             name={displayName}
             size="xl"
-            className="ring-4 ring-secondary-500/20"
+            className="ring-2 ring-[#DFD9D0] dark:ring-[#2C3A50]"
           />
           <div className="space-y-2 text-center sm:text-left flex-1">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{displayName}</h2>
+              <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">{displayName}</h2>
               <Badge variant={user?.role === 'ADMIN' ? 'accent' : 'secondary'} size="md">
                 {user?.role || 'USER'}
               </Badge>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-center sm:justify-start gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-secondary-600" />
+            <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] flex items-center justify-center sm:justify-start gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0]" />
               {user?.email}
             </p>
             {user?.phone && (
-              <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center justify-center sm:justify-start gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-slate-400" />
+              <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] flex items-center justify-center sm:justify-start gap-1.5">
+                <Phone className="w-3.5 h-3.5 text-[#78716C]" />
                 {user?.phone}
               </p>
             )}

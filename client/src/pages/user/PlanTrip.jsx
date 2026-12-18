@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Compass, Map, MapPin, MessageCircle, Users, Wallet } from 'lucide-react';
+import { Compass, Map, MapPin, MessageCircle, SlidersHorizontal, Users, Wallet } from 'lucide-react';
 import TripPilotChat from '../../components/chat/TripPilotChat';
-import { Reveal, StaggerItem } from '../../components/common/MotionPrimitives';
 
 const TRAVELER_PRESETS = [
   { id: 'solo', label: 'Solo', countText: '1 person' },
@@ -17,23 +16,39 @@ const BUDGET_PRESETS = [
   { id: 'comfort', label: 'Comfort', hint: 'around ₹80,000' },
 ];
 
-const PREFERENCE_TAGS = ['Culture & Heritage', 'Beaches', 'Mountains', 'Food & Markets', 'Nature & Waterfalls', 'Vegetarian Dining'];
+const PREFERENCE_TAGS = [
+  'Culture & Heritage',
+  'Beaches',
+  'Mountains',
+  'Food & Markets',
+  'Nature & Waterfalls',
+  'Vegetarian Dining',
+];
 
 const PlanTrip = () => {
   const [searchParams] = useSearchParams();
+  const promptFromQuery = searchParams.get('prompt')?.trim() || '';
   const destination = searchParams.get('destination')?.trim() || '';
-  const durationFromQuery = searchParams.get('duration')?.trim() || '5';
-  const initialPrompt = destination ? `Plan a ${durationFromQuery}-day trip to ${destination}` : '';
+  const durationFromQuery = searchParams.get('duration')?.trim() || '';
+
+  const initialPrompt = promptFromQuery
+    ? promptFromQuery
+    : destination
+      ? durationFromQuery
+        ? `Plan a ${durationFromQuery}-day trip to ${destination}`
+        : `Plan a trip to ${destination}`
+      : '';
 
   const [originCity, setOriginCity] = useState('Ahmedabad');
   const [quickDestination, setQuickDestination] = useState(destination);
   const [startDate, setStartDate] = useState('');
-  const [quickDays, setQuickDays] = useState(durationFromQuery);
+  const [quickDays, setQuickDays] = useState(durationFromQuery || '5');
   const [selectedTraveler, setSelectedTraveler] = useState(TRAVELER_PRESETS[1]);
   const [selectedBudget, setSelectedBudget] = useState(BUDGET_PRESETS[1]);
   const [customBudget, setCustomBudget] = useState('');
   const [selectedPrefs, setSelectedPrefs] = useState([]);
   const [submittedPrompt, setSubmittedPrompt] = useState('');
+  const [showSummaryEditor, setShowSummaryEditor] = useState(true);
 
   const togglePref = (pref) => {
     setSelectedPrefs((prev) => (prev.includes(pref) ? prev.filter((p) => p !== pref) : [...prev, pref]));
@@ -57,209 +72,255 @@ const PlanTrip = () => {
   };
 
   const chatPrompt = submittedPrompt || initialPrompt;
-  const shouldAutoSend = Boolean(submittedPrompt || destination);
+  const shouldAutoSend = Boolean(submittedPrompt || destination || promptFromQuery);
+
+  const displayBudget = customBudget.trim()
+    ? `₹${Number(customBudget.replace(/[^0-9]/g, '')).toLocaleString('en-IN')} cap`
+    : selectedBudget
+      ? `${selectedBudget.label} (${selectedBudget.hint})`
+      : 'Flexible INR';
 
   return (
-    <div className="min-h-screen bg-[#F7F8F5] py-10 pb-20 dark:bg-[#0B141E] sm:py-14">
-      <div className="page-shell space-y-10">
-        <Reveal className="max-w-3xl space-y-3">
+    <div className="min-h-screen bg-[#FAF8F5] py-8 pb-20 dark:bg-[#0F1722] sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        {/* Page Header */}
+        <div className="max-w-3xl space-y-2.5">
           <p className="section-kicker">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            TripPilot India Travel Desk
+            <span>TripPilot India Travel Desk</span>
           </p>
-          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-[#101D2C] dark:text-white sm:text-5xl">
+          <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight text-[#0F1E2E] dark:text-[#F5F1EB] sm:text-5xl">
             Explore India. Plan Smarter. Travel Better.
           </h1>
-          <p className="max-w-2xl text-base leading-7 text-[#788493] dark:text-slate-400">
-            Enter any city, state, town, village, beach, waterfall, or mountain destination across India. TripPilot builds a geographically clustered itinerary with real location photos, stay listings, nearby dining, transport routes, and INR (₹) budgets.
+          <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[#57534E] dark:text-[#C4C6CC]">
+            Enter any city, state, town, village, beach, waterfall, or mountain destination across India. TripPilot builds a geographically clustered itinerary with real location photos, stays, nearby dining, transport options, and INR budgets.
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal delay={60}>
-          <form
-            onSubmit={handleApplyQuickSetup}
-            className="rounded-xl border border-[#E4E7EB] bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-[#101D2C] space-y-5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E7EB] pb-3 dark:border-slate-800">
+        {/* 12-Column Stitch Editorial Planner Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left: Conversational AI Workspace (8 cols) */}
+          <div className="lg:col-span-8">
+            <TripPilotChat
+              key={chatPrompt || 'new-trip'}
+              initialPrompt={chatPrompt}
+              autoSendInitialPrompt={shouldAutoSend}
+              title="TripPilot AI Copilot"
+              className="max-w-none w-full"
+            />
+          </div>
+
+          {/* Right: Trip Requirement Summary & Preferences (4 cols) */}
+          <aside className="lg:col-span-4 rounded-xl bg-white dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] p-5 sm:p-6 shadow-soft flex flex-col gap-5">
+            <div className="flex items-center justify-between border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-3">
               <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-[#16A6A1]" aria-hidden="true" />
-                <h2 className="font-display text-sm font-bold text-[#101D2C] dark:text-white">India Trip Planner Setup</h2>
+                <SlidersHorizontal className="h-4 w-4 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
+                <h2 className="font-headline text-base font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                  Trip Requirement Summary
+                </h2>
               </div>
-              <span className="text-xs text-[#788493] dark:text-slate-400">India-only planner · All budgets in INR (₹)</span>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-12">
-              <div className="md:col-span-3 space-y-1.5">
-                <label htmlFor="quick-origin" className="block text-xs font-semibold text-[#202B38] dark:text-slate-300">
-                  Starting city (India)
-                </label>
-                <input
-                  id="quick-origin"
-                  type="text"
-                  value={originCity}
-                  onChange={(e) => setOriginCity(e.target.value)}
-                  placeholder="e.g. Ahmedabad, Mumbai, Delhi"
-                  className="planner-field"
-                />
-              </div>
-
-              <div className="md:col-span-4 space-y-1.5">
-                <label htmlFor="quick-dest" className="block text-xs font-semibold text-[#202B38] dark:text-slate-300">
-                  Destination in India *
-                </label>
-                <input
-                  id="quick-dest"
-                  type="text"
-                  value={quickDestination}
-                  onChange={(e) => setQuickDestination(e.target.value)}
-                  placeholder="Any city, beach, village or state (e.g. Goa, Ziro Valley, Tirthan Valley)"
-                  className="planner-field"
-                />
-              </div>
-
-              <div className="md:col-span-3 space-y-1.5">
-                <label htmlFor="quick-start-date" className="block text-xs font-semibold text-[#202B38] dark:text-slate-300">
-                  Start date (optional)
-                </label>
-                <input
-                  id="quick-start-date"
-                  type="date"
-                  value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
-                  className="planner-field"
-                />
-              </div>
-
-              <div className="md:col-span-2 space-y-1.5">
-                <label htmlFor="quick-days" className="block text-xs font-semibold text-[#202B38] dark:text-slate-300">
-                  Days
-                </label>
-                <input
-                  id="quick-days"
-                  type="number"
-                  min={1}
-                  max={30}
-                  value={quickDays}
-                  onChange={(e) => setQuickDays(e.target.value)}
-                  className="planner-field"
-                />
-              </div>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-12 items-end">
-              <div className="md:col-span-5 space-y-1.5">
-                <span className="block text-xs font-semibold text-[#202B38] dark:text-slate-300">
-                  Travelers
-                </span>
-                <div className="grid grid-cols-4 gap-2">
-                  {TRAVELER_PRESETS.map((preset) => {
-                    const active = selectedTraveler?.id === preset.id;
-                    return (
-                      <button
-                        key={preset.id}
-                        type="button"
-                        onClick={() => setSelectedTraveler(active ? null : preset)}
-                        className={`rounded-lg border px-2 py-2 text-xs font-medium transition-colors duration-200 ${
-                          active
-                            ? 'border-[#16A6A1] bg-[#16A6A1]/10 text-[#128B87] dark:bg-[#16A6A1]/20 dark:text-[#76D1CE]'
-                            : 'border-[#E4E7EB] bg-[#F7F8F5] text-[#202B38] hover:bg-[#EDF0F3] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                        }`}
-                      >
-                        <Users className="mx-auto mb-1 h-3.5 w-3.5" aria-hidden="true" />
-                        <span className="block truncate">{preset.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="md:col-span-4 space-y-1.5">
-                <span className="block text-xs font-semibold text-[#202B38] dark:text-slate-300">
-                  Budget preset (INR)
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {BUDGET_PRESETS.map((tier) => {
-                    const active = !customBudget && selectedBudget?.id === tier.id;
-                    return (
-                      <button
-                        key={tier.id}
-                        type="button"
-                        onClick={() => {
-                          setCustomBudget('');
-                          setSelectedBudget(active ? null : tier);
-                        }}
-                        className={`rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors duration-200 ${
-                          active
-                            ? 'border-[#16A6A1] bg-[#16A6A1] text-white'
-                            : 'border-[#E4E7EB] bg-white text-[#202B38] hover:bg-[#F7F8F5] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                        }`}
-                      >
-                        {tier.label} ({tier.hint})
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="md:col-span-3 space-y-1.5">
-                <label htmlFor="custom-budget" className="block text-xs font-semibold text-[#202B38] dark:text-slate-300">
-                  Or exact budget (₹)
-                </label>
-                <input
-                  id="custom-budget"
-                  type="number"
-                  min={3000}
-                  step={1000}
-                  value={customBudget}
-                  onChange={(e) => setCustomBudget(e.target.value)}
-                  placeholder="e.g. 40000"
-                  className="planner-field"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-1 border-t border-[#E4E7EB] dark:border-slate-800">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs font-semibold text-[#788493] dark:text-slate-400 mr-1">Interests:</span>
-                {PREFERENCE_TAGS.map((pref) => {
-                  const active = selectedPrefs.includes(pref);
-                  return (
-                    <button
-                      key={pref}
-                      type="button"
-                      onClick={() => togglePref(pref)}
-                      className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                        active
-                          ? 'border-[#16A6A1] bg-[#16A6A1]/15 text-[#128B87] dark:text-[#76D1CE]'
-                          : 'border-[#E4E7EB] bg-[#F7F8F5] text-[#202B38] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                      }`}
-                    >
-                      {pref}
-                    </button>
-                  );
-                })}
-              </div>
-
               <button
-                type="submit"
-                disabled={!quickDestination.trim()}
-                className="rounded-lg bg-[#16A6A1] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#128B87] disabled:opacity-50 shrink-0"
+                type="button"
+                onClick={() => setShowSummaryEditor((prev) => !prev)}
+                className="text-xs font-semibold text-[#226867] dark:text-[#90D2D0] hover:underline"
               >
-                Generate India itinerary
+                {showSummaryEditor ? 'Hide Form' : 'Edit Setup'}
               </button>
             </div>
-          </form>
-        </Reveal>
 
-        <TripPilotChat
-          key={chatPrompt || 'new-trip'}
-          initialPrompt={chatPrompt}
-          autoSendInitialPrompt={shouldAutoSend}
-          title="TripPilot India travel desk"
-          className="max-w-none rounded-xl border-[#E4E7EB] bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-[#101D2C] sm:p-7"
-        />
+            <dl className="flex flex-col gap-2.5 text-xs">
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#57534E] dark:text-[#C4C6CC]">Starting location</dt>
+                <dd className="font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] text-right">{originCity || 'Any Indian city'}</dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#57534E] dark:text-[#C4C6CC]">Destination</dt>
+                <dd className="font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] text-right">{quickDestination || 'Not selected yet'}</dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#57534E] dark:text-[#C4C6CC]">Travel dates</dt>
+                <dd className="font-mono font-medium text-[#0F1E2E] dark:text-[#F5F1EB] text-right">{startDate || 'Flexible dates'}</dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#57534E] dark:text-[#C4C6CC]">Duration</dt>
+                <dd className="font-mono font-medium text-[#0F1E2E] dark:text-[#F5F1EB] text-right">
+                  {quickDays || 5} Days / {Math.max(1, Number(quickDays || 5) - 1)} Nights
+                </dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#57534E] dark:text-[#C4C6CC]">Travellers</dt>
+                <dd className="font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] text-right">
+                  {selectedTraveler ? selectedTraveler.countText : '2 people'}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#57534E] dark:text-[#C4C6CC]">Budget cap</dt>
+                <dd className="font-mono font-semibold text-[#1B4332] dark:text-[#90D2D0] text-right">{displayBudget}</dd>
+              </div>
+              {selectedPrefs.length > 0 && (
+                <div className="flex justify-between gap-2">
+                  <dt className="text-[#57534E] dark:text-[#C4C6CC]">Preferences</dt>
+                  <dd className="font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] text-right">{selectedPrefs.join(', ')}</dd>
+                </div>
+              )}
+            </dl>
 
-        <div className="grid gap-5 md:grid-cols-3">
+            {showSummaryEditor && (
+              <form onSubmit={handleApplyQuickSetup} className="pt-4 border-t border-[#DFD9D0] dark:border-[#2C3A50] space-y-3.5">
+                <div className="space-y-1">
+                  <label htmlFor="quick-origin" className="block text-xs font-semibold text-[#1A1917] dark:text-[#F5F1EB]">
+                    Starting city (India)
+                  </label>
+                  <input
+                    id="quick-origin"
+                    type="text"
+                    value={originCity}
+                    onChange={(e) => setOriginCity(e.target.value)}
+                    placeholder="e.g. Ahmedabad, Mumbai, Delhi"
+                    className="planner-field"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label htmlFor="quick-dest" className="block text-xs font-semibold text-[#1A1917] dark:text-[#F5F1EB]">
+                    Destination in India *
+                  </label>
+                  <input
+                    id="quick-dest"
+                    type="text"
+                    value={quickDestination}
+                    onChange={(e) => setQuickDestination(e.target.value)}
+                    placeholder="e.g. Goa, Ziro Valley, Tirthan Valley"
+                    className="planner-field"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <label htmlFor="quick-start-date" className="block text-xs font-semibold text-[#1A1917] dark:text-[#F5F1EB]">
+                      Start date
+                    </label>
+                    <input
+                      id="quick-start-date"
+                      type="date"
+                      value={startDate}
+                      onChange={(e) => setStartDate(e.target.value)}
+                      className="planner-field"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label htmlFor="quick-days" className="block text-xs font-semibold text-[#1A1917] dark:text-[#F5F1EB]">
+                      Days
+                    </label>
+                    <input
+                      id="quick-days"
+                      type="number"
+                      min={1}
+                      max={30}
+                      value={quickDays}
+                      onChange={(e) => setQuickDays(e.target.value)}
+                      className="planner-field"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <span className="block text-xs font-semibold text-[#1A1917] dark:text-[#F5F1EB]">Travelers</span>
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {TRAVELER_PRESETS.map((preset) => {
+                      const active = selectedTraveler?.id === preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => setSelectedTraveler(active ? null : preset)}
+                          className={`rounded-lg border px-1.5 py-2 text-[11px] font-semibold transition-colors ${
+                            active
+                              ? 'border-[#226867] bg-[#E6F4F3] text-[#226867] dark:bg-[#00504F] dark:text-[#ABEFED]'
+                              : 'border-[#DFD9D0] bg-[#FAF8F5] text-[#1A1917] hover:bg-[#F5F1EB] dark:border-[#2C3A50] dark:bg-[#0B111A] dark:text-[#F5F1EB]'
+                          }`}
+                        >
+                          <Users className="mx-auto mb-0.5 h-3.5 w-3.5" aria-hidden="true" />
+                          <span className="block truncate">{preset.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <span className="block text-xs font-semibold text-[#1A1917] dark:text-[#F5F1EB]">Budget (INR)</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {BUDGET_PRESETS.map((tier) => {
+                      const active = !customBudget && selectedBudget?.id === tier.id;
+                      return (
+                        <button
+                          key={tier.id}
+                          type="button"
+                          onClick={() => {
+                            setCustomBudget('');
+                            setSelectedBudget(active ? null : tier);
+                          }}
+                          className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                            active
+                              ? 'border-[#0F1E2E] bg-[#0F1E2E] text-white dark:bg-[#90D2D0] dark:text-[#003736]'
+                              : 'border-[#DFD9D0] bg-[#FAF8F5] text-[#1A1917] hover:border-[#226867] dark:border-[#2C3A50] dark:bg-[#0B111A] dark:text-[#F5F1EB]'
+                          }`}
+                        >
+                          {tier.label} ({tier.hint})
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <input
+                    id="custom-budget"
+                    type="number"
+                    min={3000}
+                    step={1000}
+                    value={customBudget}
+                    onChange={(e) => setCustomBudget(e.target.value)}
+                    placeholder="Or custom INR budget, e.g. 40000"
+                    className="planner-field mt-1.5"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <span className="block text-xs font-semibold text-[#1A1917] dark:text-[#F5F1EB]">Interests</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {PREFERENCE_TAGS.map((pref) => {
+                      const active = selectedPrefs.includes(pref);
+                      return (
+                        <button
+                          key={pref}
+                          type="button"
+                          onClick={() => togglePref(pref)}
+                          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                            active
+                              ? 'border-[#226867] bg-[#E6F4F3] text-[#226867] dark:bg-[#00504F] dark:text-[#ABEFED]'
+                              : 'border-[#DFD9D0] bg-[#FAF8F5] text-[#57534E] dark:border-[#2C3A50] dark:bg-[#0B111A] dark:text-[#C4C6CC]'
+                          }`}
+                        >
+                          {pref}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={!quickDestination.trim()}
+                  className="w-full rounded-lg bg-[#0F1E2E] hover:bg-[#226867] disabled:opacity-50 px-4 py-2.5 text-sm font-semibold text-white dark:bg-[#90D2D0] dark:text-[#003736] transition-colors"
+                >
+                  Generate India itinerary
+                </button>
+              </form>
+            )}
+          </aside>
+        </div>
+
+        {/* Highlights Strip */}
+        <div className="grid gap-5 md:grid-cols-3 pt-2">
           {[
             {
               icon: MessageCircle,
@@ -274,16 +335,17 @@ const PlanTrip = () => {
             {
               icon: Wallet,
               title: 'Modify conversationally',
-              text: 'Ask to add a waterfall to Day 5, switch stays, find vegetarian restaurants, or rebalance under a ₹ budget.',
+              text: 'Ask to add a waterfall to Day 5, switch stays, find vegetarian restaurants, or rebalance under a rupee budget.',
             },
-          ].map(({ icon: Icon, title, text }, idx) => (
-            <StaggerItem key={title} index={idx}>
-              <div className="h-full rounded-xl border border-[#E4E7EB] bg-white p-5 dark:border-slate-800 dark:bg-[#101D2C]">
-                <Icon className="h-5 w-5 text-[#16A6A1]" aria-hidden="true" />
-                <h2 className="mt-3 font-display text-lg font-bold text-[#101D2C] dark:text-white">{title}</h2>
-                <p className="mt-1.5 text-sm leading-6 text-[#788493] dark:text-slate-400">{text}</p>
-              </div>
-            </StaggerItem>
+          ].map(({ icon: Icon, title, text }) => (
+            <div
+              key={title}
+              className="rounded-lg border border-[#DFD9D0] bg-white p-5 dark:border-[#2C3A50] dark:bg-[#151F2E] shadow-soft"
+            >
+              <Icon className="h-5 w-5 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
+              <h3 className="mt-3 font-headline text-base font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">{title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#57534E] dark:text-[#C4C6CC]">{text}</p>
+            </div>
           ))}
         </div>
       </div>

@@ -330,7 +330,7 @@ const UserDashboard = () => {
                       formatter={(val) => [`₹${Number(val).toLocaleString('en-IN')}`, 'Budget']}
                       contentStyle={{ borderRadius: '8px', borderColor: '#E4E7EB', fontSize: '12px' }}
                     />
-                    <Bar dataKey="budget" fill="#16A6A1" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="budget" fill="#226867" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
