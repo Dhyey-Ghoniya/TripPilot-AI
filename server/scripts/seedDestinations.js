@@ -191,9 +191,9 @@ const sampleDestinations = [
     country: 'India',
     shortDescription: 'Paradise on Earth with Dal Lake Shikara rides, Gulmarg snow slopes, and tulip gardens.',
     description: 'Kashmir is globally celebrated for its majestic natural beauty, alpine meadows, pristine snow-capped mountains, serene Dal Lake houseboats, and colorful spring tulip gardens.',
-    coverImage: 'https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/stitch/dest_kashmir_dal_lake.jpg',
     images: [
-      'https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=800&q=80',
+      '/images/stitch/dest_kashmir_dal_lake.jpg',
     ],
     categories: ['Nature', 'Romantic', 'Mountains', 'Adventure'],
     tags: ['Dal Lake', 'Gulmarg', 'Paradise', 'Shikara', 'Snow'],
