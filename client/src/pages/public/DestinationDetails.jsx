@@ -18,7 +18,6 @@ import {
 import Card from '../../components/common/Card';
 import Badge from '../../components/ui/Badge';
 import Button from '../../components/ui/Button';
-import Breadcrumb from '../../components/common/Breadcrumb';
 import LoadingState from '../../components/common/LoadingState';
 import ErrorState from '../../components/common/ErrorState';
 import Modal from '../../components/common/Modal';
@@ -38,7 +37,6 @@ const DestinationDetails = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Gallery state
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
@@ -54,7 +52,6 @@ const DestinationDetails = () => {
           const dest = response.data.destination;
           setDestination(dest);
 
-          // Fetch associated attractions
           try {
             const attrRes = await attractionService.getAttractionsByDestination(dest._id, { limit: 6 });
             if (attrRes.success && attrRes.data?.attractions) {
@@ -98,11 +95,6 @@ const DestinationDetails = () => {
   const destId = destination._id || destination.id;
   const saved = isSaved(destId);
 
-  const breadcrumbItems = [
-    { label: 'Explore', href: '/explore' },
-    { label: destination.name },
-  ];
-
   const galleryImages = [
     destination.coverImage,
     ...(destination.images || []),
@@ -113,296 +105,264 @@ const DestinationDetails = () => {
   const duration = destination.averageDuration || { minDays: 3, maxDays: 5 };
 
   return (
-    <div className="space-y-10 pb-16">
-      {/* BREADCRUMBS BAR */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <Breadcrumb items={breadcrumbItems} />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10 space-y-10 pb-20">
+      {/* Top Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <Link
+          to="/explore"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#57534E] dark:text-[#C4C6CC] hover:text-[#0F1E2E] dark:hover:text-[#F5F1EB]"
+        >
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          <span>Back to Explore India</span>
+        </Link>
+        <Badge variant="secondary" size="sm">Dynamically Resolved Indian Destination</Badge>
       </div>
 
-      {/* HERO SECTION */}
-      <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative h-[65vh] min-h-[420px] w-full rounded-3xl overflow-hidden shadow-2xl">
+      {/* Hero Cover & Summary */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-7 rounded-xl overflow-hidden border border-[#DFD9D0] dark:border-[#2C3A50] aspect-[16/10] bg-[#EFEAE2] dark:bg-[#1B2638] shadow-soft">
           <img
             src={getProxiedImageUrl(destination.coverImage)}
             alt={destination.name}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+        </div>
 
-          {/* Top Actions */}
-          <div className="absolute top-6 left-6 right-6 flex items-center justify-between z-10">
-            <Link to="/explore">
-              <Button variant="secondary" size="sm" icon={ArrowLeft} className="bg-slate-900/80 text-white backdrop-blur-md border-none">
-                Back to Explore
-              </Button>
-            </Link>
+        <div className="lg:col-span-5 flex flex-col gap-4">
+          <span className="text-xs font-semibold text-[#226867] dark:text-[#90D2D0] uppercase tracking-wider flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+            {[destination.city, destination.state, destination.country].filter(Boolean).join(', ')}
+          </span>
 
-            <button
-              onClick={() => toggleWishlist(destId, destination.name)}
-              className={`p-3 rounded-full backdrop-blur-md transition shadow-lg ${
-                saved
-                  ? 'bg-rose-500 text-white shadow-rose-500/30'
-                  : 'bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:text-rose-500'
-              }`}
-            >
-              <Heart className={`w-5 h-5 ${saved ? 'fill-current' : ''}`} />
-            </button>
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+            {destination.name}
+          </h1>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {(destination.categories || []).map((cat) => (
+              <Badge key={cat} variant="neutral" size="sm">{cat}</Badge>
+            ))}
+            {destination.rating && (
+              <Badge variant="accent" size="sm">
+                <Star className="w-3 h-3 fill-current" aria-hidden="true" />
+                <span>{destination.rating} ({destination.reviewCount || 0})</span>
+              </Badge>
+            )}
           </div>
 
-          {/* Hero Content Overlay */}
-          <div className="absolute bottom-8 left-6 right-6 sm:left-10 sm:right-10 text-white space-y-4 max-w-3xl z-10">
-            <div className="flex flex-wrap items-center gap-2">
-              {(destination.categories || []).map((cat) => (
-                <Badge key={cat} variant="secondary" size="sm" className="bg-white/20 text-white backdrop-blur-md border-none">
-                  {cat}
-                </Badge>
-              ))}
-              <div className="bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full text-xs font-bold flex items-center gap-1">
-                <Star className="w-3.5 h-3.5 fill-current" />
-                <span>{destination.rating} ({destination.reviewCount} reviews)</span>
-              </div>
+          <p className="text-sm sm:text-base text-[#57534E] dark:text-[#C4C6CC] leading-relaxed">
+            {destination.shortDescription || destination.description}
+          </p>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-lg bg-[#F5F1EB] dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] p-3.5">
+              <span className="text-[11px] font-medium text-[#57534E] dark:text-[#C4C6CC] block">Recommended Stay</span>
+              <span className="font-mono text-sm font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                {duration.minDays} - {duration.maxDays} Days
+              </span>
             </div>
-
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight">
-              {destination.name}
-            </h1>
-
-            <p className="text-sm sm:text-base text-slate-200 flex items-center gap-1.5 font-medium">
-              <MapPin className="w-4 h-4 text-secondary-400 shrink-0" />
-              {destination.city}, {destination.state}, {destination.country}
-            </p>
-
-            <div className="pt-2 flex flex-wrap gap-4">
-              <Link to={`/plan-trip?destination=${encodeURIComponent(destination.name)}`}>
-                <Button variant="accent" size="lg" icon={Sparkles}>
-                  Plan a Trip Here
-                </Button>
-              </Link>
+            <div className="rounded-lg bg-[#F5F1EB] dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] p-3.5">
+              <span className="text-[11px] font-medium text-[#57534E] dark:text-[#C4C6CC] block">Est. Daily Budget</span>
+              <span className="font-mono text-sm font-semibold text-[#1B4332] dark:text-[#90D2D0]">
+                ₹{budget.minPerDay?.toLocaleString('en-IN') || '2,500'} - ₹{budget.maxPerDay?.toLocaleString('en-IN') || '5,000'}
+              </span>
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link
+              to={`/plan-trip?destination=${encodeURIComponent(destination.name)}`}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#0F1E2E] hover:bg-[#226867] text-white dark:bg-[#90D2D0] dark:text-[#003736] px-5 py-2.5 text-sm font-semibold transition-colors"
+            >
+              <Sparkles className="w-4 h-4" aria-hidden="true" />
+              <span>Plan a Trip Here</span>
+            </Link>
+            <Button
+              variant="outline"
+              size="md"
+              icon={Heart}
+              onClick={() => toggleWishlist(destId, destination.name)}
+              className={saved ? 'text-[#BA1A1A] border-[#BA1A1A]/40' : ''}
+            >
+              {saved ? 'Saved to Profile' : 'Save Destination'}
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* MAIN DETAILS GRID */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* LEFT COLUMN: OVERVIEW, BUDGET, BEST TIME, TIPS */}
+      {/* Main Details Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
-          {/* ABOUT CARD */}
-          <Card className="p-8 space-y-4">
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white">About {destination.name}</h2>
-            <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+          <Card className="p-6 sm:p-8 space-y-4">
+            <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+              About {destination.name}
+            </h2>
+            <p className="text-[#57534E] dark:text-[#C4C6CC] text-sm sm:text-base leading-relaxed whitespace-pre-line">
               {destination.description}
             </p>
 
-            {/* Quick Info Chips */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-[#DFD9D0] dark:border-[#2C3A50] text-xs">
               <div>
-                <span className="text-slate-400 block font-semibold">Recommended Stay</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200">
-                  {duration.minDays} - {duration.maxDays} Days
-                </span>
+                <span className="text-[#78716C] block font-semibold">Climate</span>
+                <span className="font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">{destination.climate || 'Seasonal'}</span>
               </div>
               <div>
-                <span className="text-slate-400 block font-semibold">Climate</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200">{destination.climate}</span>
-              </div>
-              <div>
-                <span className="text-slate-400 block font-semibold">Languages</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200">
+                <span className="text-[#78716C] block font-semibold">Languages</span>
+                <span className="font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
                   {(destination.languages || ['Hindi', 'English']).join(', ')}
                 </span>
               </div>
               <div>
-                <span className="text-slate-400 block font-semibold">Local Transport</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200 truncate block">
+                <span className="text-[#78716C] block font-semibold">Local Transport</span>
+                <span className="font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
                   {destination.localTransport || 'Taxis, rentals'}
                 </span>
               </div>
             </div>
           </Card>
 
-          {/* BUDGET CARD */}
-          <Card className="p-8 space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <Card className="p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#DFD9D0] dark:border-[#2C3A50]">
               <div className="flex items-center gap-2.5">
-                <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                  <Wallet className="w-5 h-5" />
+                <div className="p-2.5 rounded-lg bg-[#E6F4F3] dark:bg-[#00504F] text-[#226867] dark:text-[#90D2D0]">
+                  <Wallet className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">Estimated Daily Budget</h3>
-                  <p className="text-xs text-slate-400">Per person per day cost range</p>
+                  <h3 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Estimated Daily Budget</h3>
+                  <p className="text-xs text-[#57534E] dark:text-[#C4C6CC]">Per person per day in INR</p>
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-xl font-black text-emerald-600 dark:text-emerald-400">
-                  ₹{budget.minPerDay?.toLocaleString() || '2,500'} – ₹{budget.maxPerDay?.toLocaleString() || '5,000'}
-                </span>
-                <span className="text-[10px] text-slate-400 block">per day</span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1">
-                <span className="text-slate-400 font-semibold block">Accommodation</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200">
-                  ₹{budget.accommodation?.min} - ₹{budget.accommodation?.max}
-                </span>
-              </div>
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1">
-                <span className="text-slate-400 font-semibold block">Food & Dining</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200">
-                  ₹{budget.food?.min} - ₹{budget.food?.max}
-                </span>
-              </div>
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1">
-                <span className="text-slate-400 font-semibold block">Local Transport</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200">
-                  ₹{budget.localTransport?.min} - ₹{budget.localTransport?.max}
-                </span>
-              </div>
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1">
-                <span className="text-slate-400 font-semibold block">Sightseeing & Activities</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200">
-                  ₹{budget.activities?.min} - ₹{budget.activities?.max}
+                <span className="font-mono text-lg font-semibold text-[#1B4332] dark:text-[#90D2D0]">
+                  ₹{budget.minPerDay?.toLocaleString('en-IN') || '2,500'} - ₹{budget.maxPerDay?.toLocaleString('en-IN') || '5,000'}
                 </span>
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-400 flex items-center gap-1.5 italic">
-              <Info className="w-3.5 h-3.5 shrink-0 text-slate-400" />
-              Estimated costs are informational and may vary depending on season, availability and individual travel choices.
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div className="p-3 rounded-lg bg-[#F5F1EB] dark:bg-[#0B111A] space-y-1">
+                <span className="text-[#57534E] dark:text-[#C4C6CC] font-semibold block">Accommodation</span>
+                <span className="font-mono font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                  ₹{budget.accommodation?.min || 1200} - ₹{budget.accommodation?.max || 3000}
+                </span>
+              </div>
+              <div className="p-3 rounded-lg bg-[#F5F1EB] dark:bg-[#0B111A] space-y-1">
+                <span className="text-[#57534E] dark:text-[#C4C6CC] font-semibold block">Food &amp; Dining</span>
+                <span className="font-mono font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                  ₹{budget.food?.min || 500} - ₹{budget.food?.max || 1200}
+                </span>
+              </div>
+              <div className="p-3 rounded-lg bg-[#F5F1EB] dark:bg-[#0B111A] space-y-1">
+                <span className="text-[#57534E] dark:text-[#C4C6CC] font-semibold block">Local Transport</span>
+                <span className="font-mono font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                  ₹{budget.localTransport?.min || 300} - ₹{budget.localTransport?.max || 800}
+                </span>
+              </div>
+              <div className="p-3 rounded-lg bg-[#F5F1EB] dark:bg-[#0B111A] space-y-1">
+                <span className="text-[#57534E] dark:text-[#C4C6CC] font-semibold block">Activities</span>
+                <span className="font-mono font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                  ₹{budget.activities?.min || 200} - ₹{budget.activities?.max || 800}
+                </span>
+              </div>
+            </div>
+
+            <p className="text-xs text-[#78716C] flex items-center gap-1.5">
+              <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              Estimated costs are informational and vary with season and travel choices.
             </p>
           </Card>
 
-          {/* BEST TIME TO VISIT CARD */}
-          <Card className="p-8 space-y-6">
-            <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-500">
-                <Calendar className="w-5 h-5" />
+          <Card className="p-6 sm:p-8 space-y-4">
+            <div className="flex items-center gap-2.5 pb-3 border-b border-[#DFD9D0] dark:border-[#2C3A50]">
+              <div className="p-2.5 rounded-lg bg-[#FFEDE5] dark:bg-[#753400]/60 text-[#B95E1E] dark:text-[#FFB68C]">
+                <Calendar className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Best Time to Visit</h3>
-                <p className="text-xs text-slate-400">Peak weather conditions and travel seasons</p>
+                <h3 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Best Time to Visit</h3>
+                <p className="text-xs text-[#57534E] dark:text-[#C4C6CC]">Seasonal conditions across the year</p>
               </div>
             </div>
-
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <Badge variant="accent" size="lg">
-                  {bestTime.season || 'Winter & Spring'}
-                </Badge>
-                <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                  {(bestTime.months || ['October', 'November', 'December', 'January']).join(' • ')}
-                </span>
-              </div>
-
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                {bestTime.description || 'Optimal weather conditions for sightseeing, outdoor excursions, and local festivals.'}
-              </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Badge variant="accent" size="md">{bestTime.season || 'Oct - Mar'}</Badge>
+              <span className="text-sm font-medium text-[#1A1917] dark:text-[#F5F1EB]">
+                {(bestTime.months || ['October', 'November', 'December', 'January']).join(', ')}
+              </span>
             </div>
+            <p className="text-sm text-[#57534E] dark:text-[#C4C6CC] leading-relaxed">
+              {bestTime.description || 'Comfortable weather for outdoor exploration, scenic drives, and local dining.'}
+            </p>
           </Card>
 
-          {/* TRAVEL TIPS & SAFETY CARD */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <Card className="p-6 space-y-4">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                Travel Tips
+            <Card className="p-6 space-y-3">
+              <h3 className="font-headline text-base font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#1B4332] dark:text-[#90D2D0]" aria-hidden="true" />
+                <span>Travel Tips</span>
               </h3>
-              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <ul className="space-y-2 text-xs text-[#57534E] dark:text-[#C4C6CC] list-disc pl-4">
                 {(destination.travelTips || [
-                  'Carry valid government photo identification.',
-                  'Pre-book local transportation and stays during peak season.',
-                  'Try local culinary delicacies.',
+                  'Carry valid Indian government photo ID for check-ins and permits.',
+                  'Pre-book local transport during peak festival and holiday weeks.',
+                  'Carry modest UPI + cash backup for smaller towns and hill routes.',
                 ]).map((tip, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-secondary-600 font-bold">•</span>
-                    <span>{tip}</span>
-                  </li>
+                  <li key={idx}>{tip}</li>
                 ))}
               </ul>
             </Card>
 
-            <Card className="p-6 space-y-4">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-sky-500" />
-                Safety & Important Info
+            <Card className="p-6 space-y-3">
+              <h3 className="font-headline text-base font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
+                <span>Safety &amp; Local Info</span>
               </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                {destination.safetyInformation || 'Standard travel precautions apply. Keep emergency contacts and hotel details easily accessible.'}
+              <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] leading-relaxed">
+                {destination.safetyInformation || 'Standard Indian travel precautions apply. Confirm road and weather updates before remote hill or monsoon routes.'}
               </p>
             </Card>
           </div>
         </div>
 
-        {/* RIGHT COLUMN: GALLERY & CTA */}
-        <div className="space-y-8">
-          {/* GALLERY GRID */}
+        <div className="space-y-6">
           <Card className="p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-                <Layers className="w-4 h-4 text-secondary-600" />
-                Photo Gallery
+              <h3 className="font-headline font-semibold text-base text-[#0F1E2E] dark:text-[#F5F1EB] flex items-center gap-2">
+                <Layers className="w-4 h-4 text-[#226867]" aria-hidden="true" />
+                <span>Photo Gallery</span>
               </h3>
-              <span className="text-xs text-slate-400">{galleryImages.length} Photos</span>
+              <span className="font-mono text-xs text-[#78716C]">{galleryImages.length} Photos</span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               {galleryImages.map((img, idx) => (
-                <div
+                <button
+                  type="button"
                   key={idx}
                   onClick={() => {
                     setLightboxIndex(idx);
                     setIsLightboxOpen(true);
                   }}
-                  className="relative h-28 rounded-xl overflow-hidden cursor-pointer group"
+                  className="relative h-28 rounded-lg overflow-hidden cursor-pointer group border border-[#DFD9D0] dark:border-[#2C3A50]"
                 >
-                  <img src={getProxiedImageUrl(img)} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-110 transition duration-300" />
-                  <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/40 transition flex items-center justify-center text-white opacity-0 group-hover:opacity-100">
-                    <Maximize2 className="w-4 h-4" />
+                  <img
+                    src={getProxiedImageUrl(img)}
+                    alt={`${destination.name} gallery ${idx + 1}`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-[#0F1E2E]/20 group-hover:bg-[#0F1E2E]/40 transition flex items-center justify-center text-white opacity-0 group-hover:opacity-100">
+                    <Maximize2 className="w-4 h-4" aria-hidden="true" />
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </Card>
 
-          {/* THINGS TO DO / ATTRACTIONS SECTION */}
-          {attractions && attractions.length > 0 && (
-            <Card className="p-6 space-y-6">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 dark:border-slate-700/60 pb-4">
-                <div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Compass className="w-5 h-5 text-primary-600 dark:text-secondary-400" />
-                    Things To Do in {destination.name}
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Popular monuments, beaches, and experiences in this destination.
-                  </p>
-                </div>
-                <Link
-                  to={`/explore/attractions?destination=${destination.slug}`}
-                  className="text-xs font-bold text-primary-600 dark:text-secondary-400 hover:underline inline-flex items-center gap-1"
-                >
-                  View All Places ({attractions.length}+)
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {attractions.map((attraction) => (
-                  <AttractionCard key={attraction._id} attraction={attraction} />
-                ))}
-              </div>
-            </Card>
-          )}
-
-          {/* PLAN TRIP BANNER CARD */}
-          <Card className="p-6 bg-gradient-to-br from-slate-900 via-slate-900 to-secondary-950 text-white space-y-4 border-none shadow-xl">
-            <h3 className="text-xl font-bold text-white">Ready to visit {destination.name}?</h3>
+          <Card className="p-6 bg-[#0F1E2E] text-white space-y-4 border-[#0F1E2E]">
+            <h3 className="font-headline text-xl font-semibold text-white">Ready to visit {destination.name}?</h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Create a personalized itinerary structure with route optimization and custom budget tracking.
+              Generate a geographically clustered itinerary with matched photos, nearby stays, dining picks, and INR budgets.
             </p>
             <Link to={`/plan-trip?destination=${encodeURIComponent(destination.name)}`} className="block">
-              <Button variant="accent" size="md" icon={Sparkles} className="w-full">
+              <Button variant="teal" size="md" icon={Sparkles} className="w-full">
                 Plan Trip to {destination.name}
               </Button>
             </Link>
@@ -410,7 +370,31 @@ const DestinationDetails = () => {
         </div>
       </div>
 
-      {/* GALLERY LIGHTBOX MODAL */}
+      {attractions && attractions.length > 0 && (
+        <Card className="p-6 space-y-6">
+          <div className="flex flex-wrap justify-between items-center gap-3 border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-4">
+            <div>
+              <h2 className="font-headline text-xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] flex items-center gap-2">
+                <Compass className="w-5 h-5 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
+                <span>Things To Do in {destination.name}</span>
+              </h2>
+              <p className="text-xs text-[#57534E] dark:text-[#C4C6CC]">Attractions and experiences resolved around this destination.</p>
+            </div>
+            <Link
+              to={`/explore/attractions?destination=${encodeURIComponent(destination.slug || destination.name)}`}
+              className="text-xs font-semibold text-[#226867] dark:text-[#90D2D0] hover:underline"
+            >
+              View All Places ({attractions.length}+)
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {attractions.map((attraction) => (
+              <AttractionCard key={attraction._id} attraction={attraction} />
+            ))}
+          </div>
+        </Card>
+      )}
+
       <ImageLightboxModal
         isOpen={isLightboxOpen}
         onClose={() => setIsLightboxOpen(false)}
@@ -419,7 +403,6 @@ const DestinationDetails = () => {
         onNavigate={setLightboxIndex}
       />
 
-      {/* AUTH PROMPT MODAL FOR WISHLIST */}
       <Modal
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
@@ -427,11 +410,11 @@ const DestinationDetails = () => {
         maxWidth="max-w-sm"
       >
         <div className="text-center space-y-4 py-2">
-          <h4 className="font-bold text-base text-slate-900 dark:text-white">
+          <h4 className="font-headline font-semibold text-base text-[#0F1E2E] dark:text-[#F5F1EB]">
             Save to your Wishlist
           </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Sign in to bookmark destinations to your personal travel wishlist.
+          <p className="text-xs text-[#57534E] dark:text-[#C4C6CC]">
+            Sign in to bookmark destinations to your personal India travel wishlist.
           </p>
           <div className="pt-2 flex flex-col gap-2">
             <Link to="/login">

@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Card from '../../components/common/Card';
 import Input from '../../components/ui/Input';
 import Button from '../../components/ui/Button';
 import Alert from '../../components/common/Alert';
-import { Mail, Lock, User, UserPlus, Phone, CheckCircle2, XCircle, Eye, EyeOff, Plane } from 'lucide-react';
+import { Mail, Lock, User, UserPlus, Phone, CheckCircle2, XCircle, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { getPendingTripSession } from '../../utils/pendingTripStorage';
@@ -33,7 +32,6 @@ const Register = () => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  // Password rules checklist calculations
   const password = formData.password;
   const passCheck = {
     length: password.length >= 8,
@@ -108,157 +106,199 @@ const Register = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto px-4 py-12">
-      <Card className="p-8 space-y-6">
-        <div className="text-center space-y-2">
-          <div className="flex justify-center mb-1">
-            <BrandLogo size="lg" to={null} showTagline />
-          </div>
-          <h1 className="font-display text-2xl font-bold text-[#101D2C] dark:text-white">Create an account</h1>
-          <p className="text-sm text-[#788493] dark:text-slate-400">Save itineraries, wishlists, and planner sessions</p>
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#FAF8F5] dark:bg-[#0F1722]">
+      {/* Left Editorial Visual Panel */}
+      <div className="hidden lg:flex lg:col-span-5 bg-[#0F1E2E] text-white p-8 xl:p-12 flex-col justify-between relative overflow-hidden">
+        <img
+          src="/images/stitch/dest_ziro_valley.jpg"
+          alt="Ziro Valley in Arunachal Pradesh"
+          className="absolute inset-0 w-full h-full object-cover opacity-35"
+        />
+        <div className="relative z-10">
+          <BrandLogo size="md" textColor="white" />
         </div>
 
-        {errorMessage && (
-          <Alert variant="danger" title="Registration Error">
-            <p>{errorMessage}</p>
-            {errorList.length > 0 && (
-              <ul className="list-disc pl-5 mt-1 space-y-0.5 text-xs">
-                {errorList.map((err, i) => (
-                  <li key={i}>{err}</li>
-                ))}
-              </ul>
-            )}
-          </Alert>
-        )}
+        <div className="relative z-10 flex flex-col gap-4 max-w-md">
+          <h2 className="font-display text-display-md text-white text-balance">
+            Plan anywhere in India with one conversation.
+          </h2>
+          <p className="font-body text-body-md text-white/85 leading-relaxed">
+            Save custom itineraries, compare stays, and carry your personal travel guide from Kashmir to Kanyakumari.
+          </p>
+        </div>
 
-        <form className="space-y-4" onSubmit={handleSubmit}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Input
-              label="First Name *"
-              name="firstName"
-              placeholder="Dhyey"
-              icon={User}
-              value={formData.firstName}
-              onChange={handleChange}
-              required
-            />
-            <Input
-              label="Last Name *"
-              name="lastName"
-              placeholder="Ghoniya"
-              icon={User}
-              value={formData.lastName}
-              onChange={handleChange}
-              required
-            />
-          </div>
+        <div className="relative z-10 font-mono text-xs text-white/70">
+          All 28 States &amp; 8 Union Territories · INR Budgeting
+        </div>
+      </div>
 
-          <Input
-            label="Email Address *"
-            type="email"
-            name="email"
-            placeholder="user@example.com"
-            icon={Mail}
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-
-          <Input
-            label="Phone Number (Optional)"
-            name="phone"
-            placeholder="+91 9876543210"
-            icon={Phone}
-            value={formData.phone}
-            onChange={handleChange}
-          />
-
-          <div className="relative">
-            <Input
-              label="Password *"
-              type={showPassword ? 'text' : 'password'}
-              name="password"
-              placeholder="••••••••"
-              icon={Lock}
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-8 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition"
-              title={showPassword ? 'Hide Password' : 'Show Password'}
+      {/* Right Registration Form */}
+      <main className="lg:col-span-7 flex flex-col justify-center items-center px-4 py-10 md:px-10">
+        <div className="w-full max-w-lg flex flex-col gap-5">
+          <div className="flex items-center justify-between">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57534E] dark:text-[#C4C6CC] hover:text-[#0F1E2E] dark:hover:text-[#F5F1EB] transition-colors"
             >
-              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            </button>
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Back to Home</span>
+            </Link>
+            <div className="lg:hidden">
+              <BrandLogo size="sm" />
+            </div>
           </div>
 
-          {/* Password Requirements Checklist */}
-          {formData.password && (
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs space-y-1.5 border border-slate-200 dark:border-slate-700">
-              <span className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Password Requirements:</span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px]">
-                <div className={`flex items-center gap-1.5 ${passCheck.length ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
-                  {passCheck.length ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
-                  <span>Min 8 characters</span>
-                </div>
-                <div className={`flex items-center gap-1.5 ${passCheck.upper ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
-                  {passCheck.upper ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
-                  <span>Uppercase letter (A-Z)</span>
-                </div>
-                <div className={`flex items-center gap-1.5 ${passCheck.lower ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
-                  {passCheck.lower ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
-                  <span>Lowercase letter (a-z)</span>
-                </div>
-                <div className={`flex items-center gap-1.5 ${passCheck.number ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
-                  {passCheck.number ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
-                  <span>Number (0-9)</span>
-                </div>
-                <div className={`flex items-center gap-1.5 ${passCheck.special ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
-                  {passCheck.special ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
-                  <span>Special char (@!#$%^&*)</span>
-                </div>
-              </div>
-            </div>
+          <div className="flex flex-col gap-1.5">
+            <h1 className="font-display text-3xl md:text-4xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+              Create your account
+            </h1>
+            <p className="text-sm text-[#57534E] dark:text-[#C4C6CC]">
+              Start planning custom trips across every corner of India.
+            </p>
+          </div>
+
+          {errorMessage && (
+            <Alert variant="danger" title="Registration Error">
+              <p>{errorMessage}</p>
+              {errorList.length > 0 && (
+                <ul className="list-disc pl-5 mt-1 space-y-0.5 text-xs">
+                  {errorList.map((err, i) => (
+                    <li key={i}>{err}</li>
+                  ))}
+                </ul>
+              )}
+            </Alert>
           )}
 
-          <Input
-            label="Confirm Password *"
-            type="password"
-            name="confirmPassword"
-            placeholder="••••••••"
-            icon={Lock}
-            value={formData.confirmPassword}
-            onChange={handleChange}
-            error={
-              formData.confirmPassword && !isConfirmMatch
-                ? 'Passwords do not match'
-                : undefined
-            }
-            required
-          />
+          <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Input
+                label="First Name *"
+                name="firstName"
+                placeholder="Aarav"
+                icon={User}
+                value={formData.firstName}
+                onChange={handleChange}
+                required
+              />
+              <Input
+                label="Last Name *"
+                name="lastName"
+                placeholder="Mehta"
+                icon={User}
+                value={formData.lastName}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-          <Button
-            type="submit"
-            variant="primary"
-            size="md"
-            icon={UserPlus}
-            isLoading={isSubmitting}
-            disabled={!isPasswordValid || !isConfirmMatch}
-            className="w-full mt-2"
-          >
-            Create Account
-          </Button>
-        </form>
+            <Input
+              label="Email Address *"
+              type="email"
+              name="email"
+              placeholder="you@example.in"
+              icon={Mail}
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
 
-        <div className="text-center text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-          Already have an account?{' '}
-          <Link to="/login" className="text-secondary-600 font-bold hover:underline">
-            Log In
-          </Link>
+            <Input
+              label="Phone Number (Optional)"
+              name="phone"
+              placeholder="+91 9876543210"
+              icon={Phone}
+              value={formData.phone}
+              onChange={handleChange}
+            />
+
+            <div className="relative">
+              <Input
+                label="Password *"
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                placeholder="At least 8 characters"
+                icon={Lock}
+                value={formData.password}
+                onChange={handleChange}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide Password' : 'Show Password'}
+                className="absolute right-3 top-8 text-[#78716C] hover:text-[#0F1E2E] dark:hover:text-[#F5F1EB] transition-colors"
+                title={showPassword ? 'Hide Password' : 'Show Password'}
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+
+            {formData.password && (
+              <div className="p-3.5 rounded-lg bg-[#F5F1EB] dark:bg-[#151F2E] text-xs space-y-1.5 border border-[#DFD9D0] dark:border-[#2C3A50]">
+                <span className="font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] block mb-1">Password Requirements:</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px]">
+                  <div className={`flex items-center gap-1.5 ${passCheck.length ? 'text-[#1B4332] dark:text-[#90D2D0]' : 'text-[#78716C]'}`}>
+                    {passCheck.length ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
+                    <span>Min 8 characters</span>
+                  </div>
+                  <div className={`flex items-center gap-1.5 ${passCheck.upper ? 'text-[#1B4332] dark:text-[#90D2D0]' : 'text-[#78716C]'}`}>
+                    {passCheck.upper ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
+                    <span>Uppercase letter (A-Z)</span>
+                  </div>
+                  <div className={`flex items-center gap-1.5 ${passCheck.lower ? 'text-[#1B4332] dark:text-[#90D2D0]' : 'text-[#78716C]'}`}>
+                    {passCheck.lower ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
+                    <span>Lowercase letter (a-z)</span>
+                  </div>
+                  <div className={`flex items-center gap-1.5 ${passCheck.number ? 'text-[#1B4332] dark:text-[#90D2D0]' : 'text-[#78716C]'}`}>
+                    {passCheck.number ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
+                    <span>Number (0-9)</span>
+                  </div>
+                  <div className={`flex items-center gap-1.5 ${passCheck.special ? 'text-[#1B4332] dark:text-[#90D2D0]' : 'text-[#78716C]'}`}>
+                    {passCheck.special ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
+                    <span>Special char (@!#$%^&*)</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <Input
+              label="Confirm Password *"
+              type="password"
+              name="confirmPassword"
+              placeholder="Re-enter your password"
+              icon={Lock}
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              error={
+                formData.confirmPassword && !isConfirmMatch
+                  ? 'Passwords do not match'
+                  : undefined
+              }
+              required
+            />
+
+            <Button
+              type="submit"
+              variant="primary"
+              size="md"
+              icon={UserPlus}
+              isLoading={isSubmitting}
+              disabled={!isPasswordValid || !isConfirmMatch}
+              className="w-full mt-2"
+            >
+              Create Account
+            </Button>
+          </form>
+
+          <p className="text-sm text-[#57534E] dark:text-[#C4C6CC] text-center pt-4 border-t border-[#DFD9D0] dark:border-[#2C3A50]">
+            Already have an account?{' '}
+            <Link to="/login" className="font-semibold text-[#226867] dark:text-[#90D2D0] hover:underline ml-1">
+              Log In
+            </Link>
+          </p>
         </div>
-      </Card>
+      </main>
     </div>
   );
 };

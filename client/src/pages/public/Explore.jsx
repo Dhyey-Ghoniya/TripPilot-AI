@@ -1,28 +1,19 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import React, { useState, useEffect, useMemo } from 'react';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import {
   Sparkles,
-  Compass,
   Search,
   MapPin,
   Calendar,
-  Wallet,
   Star,
   Clock,
   ArrowRight,
-  Send,
-  Layers,
   Map as MapIcon,
-  Grid,
-  TrendingUp,
   Heart,
   Zap,
-  CheckCircle2,
-  Bookmark,
-  ChevronRight,
-  Filter,
-  SlidersHorizontal,
-  X,
+  Compass,
+  Layers,
+  Info,
 } from 'lucide-react';
 import Card from '../../components/common/Card';
 import Button from '../../components/ui/Button';
@@ -30,37 +21,39 @@ import Badge from '../../components/ui/Badge';
 import Modal from '../../components/common/Modal';
 import exploreService from '../../services/exploreService';
 import useWishlist from '../../hooks/useWishlist';
-import { useAuth } from '../../context/AuthContext';
-import { useToast } from '../../context/ToastContext';
 import { getProxiedImageUrl } from '../../utils/imageUrl';
-import { ClipMaskReveal, Reveal, StaggerItem, TiltCard } from '../../components/common/MotionPrimitives';
 
-const AI_PROMPT_PRESETS = [
-  'Find destinations like my previous trip.',
-  'Suggest a 4-day adventure trip.',
-  'Where can I travel under ₹30,000?',
-  'Top beach escapes for a 5-day vacation.',
-  'Cultural & food tour in Asia under ₹50,000.',
+const CATEGORY_CHIPS = [
+  { id: 'All', label: 'All India' },
+  { id: 'Beaches', label: 'Beaches' },
+  { id: 'Mountains', label: 'Mountains' },
+  { id: 'Hill stations', label: 'Hill stations' },
+  { id: 'Adventure', label: 'Adventure' },
+  { id: 'Nature', label: 'Nature' },
+  { id: 'Historical', label: 'Historical places' },
+  { id: 'Religious', label: 'Religious places' },
+  { id: 'Wildlife', label: 'Wildlife' },
+  { id: 'Food', label: 'Food and culture' },
+  { id: 'Hidden', label: 'Hidden gems' },
 ];
 
 const Explore = () => {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
-  const { addToast } = useToast();
+  const [searchParams] = useSearchParams();
+  const initialQuery = searchParams.get('q') || '';
   const { isSaved, toggleWishlist } = useWishlist();
 
   const [exploreData, setExploreData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [viewMode, setViewMode] = useState('editorial'); // 'editorial' | 'map'
+  const [showMapPanel, setShowMapPanel] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  // AI Discovery input state
-  const [aiPrompt, setAiPrompt] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [aiResult, setAiResult] = useState(null);
   const [showAiModal, setShowAiModal] = useState(false);
+  const [intlWarning, setIntlWarning] = useState('');
 
-  // Load explore page data
   useEffect(() => {
     const fetchExplore = async () => {
       setIsLoading(true);
@@ -76,34 +69,42 @@ const Explore = () => {
     fetchExplore();
   }, []);
 
-  // Handle AI Discovery search
   const handleRunAiDiscovery = async (customPrompt = null) => {
-    const query = customPrompt || aiPrompt;
-    if (!query || !query.trim()) return;
+    const query = (customPrompt || searchQuery).trim();
+    if (!query) return;
 
+    setIntlWarning('');
     setIsAiLoading(true);
     setShowAiModal(true);
     try {
-      const res = await exploreService.aiDiscovery(query.trim());
-      setAiResult(res?.data || res);
+      const res = await exploreService.aiDiscovery(query);
+      const data = res?.data || res;
+      if (data?.indiaOnlyBlocked || data?.isInternational) {
+        setIntlWarning(data?.message || 'TripPilot AI currently supports travel planning within India only.');
+        setShowAiModal(false);
+      } else {
+        setAiResult(data);
+      }
     } catch (err) {
-      console.error('[Explore] AI Discovery error:', err);
-      setAiResult({ success: false, message: 'Could not process discovery request.' });
+      const msg = err?.response?.data?.message || 'Could not process discovery request.';
+      if (/india/i.test(msg)) {
+        setIntlWarning(msg);
+        setShowAiModal(false);
+      } else {
+        setAiResult({ success: false, message: msg });
+      }
     } finally {
       setIsAiLoading(false);
     }
   };
 
-  const formatCurrency = (amount) => `₹${(amount || 0).toLocaleString('en-IN')}`;
+  useEffect(() => {
+    if (initialQuery) {
+      handleRunAiDiscovery(initialQuery);
+    }
+  }, [initialQuery]);
 
-  if (isLoading) {
-    return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col items-center justify-center space-y-4">
-        <div className="w-12 h-12 border-4 border-secondary-500 border-t-transparent rounded-full animate-spin" />
-        <span className="text-sm font-semibold text-slate-400">Loading Discovery Layer...</span>
-      </div>
-    );
-  }
+  const formatCurrency = (amount) => `₹${(amount || 0).toLocaleString('en-IN')}`;
 
   const {
     recommendedForYou = [],
@@ -113,434 +114,442 @@ const Explore = () => {
     weekendIdeas = [],
   } = exploreData || {};
 
+  const filteredDestinations = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return recommendedForYou.filter((d) => {
+      const cats = (d.categories || []).join(' ').toLowerCase();
+      const text = `${d.name || ''} ${d.state || ''} ${d.shortDescription || ''} ${cats}`.toLowerCase();
+      const catOk = selectedCategory === 'All' || text.includes(selectedCategory.toLowerCase());
+      const qOk = !q || text.includes(q);
+      return catOk && qOk;
+    });
+  }, [recommendedForYou, selectedCategory, searchQuery]);
+
+  if (isLoading) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col items-center justify-center gap-4">
+        <div className="w-10 h-10 border-4 border-[#226867] border-t-transparent rounded-full animate-spin" />
+        <span className="text-sm font-medium text-[#57534E] dark:text-[#C4C6CC]">Loading India Discovery Desk...</span>
+      </div>
+    );
+  }
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 pb-20">
-      {/* ═══════════════════════════════════════════════════════════════ */}
-      {/* HERO EDITORIAL & AI DISCOVERY BAR                               */}
-      {/* ═══════════════════════════════════════════════════════════════ */}
-      <div className="relative rounded-xl overflow-hidden bg-[#101D2C] p-8 sm:p-12 text-white border border-white/10 space-y-6">
-        <img
-          src={getProxiedImageUrl('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80')}
-          alt="Travel map and camera on a table"
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-[#101D2C]/75" />
-
-        <div className="relative z-10 space-y-4 max-w-3xl">
-          <p className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-secondary-900/70 border border-secondary-700/40 text-secondary-200 text-xs font-semibold">
-            <Sparkles className="w-4 h-4 text-secondary-400" />
-            Destination search
-          </p>
-
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-white">
-            Browse destinations, collections, and experiences
-          </h1>
-          <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-            Filter by region and budget, or ask for a match using days, price cap, and trip style.
-          </p>
-
-          <div className="pt-2">
-            <div className="flex flex-col sm:flex-row gap-2 bg-white p-2 rounded-lg border border-slate-200">
-              <div className="flex-1 flex items-center gap-2 px-3">
-                <Search className="w-5 h-5 text-slate-400 shrink-0" />
-                <input
-                  type="text"
-                  value={aiPrompt}
-                  onChange={(e) => setAiPrompt(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleRunAiDiscovery()}
-                  placeholder="Example: Suggest a 4-day adventure trip under ₹30,000"
-                  className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
-                />
-              </div>
-              <button
-                onClick={() => handleRunAiDiscovery()}
-                disabled={isAiLoading || !aiPrompt.trim()}
-                className="px-6 py-3 rounded-lg bg-secondary-600 hover:bg-secondary-700 text-white text-xs font-semibold transition-colors duration-200 flex items-center justify-center gap-2"
-              >
-                {isAiLoading ? (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <span>Discover</span>
-                    <Send className="w-3.5 h-3.5" />
-                  </>
-                )}
-              </button>
-            </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 space-y-12 pb-20">
+      {/* Header & Search */}
+      <section className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <span className="text-xs font-semibold text-[#226867] dark:text-[#90D2D0] uppercase tracking-wider">
+              Unrestricted India Discovery
+            </span>
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] text-balance">
+              Search any place in India.
+            </h1>
+            <p className="text-sm sm:text-base text-[#57534E] dark:text-[#C4C6CC]">
+              Cities, villages, beaches, waterfalls, islands, or mountain passes: TripPilot AI researches any Indian location dynamically.
+            </p>
           </div>
 
-          {/* Prompt Presets */}
-          <div className="flex items-center gap-2 flex-wrap pt-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Quick prompts</span>
-            {AI_PROMPT_PRESETS.map((prompt, idx) => (
-              <button
-                key={idx}
-                onClick={() => {
-                  setAiPrompt(prompt);
-                  handleRunAiDiscovery(prompt);
-                }}
-                className="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-[11px] font-semibold text-slate-300 border border-white/10 transition"
+          <button
+            type="button"
+            onClick={() => setShowMapPanel((prev) => !prev)}
+            className="inline-flex items-center gap-2 rounded-lg bg-white dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] px-4 py-2.5 text-sm font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] hover:border-[#226867] transition-colors"
+          >
+            <MapIcon className="w-4 h-4 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
+            <span>{showMapPanel ? 'Hide Map View' : 'Open Map View'}</span>
+          </button>
+        </div>
+
+        {/* Search Bar */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleRunAiDiscovery();
+          }}
+          className="relative flex items-center"
+        >
+          <Search className="w-5 h-5 text-[#226867] dark:text-[#90D2D0] absolute left-4 pointer-events-none" aria-hidden="true" />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search any city, village, beach, waterfall, mountain or place in India..."
+            className="w-full rounded-lg border border-[#DFD9D0] dark:border-[#2C3A50] bg-white dark:bg-[#151F2E] pl-12 pr-36 py-3.5 text-sm sm:text-base text-[#1A1917] dark:text-[#F5F1EB] placeholder-[#78716C] shadow-soft focus:border-[#226867] focus:ring-1 focus:ring-[#226867] focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={isAiLoading || !searchQuery.trim()}
+            className="absolute right-2 rounded-lg bg-[#0F1E2E] hover:bg-[#226867] disabled:opacity-50 text-white dark:bg-[#90D2D0] dark:text-[#003736] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors"
+          >
+            {isAiLoading ? 'Researching...' : 'Research Place'}
+          </button>
+        </form>
+
+        {/* India-only alert banner when triggered */}
+        {intlWarning && (
+          <div role="alert" className="rounded-lg bg-[#FFEDE5] dark:bg-[#753400]/50 border border-[#D97736]/40 p-4 flex items-start gap-3">
+            <Info className="w-5 h-5 text-[#B95E1E] dark:text-[#FFB68C] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="flex flex-col gap-0.5">
+              <span className="text-xs font-semibold text-[#532200] dark:text-[#FFEDE5]">India-only destination engine</span>
+              <p className="text-xs text-[#532200] dark:text-[#FFB68C]">{intlWarning}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Dynamic Custom Place Quick Action */}
+        {searchQuery.trim().length >= 2 && (
+          <div className="rounded-lg bg-white dark:bg-[#151F2E] border border-[#226867] p-5 flex flex-wrap items-center justify-between gap-4 shadow-soft">
+            <div className="flex items-start gap-3.5">
+              <div className="w-11 h-11 rounded-lg bg-[#E6F4F3] dark:bg-[#00504F] text-[#226867] dark:text-[#90D2D0] flex items-center justify-center shrink-0">
+                <Compass className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div className="flex flex-col gap-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="font-headline text-base font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                    {searchQuery.trim()} (India)
+                  </h2>
+                  <Badge variant="secondary" size="xs">Live Dynamic Resolution</Badge>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#C4C6CC]">
+                  Ready to plan attractions, nearby stays, restaurants, weather, and INR budget for this Indian destination.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="outline" size="sm" onClick={() => handleRunAiDiscovery()}>
+                Research with AI
+              </Button>
+              <Link
+                to={`/plan-trip?destination=${encodeURIComponent(searchQuery.trim())}`}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F1E2E] hover:bg-[#226867] text-white dark:bg-[#90D2D0] dark:text-[#003736] px-4 py-2 text-xs font-semibold transition-colors"
               >
-                {prompt}
+                <span>Plan a Trip</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {/* Category Filter Chips */}
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Destination categories">
+          {CATEGORY_CHIPS.map((cat) => {
+            const active = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${active
+                  ? 'bg-[#0F1E2E] text-white dark:bg-[#90D2D0] dark:text-[#003736]'
+                  : 'bg-white dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] text-[#1A1917] dark:text-[#F5F1EB] hover:border-[#226867]'
+                  }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Interactive Map Discovery Panel */}
+      {showMapPanel && (
+        <section className="rounded-xl bg-[#F5F1EB] dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] p-6 flex flex-col gap-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+              India Geographic Discovery Pins
+            </h2>
+            <Badge variant="secondary" size="sm">{recommendedForYou.length} Destinations Loaded</Badge>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {recommendedForYou.slice(0, 8).map((d) => (
+              <button
+                type="button"
+                key={d._id || d.name}
+                onClick={() => navigate(`/destinations/${d.slug || d._id}`)}
+                className="p-3.5 rounded-lg bg-white dark:bg-[#0B111A] border border-[#DFD9D0] dark:border-[#2C3A50] hover:border-[#226867] text-left transition-colors space-y-1"
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0] shrink-0" aria-hidden="true" />
+                  <span className="font-mono text-[10px] font-semibold text-[#1B4332] dark:text-[#90D2D0]">
+                    {d.matchScore || 90}% match
+                  </span>
+                </div>
+                <p className="text-sm font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] truncate">{d.name}</p>
+                <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] truncate">{d.state || d.country}</p>
               </button>
             ))}
           </div>
-        </div>
-
-        {/* View Toggle Bar (Editorial vs Map) */}
-        <div className="relative z-10 flex items-center justify-between pt-6 border-t border-white/10">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-300">View Mode:</span>
-            <div className="flex items-center gap-1 p-1 bg-white/10 rounded-xl">
-              <button
-                onClick={() => setViewMode('editorial')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                  viewMode === 'editorial' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                <Grid className="w-3.5 h-3.5" />
-                Editorial Grid
-              </button>
-              <button
-                onClick={() => setViewMode('map')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                  viewMode === 'map' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                <MapIcon className="w-3.5 h-3.5" />
-                Discovery Map
-              </button>
-            </div>
-          </div>
-
-          <Link to="/plan-trip" className="flex items-center gap-1.5 text-xs font-bold text-secondary-400 hover:underline">
-            <span>Build custom trip with AI</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </div>
-
-      {/* ═══════════════════════════════════════════════════════════════ */}
-      {/* INTERACTIVE MAP DISCOVERY VIEW (IF TOGGLED)                     */}
-      {/* ═══════════════════════════════════════════════════════════════ */}
-      {viewMode === 'map' ? (
-        <Card className="p-6 border border-slate-200 dark:border-slate-800 space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <MapIcon className="w-5 h-5 text-secondary-600" />
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">Interactive Global Discovery Map</h3>
-            </div>
-            <Badge variant="secondary" size="sm">
-              {recommendedForYou.length + weekendIdeas.length} Pins Loaded
-            </Badge>
-          </div>
-
-          <div className="relative h-[480px] rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 flex flex-col items-center justify-center p-6 text-center space-y-4">
-            <div className="w-16 h-16 rounded-xl bg-secondary-500/10 text-secondary-400 flex items-center justify-center">
-              <Compass className="w-8 h-8" />
-            </div>
-            <div className="space-y-1 max-w-md">
-              <h4 className="text-lg font-bold text-white">Interactive Destination Radar</h4>
-              <p className="text-xs text-slate-400">
-                Visualizing destinations, regional climate zones, and experience clusters worldwide. Click any marker to view personalized score.
-              </p>
-            </div>
-            {/* Pins Showcase Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-2xl pt-2">
-              {recommendedForYou.slice(0, 4).map((d) => (
-                <div
-                  key={d._id || d.name}
-                  onClick={() => navigate(`/destinations/${d.slug || d._id}`)}
-                  className="p-3 rounded-xl bg-white/10 hover:bg-white/20 transition cursor-pointer text-left space-y-1 border border-white/10"
-                >
-                  <span className="text-[10px] text-emerald-400 font-bold uppercase block">{d.matchScore}% Match</span>
-                  <span className="text-xs font-bold text-white block truncate">{d.name}</span>
-                  <span className="text-[10px] text-slate-400 block">{d.country}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Card>
-      ) : (
-        /* ═══════════════════════════════════════════════════════════════ */
-        /* EDITORIAL GRID SECTIONS (ALL 5 SECTIONS)                        */
-        /* ═══════════════════════════════════════════════════════════════ */
-        <div className="space-y-14">
-          {/* ───────────────────────────────────────────────────────────── */}
-          {/* SECTION 1: RECOMMENDED FOR YOU (Personalized)                */}
-          {/* ───────────────────────────────────────────────────────────── */}
-          <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-secondary-500" />
-                  <h2 className="text-2xl font-black text-slate-900 dark:text-white">Recommended for You</h2>
-                </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Personalized matching based on profile preferences, past trip memory, wishlist, and budget patterns
-                </p>
-              </div>
-              <Badge variant="emerald" size="sm">
-                Privacy Protected & Privacy Compliant
-              </Badge>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {recommendedForYou.map((dest, idx) => {
-                const id = dest._id;
-                return (
-                  <StaggerItem key={id} index={idx}>
-                  <TiltCard className="h-full rounded-xl">
-                  <Card className="group h-full overflow-hidden border border-[#E4E7EB] dark:border-slate-800 hover:border-[#16A6A1]/60 dark:hover:border-[#16A6A1]/60 transition-all duration-300 flex flex-col">
-                    {/* Image Header */}
-                    <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
-                      <img
-                        src={getProxiedImageUrl(dest.coverImage || dest.images?.[0])}
-                        alt={dest.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-
-                      {/* Personalization Match Badge */}
-                      <div className="absolute top-3 left-3">
-                        <span className="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider">
-                          {dest.matchScore}% Match
-                        </span>
-                      </div>
-
-                      {/* Wishlist Button */}
-                      <button
-                        onClick={() => toggleWishlist(id)}
-                        className="absolute top-3 right-3 p-2 rounded-lg bg-slate-900/60 text-white hover:bg-slate-900 transition-colors duration-200"
-                      >
-                        <Heart className={`w-4 h-4 ${isSaved(id) ? 'fill-rose-500 text-rose-500' : ''}`} />
-                      </button>
-
-                      {/* Title Overlay */}
-                      <div className="absolute bottom-3 left-3 right-3 text-white">
-                        <span className="text-[10px] uppercase font-bold text-slate-300 block">{dest.state ? `${dest.state}, ${dest.country}` : dest.country}</span>
-                        <h3 className="text-lg font-black truncate">{dest.name}</h3>
-                      </div>
-                    </div>
-
-                    {/* Card Content */}
-                    <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-                      <div className="space-y-2">
-                        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{dest.shortDescription}</p>
-
-                        {/* Recommendation Reason */}
-                        <div className="p-2.5 rounded-xl bg-secondary-500/10 text-secondary-700 dark:text-secondary-300 text-[11px] font-semibold flex items-center gap-2">
-                          <Zap className="w-3.5 h-3.5 text-secondary-500 shrink-0" />
-                          <span className="truncate">{dest.recommendationReason}</span>
-                        </div>
-                      </div>
-
-                      <div className="pt-3 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between">
-                        <div className="text-xs">
-                          <span className="text-slate-400 block text-[10px] font-bold uppercase">Daily Budget</span>
-                          <span className="font-black text-slate-900 dark:text-white">~{formatCurrency(dest.estimatedBudget?.maxPerDay || 4000)}/day</span>
-                        </div>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => navigate(`/destinations/${dest.slug || dest._id}`)}
-                        >
-                          Explore
-                        </Button>
-                      </div>
-                    </div>
-                  </Card>
-                  </TiltCard>
-                  </StaggerItem>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* ───────────────────────────────────────────────────────────── */}
-          {/* SECTION 2: AI DISCOVERIES (Prompt Cards)                      */}
-          {/* ───────────────────────────────────────────────────────────── */}
-          <div className="space-y-6">
-            <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
-              <div className="flex items-center gap-2">
-                <Compass className="w-5 h-5 text-secondary-600 dark:text-secondary-400" />
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">AI Discoveries</h2>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Natural language travel discovery: explore destinations and curated trip suggestions
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {aiDiscoveries.map((disc) => (
-                <Card
-                  key={disc.id}
-                  className="p-6 border border-slate-200 dark:border-slate-800 hover:border-secondary-500/50 transition-all duration-300 flex flex-col justify-between space-y-4 bg-white dark:bg-slate-900 group"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <Badge variant="accent" size="xs">{disc.badge}</Badge>
-                      <Sparkles className="w-4 h-4 text-secondary-500 group-hover:rotate-12 transition-transform" />
-                    </div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white">{disc.title}</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{disc.description}</p>
-                  </div>
-
-                  <div className="pt-2">
-                    <button
-                      onClick={() => {
-                        setAiPrompt(disc.prompt);
-                        handleRunAiDiscovery(disc.prompt);
-                      }}
-                      className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-secondary-600 dark:bg-slate-800 dark:hover:bg-secondary-600 text-slate-700 dark:text-slate-200 hover:text-white text-xs font-bold transition flex items-center justify-between"
-                    >
-                      <span>Run Discovery</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </Card>
-              ))}
-            </div>
-          </div>
-
-          {/* ───────────────────────────────────────────────────────────── */}
-          {/* SECTION 3: TRAVEL COLLECTIONS (Editorial Banners)             */}
-          {/* ───────────────────────────────────────────────────────────── */}
-          <div className="space-y-6">
-            <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
-              <div className="flex items-center gap-2">
-                <Layers className="w-5 h-5 text-secondary-600" />
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">Travel Collections</h2>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Handcrafted editorial themes grouped by travel style, landscape, and cultural heritage
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {travelCollections.map((coll, idx) => (
-                <ClipMaskReveal key={coll.id} delay={idx * 70}>
-                <div
-                  className="relative rounded-2xl overflow-hidden h-64 group cursor-pointer border border-slate-200 dark:border-slate-800 shadow-card"
-                  onClick={() => handleRunAiDiscovery(`Show ${coll.title} destinations`)}
-                >
-                  <img
-                    src={getProxiedImageUrl(coll.coverImage)}
-                    alt={coll.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-md bg-white/20 text-white text-[10px] font-bold uppercase tracking-wider border border-white/20">
-                      {coll.tag}
-                    </span>
-                  </div>
-
-                  <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
-                    <span className="text-xs font-semibold text-secondary-200 block">{coll.destinationCount} Destinations</span>
-                    <h3 className="text-xl font-black">{coll.title}</h3>
-                    <p className="text-xs text-slate-300 line-clamp-1">{coll.subtitle}</p>
-                  </div>
-                </div>
-                </ClipMaskReveal>
-              ))}
-            </div>
-          </div>
-
-          {/* ───────────────────────────────────────────────────────────── */}
-          {/* SECTION 4: POPULAR EXPERIENCES (Activities & Attractions)    */}
-          {/* ───────────────────────────────────────────────────────────── */}
-          <div className="space-y-6">
-            <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
-              <div className="flex items-center gap-2">
-                <Star className="w-5 h-5 text-amber-500" />
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">Popular Experiences</h2>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Top-rated activities, tours, and unique sightseeing experiences recommended by travelers
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {popularExperiences.map((exp) => (
-                <Card key={exp.id} className="overflow-hidden border border-slate-200 dark:border-slate-800 space-y-3 flex flex-col justify-between">
-                  <div className="relative h-40 overflow-hidden bg-slate-100 dark:bg-slate-800">
-                    <img src={getProxiedImageUrl(exp.coverImage)} alt={exp.title} className="w-full h-full object-cover" />
-                    <div className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-slate-900/80 text-white text-[10px] font-bold flex items-center gap-1">
-                      <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
-                      <span>{exp.rating}</span>
-                    </div>
-                  </div>
-
-                  <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
-                    <div className="space-y-1">
-                      <span className="text-[10px] font-bold uppercase text-slate-400">{exp.category} · {exp.location}</span>
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-white line-clamp-2">{exp.title}</h4>
-                    </div>
-
-                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-1 text-slate-400 text-[10px]">
-                        <Clock className="w-3 h-3" />
-                        <span>{Math.round(exp.durationMinutes / 60)}h</span>
-                      </div>
-                      <span className="font-black text-slate-900 dark:text-white">{formatCurrency(exp.estimatedCost)}</span>
-                    </div>
-                  </div>
-                </Card>
-              ))}
-            </div>
-          </div>
-
-          {/* ───────────────────────────────────────────────────────────── */}
-          {/* SECTION 5: WEEKEND IDEAS (2-3 Day Getaways)                   */}
-          {/* ───────────────────────────────────────────────────────────── */}
-          <div className="space-y-6">
-            <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
-              <div className="flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-emerald-500" />
-                <h2 className="text-2xl font-black text-slate-900 dark:text-white">Weekend Ideas</h2>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Quick 2-3 day escapes with transparent total budget estimates
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {weekendIdeas.map((idea) => (
-                <Card key={idea._id} className="p-5 border border-slate-200 dark:border-slate-800 space-y-3 flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <Badge variant="emerald" size="xs">{idea.quickTag}</Badge>
-                      <span className="text-xs font-bold text-slate-400">{idea.idealDays} Days</span>
-                    </div>
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">{idea.name}</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{idea.shortDescription}</p>
-                  </div>
-
-                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <div>
-                      <span className="text-[10px] text-slate-400 block font-bold uppercase">Total Trip Est.</span>
-                      <span className="text-base font-black text-emerald-600 dark:text-emerald-400">{formatCurrency(idea.estimatedTotalBudget)}</span>
-                    </div>
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      onClick={() => navigate(`/plan-trip?destination=${encodeURIComponent(idea.name)}&duration=3`)}
-                    >
-                      Plan Weekend
-                    </Button>
-                  </div>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </div>
+        </section>
       )}
 
-      {/* ═══════════════════════════════════════════════════════════════ */}
-      {/* AI DISCOVERY RESULT MODAL                                       */}
-      {/* ═══════════════════════════════════════════════════════════════ */}
+      {/* Recommended / Filtered Destinations Grid */}
+      <section className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-4">
+          <div>
+            <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+              Recommended Indian Destinations
+            </h2>
+            <p className="text-xs text-[#57534E] dark:text-[#C4C6CC]">
+              Matched from TripPilot discovery data and real location photography
+            </p>
+          </div>
+          <Badge variant="secondary" size="sm">{filteredDestinations.length} Shown</Badge>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredDestinations.map((dest) => {
+            const id = dest._id;
+            return (
+              <article
+                key={id || dest.name}
+                className="group rounded-lg bg-white dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] overflow-hidden shadow-soft hover:shadow-card transition-all duration-150 hover:-translate-y-0.5 flex flex-col h-full"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-[#EFEAE2] dark:bg-[#1B2638] relative">
+                  <img
+                    src={getProxiedImageUrl(dest.coverImage || dest.images?.[0])}
+                    alt={dest.name}
+                    onError={(e) => {
+                      if (!e.currentTarget.dataset.fallbackApplied) {
+                        e.currentTarget.dataset.fallbackApplied = '1';
+                        e.currentTarget.src = '/images/stitch/dest_hampi_heritage.jpg';
+                      }
+                    }}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                  {dest.matchScore && (
+                    <span className="absolute top-3 left-3 rounded-md bg-white/95 dark:bg-[#151F2E]/95 text-[#1B4332] dark:text-[#90D2D0] px-2.5 py-1 text-[11px] font-semibold border border-[#DFD9D0] dark:border-[#2C3A50]">
+                      {dest.matchScore}% Match
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(id, dest.name)}
+                    aria-label={isSaved(id) ? 'Remove from wishlist' : 'Save to wishlist'}
+                    className="absolute top-3 right-3 p-2 rounded-lg bg-white/95 dark:bg-[#151F2E]/95 border border-[#DFD9D0] dark:border-[#2C3A50] text-[#57534E] hover:text-[#BA1A1A] transition-colors"
+                  >
+                    <Heart className={`w-4 h-4 ${isSaved(id) ? 'fill-[#BA1A1A] text-[#BA1A1A]' : ''}`} />
+                  </button>
+                </div>
+
+                <div className="p-5 flex flex-col flex-1 justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] group-hover:text-[#226867] dark:group-hover:text-[#90D2D0] transition-colors">
+                        {dest.name}
+                      </h3>
+                      <span className="font-mono text-xs text-[#57534E] dark:text-[#C4C6CC] shrink-0">
+                        {dest.state || dest.country}
+                      </span>
+                    </div>
+                    <p className="text-sm text-[#57534E] dark:text-[#C4C6CC] line-clamp-2">
+                      {dest.shortDescription}
+                    </p>
+                    {dest.recommendationReason && (
+                      <div className="mt-2 p-2.5 rounded-md bg-[#E6F4F3] dark:bg-[#00504F]/40 text-[#003736] dark:text-[#ABEFED] text-xs font-medium flex items-center gap-2">
+                        <Zap className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0] shrink-0" aria-hidden="true" />
+                        <span className="truncate">{dest.recommendationReason}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="pt-3 border-t border-[#DFD9D0] dark:border-[#2C3A50] flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs text-[#57534E] dark:text-[#C4C6CC]">
+                      ~{formatCurrency(dest.estimatedBudget?.maxPerDay || 4000)}/day
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <Link
+                        to={`/destinations/${dest.slug || id}`}
+                        className="rounded-lg bg-[#F5F1EB] dark:bg-[#1B2638] px-3 py-1.5 text-xs font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] hover:bg-[#EFEAE2]"
+                      >
+                        Explore
+                      </Link>
+                      <Link
+                        to={`/plan-trip?destination=${encodeURIComponent(dest.name)}`}
+                        className="rounded-lg bg-[#0F1E2E] hover:bg-[#226867] text-white dark:bg-[#90D2D0] dark:text-[#003736] px-3 py-1.5 text-xs font-semibold transition-colors"
+                      >
+                        Plan a Trip
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* AI Discoveries */}
+      {aiDiscoveries.length > 0 && (
+        <section className="space-y-6">
+          <div className="border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-4 flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
+            <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">AI Discoveries</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {aiDiscoveries.map((disc) => (
+              <Card key={disc.id} className="p-6 flex flex-col justify-between space-y-4">
+                <div className="space-y-2">
+                  <Badge variant="accent" size="xs">{disc.badge}</Badge>
+                  <h3 className="font-headline text-base font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">{disc.title}</h3>
+                  <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] leading-relaxed">{disc.description}</p>
+                </div>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="w-full justify-between"
+                  onClick={() => {
+                    setSearchQuery(disc.prompt);
+                    handleRunAiDiscovery(disc.prompt);
+                  }}
+                >
+                  <span>Run Discovery</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Button>
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Travel Collections */}
+      {travelCollections.length > 0 && (
+        <section className="space-y-6">
+          <div className="border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-4 flex items-center gap-2">
+            <Layers className="w-5 h-5 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
+            <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Travel Collections</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {travelCollections.map((coll) => (
+              <button
+                type="button"
+                key={coll.id}
+                onClick={() => handleRunAiDiscovery(`Show ${coll.title} destinations in India`)}
+                className="relative rounded-xl overflow-hidden h-64 group text-left border border-[#DFD9D0] dark:border-[#2C3A50] shadow-soft"
+              >
+                <img
+                  src={getProxiedImageUrl(coll.coverImage)}
+                  alt={coll.title}
+                  onError={(e) => {
+                    if (!e.currentTarget.dataset.fallbackApplied) {
+                      e.currentTarget.dataset.fallbackApplied = '1';
+                      e.currentTarget.src = '/images/stitch/dest_ziro_valley.jpg';
+                    }
+                  }}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1E2E]/95 via-[#0F1E2E]/40 to-transparent" />
+                <div className="absolute top-4 left-4">
+                  <span className="px-2.5 py-1 rounded-md bg-white/90 text-[#0F1E2E] text-[11px] font-semibold">
+                    {coll.tag}
+                  </span>
+                </div>
+                <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
+                  <span className="font-mono text-xs text-[#90D2D0] block">{coll.destinationCount} Destinations</span>
+                  <h3 className="font-headline text-xl font-semibold">{coll.title}</h3>
+                  <p className="text-xs text-slate-200 line-clamp-1">{coll.subtitle}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Popular Experiences & Weekend Ideas */}
+      {popularExperiences.length > 0 && (
+        <section className="space-y-6">
+          <div className="border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-4 flex items-center gap-2">
+            <Star className="w-5 h-5 text-[#D97736]" aria-hidden="true" />
+            <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Popular Experiences</h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {popularExperiences.map((exp) => (
+              <Card key={exp.id} padding="p-0" className="overflow-hidden flex flex-col justify-between">
+                <div className="relative h-40 overflow-hidden bg-[#EFEAE2] dark:bg-[#1B2638]">
+                  <img
+                    src={getProxiedImageUrl(exp.coverImage)}
+                    alt={exp.title}
+                    onError={(e) => {
+                      if (!e.currentTarget.dataset.fallbackApplied) {
+                        e.currentTarget.dataset.fallbackApplied = '1';
+                        e.currentTarget.src = '/images/stitch/attr_fontainhas_panjim.jpg';
+                      }
+                    }}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-[#0F1E2E]/90 text-white text-[11px] font-semibold flex items-center gap-1">
+                    <Star className="w-3 h-3 text-[#D97736] fill-current" aria-hidden="true" />
+                    <span>{exp.rating}</span>
+                  </div>
+                </div>
+                <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-semibold uppercase text-[#78716C] dark:text-[#8E9196]">
+                      {exp.category} - {exp.location}
+                    </span>
+                    <h4 className="text-sm font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] line-clamp-2">{exp.title}</h4>
+                  </div>
+                  <div className="pt-2 border-t border-[#DFD9D0] dark:border-[#2C3A50] flex items-center justify-between text-xs">
+                    <span className="flex items-center gap-1 text-[#57534E] dark:text-[#C4C6CC]">
+                      <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                      {Math.round(exp.durationMinutes / 60)}h
+                    </span>
+                    <span className="font-mono font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                      {formatCurrency(exp.estimatedCost)}
+                    </span>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {weekendIdeas.length > 0 && (
+        <section className="space-y-6">
+          <div className="border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-4 flex items-center gap-2">
+            <Calendar className="w-5 h-5 text-[#1B4332] dark:text-[#90D2D0]" aria-hidden="true" />
+            <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Weekend Ideas</h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {weekendIdeas.map((idea) => (
+              <Card key={idea._id} className="p-5 flex flex-col justify-between space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <Badge variant="emerald" size="xs">{idea.quickTag}</Badge>
+                    <span className="font-mono text-xs text-[#57534E] dark:text-[#C4C6CC]">{idea.idealDays} Days</span>
+                  </div>
+                  <h3 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">{idea.name}</h3>
+                  <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] line-clamp-2">{idea.shortDescription}</p>
+                </div>
+                <div className="pt-3 border-t border-[#DFD9D0] dark:border-[#2C3A50] flex items-center justify-between">
+                  <div>
+                    <span className="text-[10px] text-[#78716C] block font-semibold uppercase">Total Trip Est.</span>
+                    <span className="font-mono text-base font-semibold text-[#1B4332] dark:text-[#90D2D0]">
+                      {formatCurrency(idea.estimatedTotalBudget)}
+                    </span>
+                  </div>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => navigate(`/plan-trip?destination=${encodeURIComponent(idea.name)}&duration=3`)}
+                  >
+                    Plan Weekend
+                  </Button>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* AI Discovery Modal */}
       <Modal
         isOpen={showAiModal}
         onClose={() => setShowAiModal(false)}
@@ -550,53 +559,55 @@ const Explore = () => {
         <div className="space-y-5 py-2">
           {isAiLoading ? (
             <div className="p-12 flex flex-col items-center justify-center space-y-3">
-              <div className="w-10 h-10 border-3 border-secondary-500 border-t-transparent rounded-full animate-spin" />
-              <span className="text-xs text-slate-400 font-semibold">Synthesizing personalized AI recommendations...</span>
+              <div className="w-9 h-9 border-3 border-[#226867] border-t-transparent rounded-full animate-spin" />
+              <span className="text-xs text-[#57534E] font-semibold">Researching Indian destination matches...</span>
             </div>
           ) : aiResult ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
-                <span className="text-[10px] font-bold text-secondary-600 dark:text-secondary-400 uppercase tracking-wider">Discovery Response</span>
-                <p className="font-semibold text-slate-900 dark:text-slate-100 text-sm">{aiResult.message}</p>
+              <div className="p-4 rounded-lg bg-[#F5F1EB] dark:bg-[#0B111A] border border-[#DFD9D0] dark:border-[#2C3A50] space-y-1">
+                <span className="text-[11px] font-semibold text-[#226867] dark:text-[#90D2D0] uppercase tracking-wider">
+                  Discovery Response
+                </span>
+                <p className="font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] text-sm">{aiResult.message}</p>
               </div>
 
-              {/* Discovery Results */}
               <div className="space-y-3">
-                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Matches Found ({aiResult.results?.length || 0})</h4>
+                <h4 className="text-xs font-semibold text-[#78716C] uppercase tracking-wider">
+                  Matches Found ({aiResult.results?.length || 0})
+                </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {(aiResult.results || []).map((item, idx) => {
                     const dest = item.destination || item;
                     return (
-                      <Card key={idx} className="p-4 border border-slate-200 dark:border-slate-800 space-y-2">
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm font-bold text-slate-900 dark:text-white">{dest.name || item.title}</span>
+                      <Card key={idx} padding="p-4" className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                            {dest.name || item.title}
+                          </span>
                           {item.estimatedTotal4DayCost && (
                             <Badge variant="emerald" size="xs">{formatCurrency(item.estimatedTotal4DayCost)}</Badge>
                           )}
                         </div>
-
                         {item.highlights && (
-                          <ul className="text-[11px] text-slate-500 space-y-1">
+                          <ul className="text-xs text-[#57534E] dark:text-[#C4C6CC] space-y-1 list-disc pl-4">
                             {item.highlights.map((h, i) => (
-                              <li key={i}>• {h}</li>
+                              <li key={i}>{h}</li>
                             ))}
                           </ul>
                         )}
-
                         {dest.shortDescription && (
-                          <p className="text-xs text-slate-500 line-clamp-2">{dest.shortDescription}</p>
+                          <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] line-clamp-2">{dest.shortDescription}</p>
                         )}
-
                         <div className="pt-2 flex justify-end">
                           <Button
                             variant="primary"
                             size="sm"
                             onClick={() => {
                               setShowAiModal(false);
-                              navigate(`/plan-trip?destination=${encodeURIComponent(dest.name || 'Goa')}`);
+                              navigate(`/plan-trip?destination=${encodeURIComponent(dest.name || searchQuery.trim() || 'India')}`);
                             }}
                           >
-                            Plan This Trip →
+                            Plan This Trip
                           </Button>
                         </div>
                       </Card>
@@ -606,7 +617,7 @@ const Explore = () => {
               </div>
             </div>
           ) : (
-            <span className="text-xs text-slate-400">No results found.</span>
+            <span className="text-xs text-[#57534E]">No results found.</span>
           )}
         </div>
       </Modal>

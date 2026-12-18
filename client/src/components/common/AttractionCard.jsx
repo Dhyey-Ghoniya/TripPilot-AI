@@ -34,7 +34,7 @@ const AttractionCard = ({ attraction }) => {
 
   return (
     <TiltCard className="h-full rounded-xl">
-    <div className="group relative bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-soft hover:shadow-card transition-shadow duration-300 flex flex-col h-full">
+    <div className="group relative bg-white dark:bg-[#151F2E] rounded-lg overflow-hidden border border-[#DFD9D0] dark:border-[#2C3A50] shadow-soft hover:shadow-card transition-all duration-150 hover:-translate-y-0.5 flex flex-col h-full">
       {/* Cover Image Container */}
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-900">
         <img

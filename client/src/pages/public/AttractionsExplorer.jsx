@@ -206,11 +206,10 @@ const AttractionsExplorer = () => {
             <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
               <button
                 onClick={() => setSelectedCategory('All')}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
-                  selectedCategory === 'All'
-                    ? 'bg-secondary-600 text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
-                }`}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${selectedCategory === 'All'
+                  ? 'bg-secondary-600 text-white shadow-sm'
+                  : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
+                  }`}
               >
                 All Experiences
               </button>
@@ -219,11 +218,10 @@ const AttractionsExplorer = () => {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
-                    selectedCategory === cat
-                      ? 'bg-secondary-600 text-white shadow-sm'
-                      : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                  }`}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${selectedCategory === cat
+                    ? 'bg-secondary-600 text-white shadow-sm'
+                    : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+                    }`}
                 >
                   {cat}
                 </button>
@@ -238,33 +236,30 @@ const AttractionsExplorer = () => {
             <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-700 p-1 rounded-xl">
               <button
                 onClick={() => setViewMode('discovery')}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  viewMode === 'discovery'
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                }`}
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${viewMode === 'discovery'
+                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  }`}
               >
                 <Layers className="w-3.5 h-3.5 inline mr-1" />
                 Discovery
               </button>
               <button
                 onClick={() => setViewMode('timeline')}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  viewMode === 'timeline'
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                }`}
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${viewMode === 'timeline'
+                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  }`}
               >
                 <Clock className="w-3.5 h-3.5 inline mr-1" />
                 Timeline Integration
               </button>
               <button
                 onClick={() => setViewMode('map')}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                  viewMode === 'map'
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                }`}
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${viewMode === 'map'
+                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  }`}
               >
                 <Map className="w-3.5 h-3.5 inline mr-1" />
                 Map Relationship

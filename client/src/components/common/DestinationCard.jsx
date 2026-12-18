@@ -1,10 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Star, MapPin, Heart, ArrowRight, Wallet } from 'lucide-react';
-import Card from './Card';
+import { Star, MapPin, Heart, ArrowRight } from 'lucide-react';
 import Badge from '../ui/Badge';
-import Button from '../ui/Button';
-import { TiltCard } from './MotionPrimitives';
 import { getProxiedImageUrl } from '../../utils/imageUrl';
 
 const DestinationCard = ({
@@ -17,21 +14,21 @@ const DestinationCard = ({
 
   const destId = destination._id || destination.id;
   const slug = destination.slug || destination.id;
+  const name = destination.name || destination.title;
   const coverImg = getProxiedImageUrl(
     destination.coverImage ||
-    destination.imageUrl ||
-    'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80'
+      destination.imageUrl ||
+      '/images/stitch/dest_hampi_heritage.jpg'
   );
 
   const categoryName =
     Array.isArray(destination.categories) && destination.categories.length > 0
       ? destination.categories[0]
-      : destination.category || 'Travel';
+      : destination.category || 'India';
 
-  // Format daily budget display
-  let budgetDisplay = '₹2,500 – ₹5,000 / day';
+  let budgetDisplay = '';
   if (typeof destination.estimatedBudget === 'object' && destination.estimatedBudget?.minPerDay) {
-    budgetDisplay = `₹${destination.estimatedBudget.minPerDay.toLocaleString()} – ₹${destination.estimatedBudget.maxPerDay.toLocaleString()} / day`;
+    budgetDisplay = `Est. Rs. ${destination.estimatedBudget.minPerDay.toLocaleString('en-IN')}-${destination.estimatedBudget.maxPerDay.toLocaleString('en-IN')}/day`;
   } else if (typeof destination.estimatedBudget === 'string') {
     budgetDisplay = destination.estimatedBudget;
   }
@@ -40,96 +37,103 @@ const DestinationCard = ({
     e.preventDefault();
     e.stopPropagation();
     if (onWishlistToggle) {
-      onWishlistToggle(destId, destination.name || destination.title);
+      onWishlistToggle(destId, name);
     }
   };
 
   return (
-    <TiltCard className={`h-full rounded-xl ${className}`}>
-    <Card
-      hover
-      className="group h-full overflow-hidden flex flex-col p-0 border border-slate-200/80 dark:border-slate-800"
+    <article
+      className={`group rounded-lg bg-white dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] overflow-hidden shadow-soft transition-all duration-150 hover:shadow-card hover:-translate-y-0.5 flex flex-col h-full ${className}`}
     >
-      {/* Image Banner */}
-      <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+      <div className="aspect-[4/3] overflow-hidden bg-[#EFEAE2] dark:bg-[#1B2638] relative">
         <img
           src={coverImg}
-          alt={destination.name || destination.title}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+          alt={name}
+          onError={(e) => {
+            if (!e.currentTarget.dataset.fallbackApplied) {
+              e.currentTarget.dataset.fallbackApplied = '1';
+              e.currentTarget.src = '/images/stitch/dest_hampi_heritage.jpg';
+            }
+          }}
+          className="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.03]"
           loading="lazy"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-85 transition-opacity duration-300" />
 
-        {/* Wishlist Heart Toggle */}
-        <button
-          onClick={handleHeartClick}
-          className={`absolute top-3.5 right-3.5 p-2.5 rounded-lg backdrop-blur-sm transition-colors duration-200 shadow-md ${
-            isSaved
-              ? 'bg-rose-500 text-white shadow-rose-500/30'
-              : 'bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:text-rose-500 dark:hover:text-rose-400'
-          }`}
-          title={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
-        >
-          <Heart className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
-        </button>
-
-        {/* Category Badge */}
-        <div className="absolute top-3.5 left-3.5">
-          <Badge variant="secondary" size="sm">
+        <div className="absolute top-3 left-3">
+          <Badge variant="neutral" size="sm" className="bg-white/95 dark:bg-[#151F2E]/95 text-[#1B4332] dark:text-[#90D2D0]">
             {categoryName}
           </Badge>
         </div>
 
-        {/* Rating Chip */}
-        <div className="absolute bottom-3.5 left-3.5 bg-slate-900/80 backdrop-blur-sm px-2.5 py-1 rounded-md text-xs font-semibold text-white flex items-center gap-1 shadow-sm">
-          <Star className="w-3.5 h-3.5 text-amber-400 fill-current" />
-          <span>{destination.rating || 4.5}</span>
-          {destination.reviewCount !== undefined && (
-            <span className="text-slate-300 font-normal">({destination.reviewCount})</span>
-          )}
-        </div>
+        {onWishlistToggle && (
+          <button
+            type="button"
+            onClick={handleHeartClick}
+            className={`absolute top-3 right-3 p-2 rounded-lg border transition-colors duration-150 shadow-sm ${
+              isSaved
+                ? 'bg-[#BA1A1A] border-[#BA1A1A] text-white'
+                : 'bg-white/95 dark:bg-[#151F2E]/95 border-[#DFD9D0] dark:border-[#2C3A50] text-[#57534E] dark:text-[#C4C6CC] hover:text-[#BA1A1A]'
+            }`}
+            aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
+            title={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
+          >
+            <Heart className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
+          </button>
+        )}
+
+        {destination.rating && (
+          <div className="absolute bottom-3 left-3 bg-[#0F1E2E]/90 px-2.5 py-1 rounded-md text-xs font-semibold text-white flex items-center gap-1 tabular-nums">
+            <Star className="w-3.5 h-3.5 text-[#D97736] fill-current" />
+            <span>{destination.rating}</span>
+            {destination.reviewCount !== undefined && (
+              <span className="text-white/75 font-normal">({destination.reviewCount})</span>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Card Body */}
-      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-        <div>
-          <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-secondary-600 dark:group-hover:text-secondary-400 transition mb-1">
-            {destination.name || destination.title}
-          </h3>
-
-          <p className="text-xs text-secondary-600 dark:text-secondary-400 font-semibold mb-2.5 flex items-center gap-1">
-            <MapPin className="w-3.5 h-3.5 shrink-0" />
-            {destination.city || destination.location || ''}
-            {destination.state ? `, ${destination.state}` : ''}
-            {destination.country ? `, ${destination.country}` : ''}
-          </p>
-
-          <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed line-clamp-2">
-            {destination.shortDescription || destination.description}
-          </p>
-        </div>
-
-        {/* Card Footer */}
-        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-slate-400 font-medium flex items-center gap-1">
-              <Wallet className="w-3.5 h-3.5 text-slate-400" />
-              Est. Budget
-            </span>
-            <span className="font-extrabold text-slate-800 dark:text-slate-200">
-              {budgetDisplay}
+      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-baseline justify-between gap-2">
+            <h3 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] group-hover:text-[#226867] dark:group-hover:text-[#90D2D0] transition-colors">
+              {name}
+            </h3>
+            <span className="font-label text-xs text-[#57534E] dark:text-[#C4C6CC] shrink-0 flex items-center gap-1">
+              <MapPin className="w-3 h-3 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
+              {destination.state || destination.city || 'India'}
             </span>
           </div>
+          <p className="text-sm text-[#57534E] dark:text-[#C4C6CC] line-clamp-2 leading-relaxed">
+            {destination.tagline || destination.description || 'Explore routes, local stays, and attractions across India.'}
+          </p>
+        </div>
 
-          <Link to={`/destinations/${slug}`} className="block">
-            <Button variant="outline" size="sm" icon={ArrowRight} className="w-full">
-              Explore Destination
-            </Button>
-          </Link>
+        <div className="pt-3 border-t border-[#DFD9D0] dark:border-[#2C3A50] flex flex-wrap items-center justify-between gap-2">
+          {budgetDisplay ? (
+            <span className="font-mono text-[11px] text-[#78716C] dark:text-[#8E9196]">{budgetDisplay}</span>
+          ) : (
+            <span className="font-mono text-[11px] text-[#78716C] dark:text-[#8E9196]">India-wide route</span>
+          )}
+          <div className="flex items-center gap-2">
+            {slug && (
+              <Link
+                to={`/destinations/${slug}`}
+                className="rounded-lg bg-[#F5F1EB] dark:bg-[#1B2638] px-3 py-1.5 text-xs font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] hover:bg-[#EFEAE2] dark:hover:bg-[#233044] transition-colors"
+              >
+                Explore
+              </Link>
+            )}
+            <Link
+              to={`/plan-trip?destination=${encodeURIComponent(name)}`}
+              className="inline-flex items-center gap-1 rounded-lg bg-[#0F1E2E] hover:bg-[#226867] text-white dark:bg-[#90D2D0] dark:text-[#003736] dark:hover:bg-[#ABEFED] px-3 py-1.5 text-xs font-semibold transition-colors"
+            >
+              <span>Plan this trip</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
-    </Card>
-    </TiltCard>
+    </article>
   );
 };
 
