@@ -30,5 +30,12 @@ package-lock.json
 logs
 *.log
 
-# Antigravity artifacts
+# Antigravity & agent scratch artifacts
 .gemini/
+.manus/
+.work/
+
+# Playwright test artifacts
+test-results/
+client/test-results/
+playwright-report/
