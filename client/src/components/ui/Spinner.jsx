@@ -9,7 +9,7 @@ const Spinner = ({ size = 'md', className = '' }) => {
 
   return (
     <div
-      className={`inline-block animate-spin rounded-full border-solid border-[#16A6A1] border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite] ${sizes[size] || sizes.md} ${className}`}
+      className={`inline-block animate-spin rounded-full border-solid border-[#C96B45] border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite] ${sizes[size] || sizes.md} ${className}`}
       role="status"
     >
       <span className="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">

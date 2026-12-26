@@ -12,13 +12,13 @@ const EmptyState = ({
 }) => {
   return (
     <div
-      className={`flex flex-col items-center justify-center p-8 md:p-12 text-center rounded-xl border border-dashed border-[#D9DFE6] dark:border-slate-700 bg-white dark:bg-[#101D2C] ${className}`}
+      className={`flex flex-col items-center justify-center p-8 md:p-12 text-center rounded-xl border border-dashed border-[#D9DFE6] dark:border-stone-700 bg-white dark:bg-[#1C1B18] ${className}`}
     >
-      <div className="w-14 h-14 rounded-xl bg-[#16A6A1]/10 text-[#16A6A1] dark:bg-[#16A6A1]/15 dark:text-[#76D1CE] flex items-center justify-center mb-4">
+      <div className="w-14 h-14 rounded-xl bg-[#C96B45]/10 text-[#C96B45] dark:bg-[#C96B45]/15 dark:text-[#76D1CE] flex items-center justify-center mb-4">
         <Icon className="w-7 h-7" />
       </div>
-      <h3 className="font-display text-lg font-bold text-[#101D2C] dark:text-white mb-1">{title}</h3>
-      <p className="text-xs sm:text-sm text-[#788493] dark:text-slate-400 max-w-sm mb-6 leading-relaxed">
+      <h3 className="font-display text-lg font-bold text-[#1C1B18] dark:text-white mb-1">{title}</h3>
+      <p className="text-xs sm:text-sm text-[#9A9184] dark:text-stone-400 max-w-sm mb-6 leading-relaxed">
         {description}
       </p>
       {actionLabel && onAction && (

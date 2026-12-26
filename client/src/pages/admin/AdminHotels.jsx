@@ -5,7 +5,7 @@ const AdminHotels = () => {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-black">Admin - Hotels Management</h1>
-      <Card className="p-8 text-center text-xs text-slate-500">
+      <Card className="p-8 text-center text-xs text-stone-500">
         Hotels & partner stays placeholder layout for future booking module.
       </Card>
     </div>

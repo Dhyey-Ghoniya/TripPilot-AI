@@ -30,7 +30,18 @@ const TravelJournalSchema = new mongoose.Schema(
     },
     highlights: [{ type: String }],
     location: { type: String, default: '' },
-    isPublic: { type: Boolean, default: false },
+    isPublic: { type: Boolean, default: false, index: true },
+    // Community interactions on public stories
+    likedBy: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+    comments: [
+      {
+        userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+        authorName: { type: String, default: '' },
+        text: { type: String, required: true, trim: true, maxlength: 1000 },
+        createdAt: { type: Date, default: Date.now },
+      },
+    ],
+    viewsCount: { type: Number, default: 0 },
   },
   { timestamps: true }
 );

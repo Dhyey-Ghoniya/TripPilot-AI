@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, User, LogOut, Settings, LayoutDashboard, Sun, Moon, Plane } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import Avatar from '../ui/Avatar';
@@ -31,6 +32,8 @@ const Navbar = () => {
     { label: 'Explore India', path: '/explore' },
     { label: 'Flights', path: '/flights' },
     { label: 'Stays', path: '/hotels' },
+    { label: 'Partners', path: '/partners' },
+    { label: 'Community', path: '/community' },
     { label: 'About', path: '/about' },
   ];
 
@@ -40,6 +43,8 @@ const Navbar = () => {
     { label: 'My Trips', path: '/my-trips' },
     { label: 'Flights', path: '/flights' },
     { label: 'Stays', path: '/hotels' },
+    { label: 'Partners', path: '/partners' },
+    { label: 'Community', path: '/community' },
     { label: 'About', path: '/about' },
   ];
 
@@ -60,16 +65,16 @@ const Navbar = () => {
   return (
     <header
       id="top"
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 border-b border-[#DFD9D0] dark:border-[#2C3A50] ${
+      className={`sticky top-0 z-40 w-full transition-all duration-300 border-b ${
         scrolled
-          ? 'bg-[#FAF8F5]/95 dark:bg-[#0F1722]/95 backdrop-blur-sm shadow-soft'
-          : 'bg-[#FAF8F5] dark:bg-[#0F1722]'
+          ? 'bg-[#F6F1E8]/85 dark:bg-[#171613]/85 backdrop-blur-xl shadow-soft border-[#DED3C2]/80 dark:border-[#3A362F]'
+          : 'bg-transparent border-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
         <BrandLogo size="md" />
 
-        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary navigation">
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
           {currentLinks.map((link) => {
             const isActive =
               link.path === '/'
@@ -79,13 +84,20 @@ const Navbar = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative py-2 text-sm font-semibold transition-colors duration-150 border-b-2 ${
+                className={`relative px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors duration-200 ${
                   isActive
-                    ? 'text-[#0F1E2E] dark:text-[#F5F1EB] border-[#226867] dark:border-[#90D2D0]'
-                    : 'text-[#57534E] dark:text-[#C4C6CC] border-transparent hover:text-[#0F1E2E] dark:hover:text-[#F5F1EB]'
+                    ? 'text-[#24231F] dark:text-[#F3EEE3]'
+                    : 'text-[#6B6257] dark:text-[#C4BCAF] hover:text-[#24231F] dark:hover:text-[#F3EEE3] hover:bg-[#24231F]/5 dark:hover:bg-white/5'
                 }`}
               >
                 {link.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-indicator"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute left-3.5 right-3.5 -bottom-0.5 h-0.5 rounded-full bg-[#B85C3B] dark:bg-[#E8A87C]"
+                  />
+                )}
               </Link>
             );
           })}
@@ -96,18 +108,22 @@ const Navbar = () => {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="rounded-lg p-2.5 text-[#57534E] dark:text-[#C4C6CC] hover:bg-[#F5F1EB] dark:hover:bg-[#1B2638] hover:text-[#0F1E2E] dark:hover:text-[#F5F1EB] transition-colors duration-150"
+            className="group rounded-lg p-2.5 text-[#6B6257] dark:text-[#C4BCAF] hover:bg-[#24231F]/5 dark:hover:bg-white/5 hover:text-[#24231F] dark:hover:text-[#F3EEE3] transition-colors duration-200"
           >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {isDark ? (
+              <Sun className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
+            ) : (
+              <Moon className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12" />
+            )}
           </button>
 
           {isAuthenticated ? (
-            <div className="flex items-center gap-2.5 border-l border-[#DFD9D0] dark:border-[#2C3A50] pl-3">
+            <div className="flex items-center gap-2.5 border-l border-[#DED3C2] dark:border-[#3A362F] pl-3">
               <Dropdown
                 trigger={
-                  <div className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 hover:bg-[#F5F1EB] dark:hover:bg-[#1B2638] transition-colors">
+                  <div className="flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 hover:bg-[#24231F]/5 dark:hover:bg-white/5 transition-colors">
                     <Avatar src={user?.profileImage} name={`${user?.firstName} ${user?.lastName}`} size="sm" />
-                    <span className="text-xs font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                    <span className="text-xs font-semibold text-[#24231F] dark:text-[#F3EEE3]">
                       {user?.firstName}
                     </span>
                   </div>
@@ -116,25 +132,26 @@ const Navbar = () => {
               />
               <Link
                 to="/plan-trip"
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0F1E2E] hover:bg-[#226867] text-white dark:bg-[#90D2D0] dark:text-[#003736] dark:hover:bg-[#ABEFED] px-4 py-2 text-sm font-semibold transition-colors duration-150"
+                className="group inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#24231F] hover:bg-[#B85C3B] text-white dark:bg-[#E8A87C] dark:text-[#2A1A12] dark:hover:bg-[#F2C4A4] px-4 py-2 text-sm font-semibold transition-all duration-200 hover:-translate-y-px hover:shadow-card"
               >
-                <Plane className="h-3.5 w-3.5" aria-hidden="true" />
+                <Plane className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 <span>Plan a Trip</span>
               </Link>
             </div>
           ) : (
-            <div className="flex items-center gap-2 border-l border-[#DFD9D0] dark:border-[#2C3A50] pl-3">
+            <div className="flex items-center gap-2 border-l border-[#DED3C2] dark:border-[#3A362F] pl-3">
               <Link
                 to="/login"
-                className="rounded-lg border border-[#DFD9D0] dark:border-[#2C3A50] bg-white dark:bg-[#151F2E] px-3.5 py-2 text-sm font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] hover:bg-[#F5F1EB] dark:hover:bg-[#1B2638] transition-colors duration-150"
+                className="rounded-lg border border-[#D2C5B0] dark:border-[#443F37] bg-white dark:bg-[#25231E] px-3.5 py-2 text-sm font-semibold text-[#24231F] dark:text-[#F3EEE3] hover:bg-[#EFE8DA] dark:hover:bg-[#2E2B25] transition-colors duration-200"
               >
                 Log in
               </Link>
               <Link
                 to="/plan-trip"
-                className="inline-flex items-center justify-center rounded-lg bg-[#0F1E2E] hover:bg-[#226867] px-4 py-2 text-sm font-semibold text-white dark:bg-[#90D2D0] dark:text-[#003736] dark:hover:bg-[#ABEFED] transition-colors duration-150"
+                className="group inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#24231F] hover:bg-[#B85C3B] px-4 py-2 text-sm font-semibold text-white dark:bg-[#E8A87C] dark:text-[#2A1A12] dark:hover:bg-[#F2C4A4] transition-all duration-200 hover:-translate-y-px hover:shadow-card"
               >
-                Plan a Trip
+                <Plane className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                <span>Plan a Trip</span>
               </Link>
             </div>
           )}
@@ -145,7 +162,7 @@ const Navbar = () => {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="rounded-lg p-2 text-[#57534E] dark:text-[#C4C6CC] hover:bg-[#F5F1EB] dark:hover:bg-[#1B2638]"
+            className="rounded-lg p-2 text-[#6B6257] dark:text-[#C4BCAF] hover:bg-[#24231F]/5 dark:hover:bg-white/5 transition-colors"
           >
             {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </button>
@@ -153,7 +170,7 @@ const Navbar = () => {
             type="button"
             onClick={() => setIsDrawerOpen(true)}
             aria-label="Open navigation menu"
-            className="rounded-lg p-2 text-[#0F1E2E] dark:text-[#F5F1EB] hover:bg-[#F5F1EB] dark:hover:bg-[#1B2638]"
+            className="rounded-lg p-2 text-[#24231F] dark:text-[#F3EEE3] hover:bg-[#24231F]/5 dark:hover:bg-white/5 transition-colors"
           >
             <Menu className="h-6 w-6" />
           </button>

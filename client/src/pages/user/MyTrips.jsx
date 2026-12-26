@@ -307,11 +307,11 @@ const MyTrips = () => {
       `}</style>
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#DED3C2] dark:border-[#3A362F] pb-6">
         <div>
-          <span className="text-xs font-semibold text-[#226867] dark:text-[#90D2D0] uppercase tracking-wider">Trip Management</span>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] tracking-tight">My Trips</h1>
-          <p className="text-[#57534E] dark:text-[#C4C6CC] text-sm mt-1">
+          <span className="text-xs font-semibold text-[#B85C3B] dark:text-[#E8A87C] uppercase tracking-wider">Trip Management</span>
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#24231F] dark:text-[#F3EEE3] tracking-tight">My Trips</h1>
+          <p className="text-[#6B6257] dark:text-[#C4BCAF] text-sm mt-1">
             Manage upcoming journeys, drafts, saved itineraries, and completed travel history across India
           </p>
         </div>
@@ -327,16 +327,16 @@ const MyTrips = () => {
 
       {/* COMPLETED TRIPS ANALYTICS BANNER (When viewing Completed tab) */}
       {activeTab === 'completed' && analytics?.travelHistory && (
-        <Card className="p-6 border border-emerald-200/60 dark:border-emerald-900/30 bg-gradient-to-r from-emerald-50/50 to-teal-50/50 dark:from-emerald-950/20 dark:to-teal-950/20 space-y-6">
+        <Card className="p-6 border border-olive-200/60 dark:border-olive-900/30 bg-gradient-to-r from-olive-50/50 to-secondary-50/50 dark:from-olive-950/20 dark:to-secondary-950/20 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <BarChart3 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">Travel History & Completed Analytics</h3>
+              <BarChart3 className="w-5 h-5 text-olive-600 dark:text-olive-400" />
+              <h3 className="text-base font-bold text-stone-900 dark:text-white">Travel History & Completed Analytics</h3>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => navigate('/journal')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition shadow-sm"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary-600 hover:bg-secondary-700 text-white text-xs font-bold transition shadow-sm"
               >
                 <BookOpen className="w-3.5 h-3.5" /> Open Travel Journal & Intelligence
               </button>
@@ -345,21 +345,21 @@ const MyTrips = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Completed Trips</span>
-              <span className="text-2xl font-black text-slate-900 dark:text-white">{analytics.travelHistory.totalCompletedTrips}</span>
+            <div className="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-1">
+              <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider block">Completed Trips</span>
+              <span className="text-2xl font-black text-stone-900 dark:text-white">{analytics.travelHistory.totalCompletedTrips}</span>
             </div>
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Countries Visited</span>
-              <span className="text-2xl font-black text-slate-900 dark:text-white">{analytics.travelHistory.countriesCount}</span>
+            <div className="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-1">
+              <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider block">Countries Visited</span>
+              <span className="text-2xl font-black text-stone-900 dark:text-white">{analytics.travelHistory.countriesCount}</span>
             </div>
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Days Traveled</span>
-              <span className="text-2xl font-black text-slate-900 dark:text-white">{analytics.travelHistory.totalDaysTraveled} Days</span>
+            <div className="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-1">
+              <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider block">Days Traveled</span>
+              <span className="text-2xl font-black text-stone-900 dark:text-white">{analytics.travelHistory.totalDaysTraveled} Days</span>
             </div>
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-              <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Total Actual Spent</span>
-              <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400">{formatCurrency(analytics.expenseAnalysis?.totalSpent)}</span>
+            <div className="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-1">
+              <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider block">Total Actual Spent</span>
+              <span className="text-2xl font-black text-olive-600 dark:text-olive-400">{formatCurrency(analytics.expenseAnalysis?.totalSpent)}</span>
             </div>
           </div>
         </Card>
@@ -369,17 +369,17 @@ const MyTrips = () => {
       {isLoading ? (
         <div className="py-20 flex flex-col items-center justify-center space-y-3">
           <Spinner size="lg" />
-          <span className="text-xs text-[#57534E] dark:text-[#C4C6CC] font-semibold">Loading trip management data...</span>
+          <span className="text-xs text-[#6B6257] dark:text-[#C4BCAF] font-semibold">Loading trip management data...</span>
         </div>
       ) : trips.length === 0 ? (
-        <Card className="p-12 text-center space-y-4 max-w-lg mx-auto border border-[#DFD9D0] dark:border-[#2C3A50]">
-          <div className="w-12 h-12 rounded-lg bg-[#E6F4F3] dark:bg-[#00504F] text-[#226867] dark:text-[#90D2D0] flex items-center justify-center mx-auto">
+        <Card className="p-12 text-center space-y-4 max-w-lg mx-auto border border-[#DED3C2] dark:border-[#3A362F]">
+          <div className="w-12 h-12 rounded-lg bg-[#F6E7DD] dark:bg-[#6E3320] text-[#B85C3B] dark:text-[#E8A87C] flex items-center justify-center mx-auto">
             <Sparkles className="w-6 h-6" />
           </div>
-          <h3 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+          <h3 className="font-headline text-lg font-semibold text-[#24231F] dark:text-[#F3EEE3]">
             No trips found in &quot;{activeTab}&quot;
           </h3>
-          <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] max-w-sm mx-auto">
+          <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF] max-w-sm mx-auto">
             You haven&apos;t planned any trips in this tab yet. Discover somewhere new across India with TripPilot AI.
           </p>
           <Link to="/plan-trip" className="inline-block">
@@ -401,16 +401,16 @@ const MyTrips = () => {
               <Card
                 key={trip._id}
                 padding="p-0"
-                className="overflow-hidden hover:shadow-card transition-all border border-[#DFD9D0] dark:border-[#2C3A50] flex flex-col justify-between group"
+                className="overflow-hidden hover:shadow-card transition-all border border-[#DED3C2] dark:border-[#3A362F] flex flex-col justify-between group"
               >
                 <div>
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#EFEAE2] dark:bg-[#1B2638]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#E8DDCC] dark:bg-[#2E2B25]">
                     <img
                       src={imgUrl}
                       alt={trip.title}
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F1E2E]/85 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#24231F]/85 via-transparent to-transparent" />
 
                     <div className="absolute top-3 left-3">
                       <Badge
@@ -435,7 +435,7 @@ const MyTrips = () => {
                           <button
                             type="button"
                             onClick={() => handleShareClick(trip)}
-                            className="p-2 rounded-lg bg-[#0F1E2E]/85 hover:bg-[#0F1E2E] text-white transition"
+                            className="p-2 rounded-lg bg-[#24231F]/85 hover:bg-[#24231F] text-white transition"
                             title="Share Trip Link"
                           >
                             <Share2 className="w-3.5 h-3.5" />
@@ -443,7 +443,7 @@ const MyTrips = () => {
                           <button
                             type="button"
                             onClick={() => handleDuplicateTrip(trip._id)}
-                            className="p-2 rounded-lg bg-[#0F1E2E]/85 hover:bg-[#0F1E2E] text-white transition"
+                            className="p-2 rounded-lg bg-[#24231F]/85 hover:bg-[#24231F] text-white transition"
                             title="Duplicate Trip"
                           >
                             <Copy className="w-3.5 h-3.5" />
@@ -451,7 +451,7 @@ const MyTrips = () => {
                           <button
                             type="button"
                             onClick={() => openEditModal(trip)}
-                            className="p-2 rounded-lg bg-[#0F1E2E]/85 hover:bg-[#0F1E2E] text-white transition"
+                            className="p-2 rounded-lg bg-[#24231F]/85 hover:bg-[#24231F] text-white transition"
                             title="Edit Trip"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -461,7 +461,7 @@ const MyTrips = () => {
                     </div>
 
                     <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <span className="font-mono text-[11px] uppercase text-[#90D2D0] block">
+                      <span className="font-mono text-[11px] uppercase text-[#E8A87C] block">
                         {trip.dates?.durationDays || 5} Days - {trip.travelers?.count || 1} Travelers
                       </span>
                       <h3 className="font-headline text-lg font-semibold truncate">{trip.title}</h3>
@@ -469,25 +469,25 @@ const MyTrips = () => {
                   </div>
 
                   <div className="p-5 space-y-2">
-                    <div className="flex items-center justify-between text-xs text-[#57534E] dark:text-[#C4C6CC]">
-                      <span className="flex items-center gap-1 font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
-                        <MapPin className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0]" />
+                    <div className="flex items-center justify-between text-xs text-[#6B6257] dark:text-[#C4BCAF]">
+                      <span className="flex items-center gap-1 font-semibold text-[#24231F] dark:text-[#F3EEE3]">
+                        <MapPin className="w-3.5 h-3.5 text-[#B85C3B] dark:text-[#E8A87C]" />
                         {destName}
                       </span>
-                      <span className="font-mono font-semibold text-[#1B4332] dark:text-[#90D2D0]">
+                      <span className="font-mono font-semibold text-[#1B4332] dark:text-[#E8A87C]">
                         {formatCurrency(totalBudget)}
                       </span>
                     </div>
 
                     {trip.notes && (
-                      <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] line-clamp-2 italic">
+                      <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF] line-clamp-2 italic">
                         &quot;{trip.notes}&quot;
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="p-5 pt-0 border-t border-[#DFD9D0] dark:border-[#2C3A50] space-y-2.5 mt-1">
+                <div className="p-5 pt-0 border-t border-[#DED3C2] dark:border-[#3A362F] space-y-2.5 mt-1">
                   <div className="grid grid-cols-2 gap-2 pt-3">
                     <Link to={`/trips/${trip._id}`}>
                       <Button variant="primary" size="sm" icon={ExternalLink} className="w-full">
@@ -511,7 +511,7 @@ const MyTrips = () => {
                           <button
                             type="button"
                             onClick={() => navigate('/journal')}
-                            className="text-[#226867] dark:text-[#90D2D0] font-semibold hover:underline flex items-center gap-1"
+                            className="text-[#B85C3B] dark:text-[#E8A87C] font-semibold hover:underline flex items-center gap-1"
                           >
                             <BookOpen className="w-3.5 h-3.5" /> Travel Journal
                           </button>
@@ -519,7 +519,7 @@ const MyTrips = () => {
                           <button
                             type="button"
                             onClick={() => handleMarkCompleted(trip._id)}
-                            className="text-[#1B4332] dark:text-[#90D2D0] font-semibold hover:underline flex items-center gap-1"
+                            className="text-[#1B4332] dark:text-[#E8A87C] font-semibold hover:underline flex items-center gap-1"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" /> Mark Completed
                           </button>
@@ -527,7 +527,7 @@ const MyTrips = () => {
                         <button
                           type="button"
                           onClick={() => handleArchiveTrip(trip._id)}
-                          className="text-[#57534E] hover:text-[#0F1E2E] dark:text-[#C4C6CC] dark:hover:text-white font-medium flex items-center gap-1"
+                          className="text-[#6B6257] hover:text-[#24231F] dark:text-[#C4BCAF] dark:hover:text-white font-medium flex items-center gap-1"
                         >
                           <Archive className="w-3.5 h-3.5" />
                           {trip.status === 'archived' ? 'Unarchive' : 'Archive'}
@@ -542,7 +542,7 @@ const MyTrips = () => {
                       </>
                     )}
                     {trip.isOwner === false && (
-                      <span className="text-xs font-semibold text-[#57534E]">Shared with you</span>
+                      <span className="text-xs font-semibold text-[#6B6257]">Shared with you</span>
                     )}
                   </div>
                 </div>
@@ -563,34 +563,34 @@ const MyTrips = () => {
       >
         <form onSubmit={handleSaveEdit} className="space-y-4 py-2">
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">Trip Title</label>
+            <label className="text-xs font-bold uppercase tracking-wider text-stone-500 block mb-1">Trip Title</label>
             <input
               type="text"
               value={editForm.title}
               onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm text-stone-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500"
               required
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">Total Budget (₹)</label>
+            <label className="text-xs font-bold uppercase tracking-wider text-stone-500 block mb-1">Total Budget (₹)</label>
             <input
               type="number"
               value={editForm.budgetTotal}
               onChange={(e) => setEditForm({ ...editForm, budgetTotal: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm text-stone-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500"
               required
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">Notes</label>
+            <label className="text-xs font-bold uppercase tracking-wider text-stone-500 block mb-1">Notes</label>
             <textarea
               value={editForm.notes}
               onChange={(e) => setEditForm({ ...editForm, notes: e.target.value })}
               rows="3"
-              className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm text-stone-900 dark:text-white outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>
 
@@ -615,22 +615,22 @@ const MyTrips = () => {
         maxWidth="max-w-md"
       >
         <div className="space-y-4 py-2">
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-xs space-y-1">
-            <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-bold">
-              <Lock className="w-3.5 h-3.5 text-emerald-500" />
+          <div className="p-3.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700/80 text-xs space-y-1">
+            <div className="flex items-center gap-1.5 text-stone-700 dark:text-stone-300 font-bold">
+              <Lock className="w-3.5 h-3.5 text-olive-500" />
               <span>Public link is read-only</span>
             </div>
-            <p className="text-slate-500">Anyone with this link can view the itinerary. Add TripPilot accounts below to collaborate on trip changes.</p>
+            <p className="text-stone-500">Anyone with this link can view the itinerary. Add TripPilot accounts below to collaborate on trip changes.</p>
           </div>
 
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">Shareable Link</label>
+            <label className="text-xs font-bold uppercase tracking-wider text-stone-500 block mb-1">Shareable Link</label>
             <div className="flex gap-2">
               <input
                 type="text"
                 readOnly
                 value={`${window.location.origin}/share/trip/${sharingTrip?.shareSettings?.shareCode || ''}`}
-                className="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 outline-none"
+                className="flex-1 px-3 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs text-stone-700 dark:text-stone-300 outline-none"
               />
               <Button variant="primary" size="sm" icon={Copy} onClick={copyShareLink}>
                 Copy Link
@@ -639,10 +639,10 @@ const MyTrips = () => {
             {sharingTrip?.shareSettings?.isPublic && <button type="button" onClick={disablePublicSharing} className="mt-2 text-xs font-semibold text-red-600 hover:underline">Disable public link</button>}
           </div>
 
-          <div className="space-y-2 border-t border-slate-200 pt-4 dark:border-slate-700">
+          <div className="space-y-2 border-t border-stone-200 pt-4 dark:border-stone-700">
             <div>
-              <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Plan together</p>
-              <p className="mt-1 text-[11px] text-slate-500">Anyone with this invite link can edit the itinerary and contribute to the trip discussion.</p>
+              <p className="text-xs font-bold text-stone-700 dark:text-stone-200">Plan together</p>
+              <p className="mt-1 text-[11px] text-stone-500">Anyone with this invite link can edit the itinerary and contribute to the trip discussion.</p>
             </div>
             <div className="flex gap-2">
               <input
@@ -650,34 +650,34 @@ const MyTrips = () => {
                 readOnly
                 value={getInviteUrl()}
                 placeholder="Invite link is being prepared"
-                className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                className="min-w-0 flex-1 rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300"
               />
               <Button variant="primary" size="sm" icon={Copy} disabled={!shareInviteCode} onClick={copyInviteLink}>Copy invite</Button>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a href={`https://wa.me/?text=${encodeURIComponent(getInviteMessage())}`} target="_blank" rel="noopener noreferrer" aria-disabled={!shareInviteCode} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold ${shareInviteCode ? 'border-emerald-700 text-emerald-800 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/40' : 'pointer-events-none border-slate-200 text-slate-400'}`}><MessageCircle className="h-4 w-4" /> WhatsApp</a>
-              <a href={`mailto:?subject=${encodeURIComponent('TripPilot trip invitation')}&body=${encodeURIComponent(getInviteMessage())}`} aria-disabled={!shareInviteCode} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold ${shareInviteCode ? 'border-slate-300 text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800' : 'pointer-events-none border-slate-200 text-slate-400'}`}><Mail className="h-4 w-4" /> Email</a>
+              <a href={`https://wa.me/?text=${encodeURIComponent(getInviteMessage())}`} target="_blank" rel="noopener noreferrer" aria-disabled={!shareInviteCode} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold ${shareInviteCode ? 'border-olive-700 text-olive-800 hover:bg-olive-50 dark:text-olive-300 dark:hover:bg-olive-950/40' : 'pointer-events-none border-stone-200 text-stone-400'}`}><MessageCircle className="h-4 w-4" /> WhatsApp</a>
+              <a href={`mailto:?subject=${encodeURIComponent('TripPilot trip invitation')}&body=${encodeURIComponent(getInviteMessage())}`} aria-disabled={!shareInviteCode} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold ${shareInviteCode ? 'border-stone-300 text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800' : 'pointer-events-none border-stone-200 text-stone-400'}`}><Mail className="h-4 w-4" /> Email</a>
               {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && <Button variant="outline" size="sm" icon={Share2} disabled={!shareInviteCode} onClick={shareInviteNatively}>Share</Button>}
             </div>
             <button type="button" onClick={rotateInviteLink} className="text-xs font-semibold text-secondary-700 hover:underline dark:text-secondary-300">Create a new invite link</button>
           </div>
 
-          <form onSubmit={inviteCollaborator} className="space-y-2 border-t border-slate-200 pt-4 dark:border-slate-700">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200" htmlFor="collaborator-email">Add a collaborator by account email</label>
+          <form onSubmit={inviteCollaborator} className="space-y-2 border-t border-stone-200 pt-4 dark:border-stone-700">
+            <label className="block text-xs font-bold text-stone-700 dark:text-stone-200" htmlFor="collaborator-email">Add a collaborator by account email</label>
             <div className="flex gap-2">
-              <input id="collaborator-email" type="email" required value={collaboratorEmail} onChange={(event) => setCollaboratorEmail(event.target.value)} placeholder="friend@example.com" className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
-              <select aria-label="Collaborator role" value={collaboratorRole} onChange={(event) => setCollaboratorRole(event.target.value)} className="rounded-lg border border-slate-300 px-2 text-xs dark:border-slate-700 dark:bg-slate-900">
+              <input id="collaborator-email" type="email" required value={collaboratorEmail} onChange={(event) => setCollaboratorEmail(event.target.value)} placeholder="friend@example.com" className="min-w-0 flex-1 rounded-lg border border-stone-300 px-3 py-2 text-sm dark:border-stone-700 dark:bg-stone-900" />
+              <select aria-label="Collaborator role" value={collaboratorRole} onChange={(event) => setCollaboratorRole(event.target.value)} className="rounded-lg border border-stone-300 px-2 text-xs dark:border-stone-700 dark:bg-stone-900">
                 <option value="editor">Can edit</option><option value="viewer">Can view</option>
               </select>
             </div>
             <Button type="submit" variant="outline" size="sm">Add collaborator</Button>
-            <p className="text-[11px] text-slate-500">They need an existing TripPilot account. This adds access immediately; no email is sent.</p>
+            <p className="text-[11px] text-stone-500">They need an existing TripPilot account. This adds access immediately; no email is sent.</p>
           </form>
 
-          {collaborators.length > 0 && <div className="space-y-2 border-t border-slate-200 pt-4 dark:border-slate-700">
-            <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Trip collaborators</p>
+          {collaborators.length > 0 && <div className="space-y-2 border-t border-stone-200 pt-4 dark:border-stone-700">
+            <p className="text-xs font-bold text-stone-700 dark:text-stone-200">Trip collaborators</p>
             {collaborators.map((member) => <div key={member.id} className="flex items-center justify-between gap-2 text-xs">
-              <span className="min-w-0 truncate text-slate-600 dark:text-slate-300">{member.name || member.email} <span className="text-slate-400">({member.role})</span></span>
+              <span className="min-w-0 truncate text-stone-600 dark:text-stone-300">{member.name || member.email} <span className="text-stone-400">({member.role})</span></span>
               <button type="button" onClick={() => removeCollaborator(member)} className="shrink-0 font-semibold text-red-600 hover:underline">Remove</button>
             </div>)}
           </div>}
@@ -695,10 +695,10 @@ const MyTrips = () => {
           maxWidth="max-w-3xl"
         >
           <div id="printable-itinerary" className="space-y-6 py-2">
-            <div className="border-b border-slate-200 pb-4 flex items-center justify-between">
+            <div className="border-b border-stone-200 pb-4 flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-black text-slate-900">{exportingTrip.trip?.title}</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="text-2xl font-black text-stone-900">{exportingTrip.trip?.title}</h2>
+                <p className="text-xs text-stone-500">
                   {exportingTrip.trip?.destination} ({exportingTrip.trip?.durationDays} Days) · Total Budget: ₹{exportingTrip.trip?.totalBudget?.toLocaleString('en-IN')}
                 </p>
               </div>
@@ -709,13 +709,13 @@ const MyTrips = () => {
 
             {/* Itinerary Schedule */}
             <div className="space-y-4">
-              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Day-by-Day Schedule</h3>
+              <h3 className="text-sm font-bold text-stone-900 uppercase tracking-wider">Day-by-Day Schedule</h3>
               {(exportingTrip.itineraryDays || []).map((day) => (
-                <div key={day.dayNumber} className="p-4 rounded-xl border border-slate-200 space-y-2 bg-slate-50">
-                  <h4 className="text-sm font-bold text-slate-900">Day {day.dayNumber}: {day.title}</h4>
-                  <div className="space-y-1 text-xs text-slate-700">
+                <div key={day.dayNumber} className="p-4 rounded-xl border border-stone-200 space-y-2 bg-stone-50">
+                  <h4 className="text-sm font-bold text-stone-900">Day {day.dayNumber}: {day.title}</h4>
+                  <div className="space-y-1 text-xs text-stone-700">
                     {(day.activities || []).map((act, i) => (
-                      <div key={i} className="flex items-center justify-between border-b border-slate-200/60 pb-1">
+                      <div key={i} className="flex items-center justify-between border-b border-stone-200/60 pb-1">
                         <span>{act.time}: <strong>{act.activity}</strong> ({act.location})</span>
                         <span className="font-semibold">₹{act.cost}</span>
                       </div>
@@ -736,7 +736,7 @@ const MyTrips = () => {
         maxWidth="max-w-sm"
       >
         <div className="space-y-4 py-2 text-center">
-          <p className="text-xs text-slate-500">Are you sure you want to permanently delete this trip and its itinerary?</p>
+          <p className="text-xs text-stone-500">Are you sure you want to permanently delete this trip and its itinerary?</p>
           <div className="flex justify-end gap-2">
             <Button variant="outline" size="sm" onClick={() => setDeleteConfirmTripId(null)}>
               Cancel

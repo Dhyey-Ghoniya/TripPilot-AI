@@ -4,12 +4,12 @@ import { AlertCircle, CheckCircle, Info, AlertTriangle } from 'lucide-react';
 const Alert = ({ title, children, variant = 'info', className = '' }) => {
   const styles = {
     info: {
-      bg: 'bg-[#16A6A1]/10 dark:bg-[#16A6A1]/15 border-[#16A6A1]/25 text-[#202B38] dark:text-slate-200',
-      icon: <Info className="w-5 h-5 text-[#16A6A1] shrink-0" />,
+      bg: 'bg-[#C96B45]/10 dark:bg-[#C96B45]/15 border-[#C96B45]/25 text-[#202B38] dark:text-stone-200',
+      icon: <Info className="w-5 h-5 text-[#C96B45] shrink-0" />,
     },
     success: {
-      bg: 'bg-[#16A6A1]/10 dark:bg-[#16A6A1]/15 border-[#16A6A1]/30 text-[#101D2C] dark:text-[#76D1CE]',
-      icon: <CheckCircle className="w-5 h-5 text-[#16A6A1] shrink-0" />,
+      bg: 'bg-[#C96B45]/10 dark:bg-[#C96B45]/15 border-[#C96B45]/30 text-[#1C1B18] dark:text-[#76D1CE]',
+      icon: <CheckCircle className="w-5 h-5 text-[#C96B45] shrink-0" />,
     },
     warning: {
       bg: 'bg-[#FF9F68]/15 dark:bg-[#FF9F68]/15 border-[#FF9F68]/35 text-[#202B38] dark:text-[#FFCAAD]',

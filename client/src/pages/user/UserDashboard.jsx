@@ -193,15 +193,15 @@ const UserDashboard = () => {
           <Card className="p-6 space-y-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+                <h2 className="text-lg font-bold text-stone-900 dark:text-white flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-secondary-600 dark:text-secondary-400" />
                   Trip Overview
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-stone-500 dark:text-stone-400">
                   Switch status filters or open a workspace directly
                 </p>
               </div>
-              <Link to="/my-trips" className="text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400">
+              <Link to="/my-trips" className="text-xs font-semibold text-secondary-700 hover:underline dark:text-secondary-400">
                 View All Trips
               </Link>
             </div>
@@ -210,14 +210,14 @@ const UserDashboard = () => {
 
             {isLoadingTrips ? (
               <div className="space-y-3 animate-pulse py-4">
-                <div className="h-28 rounded-xl bg-slate-100 dark:bg-slate-800" />
-                <div className="h-16 rounded-xl bg-slate-100 dark:bg-slate-800" />
+                <div className="h-28 rounded-xl bg-stone-100 dark:bg-stone-800" />
+                <div className="h-16 rounded-xl bg-stone-100 dark:bg-stone-800" />
               </div>
             ) : filteredTrips.length > 0 ? (
               <div className="space-y-4">
                 {latestTrip && (
-                  <div className="flex flex-col sm:flex-row gap-5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">
-                    <div className="h-36 w-full shrink-0 overflow-hidden rounded-lg bg-slate-200 dark:bg-slate-800 sm:w-44">
+                  <div className="flex flex-col sm:flex-row gap-5 rounded-xl border border-stone-200/80 bg-stone-50/70 p-4 dark:border-stone-800 dark:bg-stone-800/40">
+                    <div className="h-36 w-full shrink-0 overflow-hidden rounded-lg bg-stone-200 dark:bg-stone-800 sm:w-44">
                       <img
                         src={getProxiedImageUrl(
                           latestTrip.destinations?.[0]?.coverImage ||
@@ -234,22 +234,22 @@ const UserDashboard = () => {
                           <Badge variant="secondary" size="sm">
                             {latestTrip.status || 'planning'}
                           </Badge>
-                          <span className="text-xs text-slate-500 flex items-center gap-1">
+                          <span className="text-xs text-stone-500 flex items-center gap-1">
                             <Clock className="w-3.5 h-3.5" />
                             {latestTrip.dates?.durationDays || 5} Days
                           </span>
                         </div>
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white truncate">
+                        <h3 className="text-lg font-bold text-stone-900 dark:text-white truncate">
                           {latestTrip.title}
                         </h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-teal-600" />
+                        <p className="text-xs text-stone-500 dark:text-stone-400 flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5 text-secondary-600" />
                           {latestTrip.destinations?.[0]?.name || latestTrip.destination?.name || 'Destination'}
                         </p>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/70 dark:border-slate-700/60 text-xs">
-                        <span className="font-semibold text-slate-700 dark:text-slate-300">
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-200/70 dark:border-stone-700/60 text-xs">
+                        <span className="font-semibold text-stone-700 dark:text-stone-300">
                           Budget: ₹{(latestTrip.budget?.total || 50000).toLocaleString('en-IN')}
                         </span>
                         <Link to={`/trips/${latestTrip._id}`}>
@@ -268,18 +268,18 @@ const UserDashboard = () => {
                       <Link
                         key={trip._id}
                         to={`/trips/${trip._id}`}
-                        className="group rounded-xl border border-slate-200/80 bg-white p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-400/70 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900"
+                        className="group rounded-xl border border-stone-200/80 bg-white p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-secondary-400/70 hover:shadow-soft dark:border-stone-800 dark:bg-stone-900"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <Badge variant="neutral" size="xs">
                             {trip.status || 'planning'}
                           </Badge>
-                          <ArrowRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-teal-600" />
+                          <ArrowRight className="h-3.5 w-3.5 text-stone-400 group-hover:text-secondary-600" />
                         </div>
-                        <p className="mt-2.5 text-xs font-bold text-slate-900 dark:text-white truncate">
+                        <p className="mt-2.5 text-xs font-bold text-stone-900 dark:text-white truncate">
                           {trip.title}
                         </p>
-                        <p className="mt-0.5 text-[11px] text-slate-500 truncate">
+                        <p className="mt-0.5 text-[11px] text-stone-500 truncate">
                           {trip.destinations?.[0]?.name || trip.destination?.name || 'Destination'}
                         </p>
                       </Link>
@@ -288,11 +288,11 @@ const UserDashboard = () => {
                 )}
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center space-y-3">
-                <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+              <div className="rounded-xl border border-dashed border-stone-300 dark:border-stone-700 p-8 text-center space-y-3">
+                <p className="text-sm font-semibold text-stone-700 dark:text-stone-300">
                   No trips in this category yet
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-stone-500 dark:text-stone-400">
                   Use the AI Travel Copilot below or start a new itinerary in the planner.
                 </p>
                 <Link to="/plan-trip" className="inline-block pt-1">
@@ -310,11 +310,11 @@ const UserDashboard = () => {
           <Card className="p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Wallet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <h2 className="text-base font-bold text-stone-900 dark:text-white flex items-center gap-2">
+                  <Wallet className="w-4 h-4 text-olive-600 dark:text-olive-400" />
                   Budget Allocation
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Planned budget across recent trips</p>
+                <p className="text-xs text-stone-500 dark:text-stone-400">Planned budget across recent trips</p>
               </div>
               <Badge variant="accent" size="xs">INR</Badge>
             </div>
@@ -323,19 +323,19 @@ const UserDashboard = () => {
               <div className="h-48 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={budgetChartData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E4E7EB" vertical={false} />
-                    <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#788493' }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fontSize: 11, fill: '#788493' }} axisLine={false} tickLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E5DFD5" vertical={false} />
+                    <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#9A9184' }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fontSize: 11, fill: '#9A9184' }} axisLine={false} tickLine={false} />
                     <RechartsTooltip
                       formatter={(val) => [`₹${Number(val).toLocaleString('en-IN')}`, 'Budget']}
-                      contentStyle={{ borderRadius: '8px', borderColor: '#E4E7EB', fontSize: '12px' }}
+                      contentStyle={{ borderRadius: '8px', borderColor: '#E5DFD5', fontSize: '12px' }}
                     />
-                    <Bar dataKey="budget" fill="#226867" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="budget" fill="#B85C3B" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             ) : (
-              <div className="h-40 rounded-lg border border-dashed border-slate-200 dark:border-slate-800 flex items-center justify-center text-xs text-slate-500">
+              <div className="h-40 rounded-lg border border-dashed border-stone-200 dark:border-stone-800 flex items-center justify-center text-xs text-stone-500">
                 Create a trip to visualize planned budgets.
               </div>
             )}
@@ -343,11 +343,11 @@ const UserDashboard = () => {
 
           <Card className="p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+              <h2 className="text-base font-bold text-stone-900 dark:text-white flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-secondary-600 dark:text-secondary-400" />
                 Recent Activity
               </h2>
-              <Link to="/profile" className="text-xs font-semibold text-slate-500 hover:text-teal-600">
+              <Link to="/profile" className="text-xs font-semibold text-stone-500 hover:text-secondary-600">
                 Profile
               </Link>
             </div>
@@ -357,17 +357,17 @@ const UserDashboard = () => {
                 {userTrips.slice(0, 4).map((trip) => (
                   <div
                     key={trip._id}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-slate-200/70 bg-slate-50/70 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-800/40"
+                    className="flex items-center justify-between gap-3 rounded-lg border border-stone-200/70 bg-stone-50/70 px-3.5 py-2.5 dark:border-stone-800 dark:bg-stone-800/40"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{trip.title}</p>
-                      <p className="text-[11px] text-slate-500 truncate">
+                      <p className="text-xs font-semibold text-stone-900 dark:text-white truncate">{trip.title}</p>
+                      <p className="text-[11px] text-stone-500 truncate">
                         Updated {formatDate(trip.updatedAt || trip.createdAt)}
                       </p>
                     </div>
                     <Link
                       to={`/trips/${trip._id}`}
-                      className="text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400 shrink-0"
+                      className="text-xs font-semibold text-secondary-700 hover:underline dark:text-secondary-400 shrink-0"
                     >
                       Open
                     </Link>
@@ -375,7 +375,7 @@ const UserDashboard = () => {
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-stone-500 dark:text-stone-400">
                 Recent trip edits and generated blueprints will appear here.
               </p>
             )}
@@ -386,8 +386,8 @@ const UserDashboard = () => {
       {/* EMBEDDED UNIFIED TRIPPILOT CHATBOT */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-teal-600 dark:text-teal-400" />
+          <h2 className="text-lg font-bold text-stone-900 dark:text-white flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-secondary-600 dark:text-secondary-400" />
             AI Travel Copilot Workspace
           </h2>
           <Badge variant="secondary" size="sm">Connected to live planner</Badge>
@@ -395,7 +395,7 @@ const UserDashboard = () => {
 
         <TripPilotChat
           title="TripPilot AI Copilot Workspace"
-          className="max-w-none shadow-soft border-slate-200/80 dark:border-slate-800"
+          className="max-w-none shadow-soft border-stone-200/80 dark:border-stone-800"
         />
       </section>
     </div>

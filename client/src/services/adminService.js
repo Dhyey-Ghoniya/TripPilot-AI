@@ -71,6 +71,38 @@ const adminService = {
     return response.data;
   },
 
+  // 5b. Partner Verification
+  getPartners: async (params = {}) => {
+    const response = await api.get('/admin/partners', { params });
+    return response.data;
+  },
+
+  updatePartnerStatus: async (partnerId, payload) => {
+    const response = await api.patch(`/admin/partners/${partnerId}/status`, payload);
+    return response.data;
+  },
+
+  // 5c. Plans and Upgrade Requests
+  getPlans: async () => {
+    const response = await api.get('/admin/plans');
+    return response.data;
+  },
+
+  savePlan: async (code, payload) => {
+    const response = await api.put(`/admin/plans/${code}`, payload);
+    return response.data;
+  },
+
+  getUpgradeRequests: async () => {
+    const response = await api.get('/admin/upgrade-requests');
+    return response.data;
+  },
+
+  resolveUpgradeRequest: async (userId, payload) => {
+    const response = await api.patch(`/admin/upgrade-requests/${userId}`, payload);
+    return response.data;
+  },
+
   // 6. System Configuration
   getSystemConfig: async () => {
     const response = await api.get('/admin/config');

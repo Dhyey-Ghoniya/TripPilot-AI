@@ -9,7 +9,7 @@ const ProtectedRoute = ({ children }) => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900">
+      <div className="min-h-screen flex items-center justify-center bg-stone-50 dark:bg-stone-900">
         <LoadingState message="Authenticating session..." />
       </div>
     );

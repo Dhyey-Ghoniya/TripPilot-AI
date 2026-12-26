@@ -67,13 +67,13 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#FAF8F5] dark:bg-[#0F1722]">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#F6F1E8] dark:bg-[#171613]">
       {/* Left Editorial Visual Panel */}
-      <div className="hidden lg:flex lg:col-span-5 bg-[#0F1E2E] text-white p-8 xl:p-12 flex-col justify-between relative overflow-hidden">
+      <div className="hidden lg:flex lg:col-span-5 bg-[#24231F] text-white p-8 xl:p-12 flex-col justify-between relative overflow-hidden">
         <img
           src="/images/stitch/hero_udaipur_palace.jpg"
           alt="Udaipur Lake Pichola at golden hour"
-          className="absolute inset-0 w-full h-full object-cover opacity-35"
+          className="absolute inset-0 w-full h-full object-cover opacity-30 transition-transform duration-[2000ms] ease-out hover:scale-105"
         />
         <div className="relative z-10">
           <BrandLogo size="md" textColor="white" />
@@ -95,11 +95,11 @@ const Login = () => {
 
       {/* Right Auth Form Panel */}
       <main className="lg:col-span-7 flex flex-col justify-center items-center px-4 py-12 md:px-10">
-        <div className="w-full max-w-md flex flex-col gap-6">
+        <div className="w-full max-w-md flex flex-col gap-6 animate-fadeUp">
           <div className="flex items-center justify-between">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57534E] dark:text-[#C4C6CC] hover:text-[#0F1E2E] dark:hover:text-[#F5F1EB] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6B6257] dark:text-[#C4BCAF] hover:text-[#24231F] dark:hover:text-[#EFE8DA] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back to Home</span>
@@ -110,22 +110,22 @@ const Login = () => {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <h1 className="font-display text-3xl md:text-4xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+            <h1 className="font-display text-3xl md:text-4xl font-semibold text-[#24231F] dark:text-[#F3EEE3]">
               Welcome back
             </h1>
-            <p className="text-sm text-[#57534E] dark:text-[#C4C6CC]">
+            <p className="text-sm text-[#6B6257] dark:text-[#C4BCAF]">
               Sign in to access your AI trip planner, wishlist, and saved journeys.
             </p>
           </div>
 
           {pendingSession?.lastPrompt && (
-            <div className="rounded-lg bg-[#E6F4F3] dark:bg-[#00504F]/40 border border-[#226867]/30 p-4 flex items-start gap-3">
-              <Sparkles className="w-4 h-4 text-[#226867] dark:text-[#90D2D0] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="rounded-lg bg-[#F6E7DD] dark:bg-[#6E3320]/40 border border-[#B85C3B]/30 p-4 flex items-start gap-3">
+              <Sparkles className="w-4 h-4 text-[#B85C3B] dark:text-[#E8A87C] shrink-0 mt-0.5" aria-hidden="true" />
               <div className="flex flex-col gap-0.5">
-                <span className="text-xs font-semibold text-[#003736] dark:text-[#ABEFED]">
+                <span className="text-xs font-semibold text-[#2A1A12] dark:text-[#F2D3BC]">
                   Your trip request is saved
                 </span>
-                <p className="text-xs text-[#226867] dark:text-[#90D2D0]">
+                <p className="text-xs text-[#B85C3B] dark:text-[#E8A87C]">
                   "{pendingSession.lastPrompt}" - Sign in to continue planning this trip.
                 </p>
               </div>
@@ -163,7 +163,7 @@ const Login = () => {
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 aria-label={showPassword ? 'Hide Password' : 'Show Password'}
-                className="absolute right-3 top-8 text-[#78716C] hover:text-[#0F1E2E] dark:hover:text-[#F5F1EB] transition-colors"
+                className="absolute right-3 top-8 text-[#8A8173] hover:text-[#24231F] dark:hover:text-[#EFE8DA] transition-colors"
                 title={showPassword ? 'Hide Password' : 'Show Password'}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -182,9 +182,9 @@ const Login = () => {
             </Button>
           </form>
 
-          <p className="text-sm text-[#57534E] dark:text-[#C4C6CC] text-center pt-4 border-t border-[#DFD9D0] dark:border-[#2C3A50]">
+          <p className="text-sm text-[#6B6257] dark:text-[#C4BCAF] text-center pt-4 border-t border-[#DED3C2] dark:border-[#3A362F]">
             New to TripPilot AI?{' '}
-            <Link to="/register" className="font-semibold text-[#226867] dark:text-[#90D2D0] hover:underline ml-1">
+            <Link to="/register" className="font-semibold text-[#B85C3B] dark:text-[#E8A87C] hover:underline ml-1">
               Create an account
             </Link>
           </p>

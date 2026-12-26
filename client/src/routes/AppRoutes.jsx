@@ -26,6 +26,9 @@ const TermsAndConditions = lazy(() => import('../pages/public/TermsAndConditions
 const NotFound = lazy(() => import('../pages/public/NotFound'));
 const SharedTrip = lazy(() => import('../pages/public/SharedTrip'));
 const JoinTrip = lazy(() => import('../pages/public/JoinTrip'));
+const Partners = lazy(() => import('../pages/public/Partners'));
+const Community = lazy(() => import('../pages/public/Community'));
+const Pricing = lazy(() => import('../pages/public/Pricing'));
 
 // Lazy-loaded User / Planner Pages
 const UserDashboard = lazy(() => import('../pages/user/UserDashboard'));
@@ -36,6 +39,7 @@ const Wishlist = lazy(() => import('../pages/user/Wishlist'));
 const Journal = lazy(() => import('../pages/user/Journal'));
 const Profile = lazy(() => import('../pages/user/Profile'));
 const Settings = lazy(() => import('../pages/user/Settings'));
+const PartnerDashboard = lazy(() => import('../pages/user/PartnerDashboard'));
 
 // Lazy-loaded Admin Pages
 const AdminDashboard = lazy(() => import('../pages/admin/AdminDashboard'));
@@ -45,6 +49,8 @@ const AdminDestinations = lazy(() => import('../pages/admin/AdminDestinations'))
 const AdminAttractions = lazy(() => import('../pages/admin/AdminAttractions'));
 const AdminCollections = lazy(() => import('../pages/admin/AdminCollections'));
 const AdminReports = lazy(() => import('../pages/admin/AdminReports'));
+const AdminPartners = lazy(() => import('../pages/admin/AdminPartners'));
+const AdminSubscriptions = lazy(() => import('../pages/admin/AdminSubscriptions'));
 const AdminTrips = lazy(() => import('../pages/admin/AdminTrips'));
 const AdminHotels = lazy(() => import('../pages/admin/AdminHotels'));
 const AdminRestaurants = lazy(() => import('../pages/admin/AdminRestaurants'));
@@ -54,12 +60,12 @@ const AdminSettings = lazy(() => import('../pages/admin/AdminSettings'));
 
 const RouteLoader = () => (
   <div className="page-shell py-12 space-y-6 animate-pulse" aria-busy="true" aria-label="Loading page">
-    <div className="h-8 w-56 rounded-lg bg-slate-200 dark:bg-slate-800" />
-    <div className="h-44 rounded-xl bg-slate-200/70 dark:bg-slate-800/70" />
+    <div className="h-8 w-56 rounded-lg bg-stone-200 dark:bg-stone-800" />
+    <div className="h-44 rounded-xl bg-stone-200/70 dark:bg-stone-800/70" />
     <div className="grid gap-4 sm:grid-cols-3">
-      <div className="h-32 rounded-xl bg-slate-200/60 dark:bg-slate-800/60" />
-      <div className="h-32 rounded-xl bg-slate-200/60 dark:bg-slate-800/60" />
-      <div className="h-32 rounded-xl bg-slate-200/60 dark:bg-slate-800/60" />
+      <div className="h-32 rounded-xl bg-stone-200/60 dark:bg-stone-800/60" />
+      <div className="h-32 rounded-xl bg-stone-200/60 dark:bg-stone-800/60" />
+      <div className="h-32 rounded-xl bg-stone-200/60 dark:bg-stone-800/60" />
     </div>
   </div>
 );
@@ -81,14 +87,14 @@ class RouteErrorBoundary extends React.Component {
         <main className="flex min-h-[50vh] items-center justify-center px-5 py-16">
           <section
             role="alert"
-            className="w-full max-w-lg space-y-4 rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900"
+            className="w-full max-w-lg space-y-4 rounded-xl border border-stone-200 bg-white p-8 text-center shadow-sm dark:border-stone-700 dark:bg-stone-900"
           >
-            <h1 className="text-xl font-bold text-slate-900 dark:text-white">Something went wrong.</h1>
-            <p className="text-sm text-slate-600 dark:text-slate-300">Reload the page to continue.</p>
+            <h1 className="text-xl font-bold text-stone-900 dark:text-white">Something went wrong.</h1>
+            <p className="text-sm text-stone-600 dark:text-stone-300">Reload the page to continue.</p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-slate-700 dark:bg-teal-700 dark:hover:bg-teal-600"
+              className="rounded-lg bg-stone-900 px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-stone-700 dark:bg-secondary-700 dark:hover:bg-secondary-600"
             >
               Reload
             </button>
@@ -123,6 +129,9 @@ const AppRoutes = () => {
             <Route path="/terms" element={<TermsAndConditions />} />
             <Route path="/share/trip/:shareCode" element={<SharedTrip />} />
             <Route path="/join/:inviteCode" element={<JoinTrip />} />
+            <Route path="/partners" element={<Partners />} />
+            <Route path="/community" element={<Community />} />
+            <Route path="/pricing" element={<Pricing />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="*" element={<NotFound />} />
@@ -139,6 +148,7 @@ const AppRoutes = () => {
               <Route path="/journal" element={<Journal />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/partner" element={<PartnerDashboard />} />
             </Route>
           </Route>
 
@@ -152,6 +162,8 @@ const AppRoutes = () => {
               <Route path="/admin/attractions" element={<AdminAttractions />} />
               <Route path="/admin/collections" element={<AdminCollections />} />
               <Route path="/admin/reports" element={<AdminReports />} />
+              <Route path="/admin/partners" element={<AdminPartners />} />
+              <Route path="/admin/subscriptions" element={<AdminSubscriptions />} />
               <Route path="/admin/trips" element={<AdminTrips />} />
               <Route path="/admin/hotels" element={<AdminHotels />} />
               <Route path="/admin/restaurants" element={<AdminRestaurants />} />

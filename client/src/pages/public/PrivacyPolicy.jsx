@@ -11,17 +11,17 @@ const PrivacyPolicy = () => {
       {/* Header */}
       <div className="space-y-3">
         <Badge variant="primary" size="sm">Legal</Badge>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight">
           Privacy Policy
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
           Last updated: {lastUpdated}
         </p>
       </div>
 
-      <Card className="p-6 sm:p-8 space-y-8 text-sm text-slate-700 dark:text-slate-300 leading-relaxed border border-slate-200 dark:border-slate-800">
+      <Card className="p-6 sm:p-8 space-y-8 text-sm text-stone-700 dark:text-stone-300 leading-relaxed border border-stone-200 dark:border-stone-800">
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <Shield className="w-5 h-5 text-secondary-600" />
             <h2>1. Introduction</h2>
           </div>
@@ -31,7 +31,7 @@ const PrivacyPolicy = () => {
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <Database className="w-5 h-5 text-secondary-600" />
             <h2>2. Information We Collect</h2>
           </div>
@@ -45,7 +45,7 @@ const PrivacyPolicy = () => {
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <Eye className="w-5 h-5 text-secondary-600" />
             <h2>3. How We Use Your Information</h2>
           </div>
@@ -57,13 +57,13 @@ const PrivacyPolicy = () => {
             <li>Maintaining account security, authentication sessions, and password recovery.</li>
             <li>Preventing automated abuse and securing application endpoints.</li>
           </ul>
-          <p className="pt-2 text-xs text-slate-500 dark:text-slate-400">
+          <p className="pt-2 text-xs text-stone-500 dark:text-stone-400">
             We do not sell, rent, or trade your personal information to third-party data brokers or advertisers. LLM requests are sent only when a provider key is configured on the server. Provider data handling is subject to that provider's terms and privacy settings.
           </p>
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <Lock className="w-5 h-5 text-secondary-600" />
             <h2>4. Data Storage and Security</h2>
           </div>
@@ -73,7 +73,7 @@ const PrivacyPolicy = () => {
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <FileText className="w-5 h-5 text-secondary-600" />
             <h2>5. Third-Party Integrations and Handoffs</h2>
           </div>
@@ -83,14 +83,14 @@ const PrivacyPolicy = () => {
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <Mail className="w-5 h-5 text-secondary-600" />
             <h2>6. Your Rights and Contact Information</h2>
           </div>
           <p>
             You have the right to request access to, rectification of, or permanent deletion of your account data at any time through your Profile Settings or by contacting our administration team at:
           </p>
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-700 dark:text-slate-300">
+          <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono text-xs text-stone-700 dark:text-stone-300">
             TripPilot Privacy Office<br />
             Email: privacy@trippilot.ai<br />
             Address: CSE Dept, Technology Campus

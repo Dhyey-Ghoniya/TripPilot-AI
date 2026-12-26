@@ -231,14 +231,14 @@ const Journal = () => {
   return (
     <div className="space-y-8 pb-12">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 p-6 md:p-8 rounded-3xl text-white shadow-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-stone-900 via-secondary-950 to-stone-900 p-6 md:p-8 rounded-3xl text-white shadow-xl">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-teal-500/20 text-teal-300 text-xs font-semibold border border-teal-500/30">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-secondary-500/20 text-secondary-300 text-xs font-semibold border border-secondary-500/30">
             <BookOpen className="w-3.5 h-3.5" />
             Post-Trip Journal & Spending Analytics
           </div>
           <h1 className="text-3xl md:text-4xl font-black tracking-tight">Travel Journal & Analytics</h1>
-          <p className="text-slate-300 text-sm max-w-2xl">
+          <p className="text-stone-300 text-sm max-w-2xl">
             Save trip notes, photo memories, ratings, and places visited. Review spending analytics and explore how your completed trips continuously tune your AI Copilot!
           </p>
         </div>
@@ -248,7 +248,7 @@ const Journal = () => {
             size="lg"
             icon={Plus}
             onClick={handleOpenCreateModal}
-            className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold shadow-lg shadow-teal-500/20"
+            className="bg-secondary-500 hover:bg-secondary-400 text-stone-950 font-bold shadow-lg shadow-secondary-500/20"
           >
             New Journal Entry
           </Button>
@@ -256,13 +256,13 @@ const Journal = () => {
       </div>
 
       {/* Tabs Navigation */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 overflow-x-auto">
+      <div className="flex items-center gap-2 border-b border-stone-200 dark:border-stone-800 pb-2 overflow-x-auto">
         <button
           onClick={() => setActiveTab('journal')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all ${
             activeTab === 'journal'
-              ? 'bg-teal-600 text-white shadow-md shadow-teal-500/20'
-              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              ? 'bg-secondary-600 text-white shadow-md shadow-secondary-500/20'
+              : 'text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800'
           }`}
         >
           <BookOpen className="w-4 h-4" />
@@ -273,8 +273,8 @@ const Journal = () => {
           onClick={() => setActiveTab('analytics')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all ${
             activeTab === 'analytics'
-              ? 'bg-teal-600 text-white shadow-md shadow-teal-500/20'
-              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              ? 'bg-secondary-600 text-white shadow-md shadow-secondary-500/20'
+              : 'text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800'
           }`}
         >
           <BarChart3 className="w-4 h-4" />
@@ -285,8 +285,8 @@ const Journal = () => {
           onClick={() => setActiveTab('personalization')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all ${
             activeTab === 'personalization'
-              ? 'bg-teal-600 text-white shadow-md shadow-teal-500/20'
-              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              ? 'bg-secondary-600 text-white shadow-md shadow-secondary-500/20'
+              : 'text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800'
           }`}
         >
           <Sparkles className="w-4 h-4 text-amber-300" />
@@ -302,27 +302,27 @@ const Journal = () => {
           {/* Search Bar */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="relative w-full sm:w-96">
-              <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3.5 top-3 text-stone-400" />
               <input
                 type="text"
                 placeholder="Search notes, memories, places, tags..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full pl-10 pr-4 py-2 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500"
               />
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-stone-500">
               Showing {filteredJournals.length} of {journals.length} memory entries
             </p>
           </div>
 
           {filteredJournals.length === 0 ? (
             <Card className="p-12 text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center mx-auto text-teal-600">
+              <div className="w-16 h-16 rounded-full bg-secondary-50 dark:bg-secondary-950/50 flex items-center justify-center mx-auto text-secondary-600">
                 <BookOpen className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-bold">No Travel Journal Entries Found</h3>
-              <p className="text-sm text-slate-500 max-w-md mx-auto">
+              <p className="text-sm text-stone-500 max-w-md mx-auto">
                 Capture notes, photo memories, ratings, places visited, and highlights from your trips!
               </p>
               <Button variant="primary" size="md" icon={Plus} onClick={handleOpenCreateModal}>
@@ -338,12 +338,12 @@ const Journal = () => {
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         {j.location && (
-                          <div className="inline-flex items-center gap-1 text-xs font-semibold text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 px-2.5 py-0.5 rounded-md mb-1">
+                          <div className="inline-flex items-center gap-1 text-xs font-semibold text-secondary-600 dark:text-secondary-400 bg-secondary-50 dark:bg-secondary-950/60 px-2.5 py-0.5 rounded-md mb-1">
                             <MapPin className="w-3 h-3" />
                             {j.location}
                           </div>
                         )}
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white line-clamp-1 group-hover:text-teal-600 transition-colors">
+                        <h3 className="text-lg font-bold text-stone-900 dark:text-white line-clamp-1 group-hover:text-secondary-600 transition-colors">
                           {j.title}
                         </h3>
                       </div>
@@ -355,7 +355,7 @@ const Journal = () => {
 
                     {/* Photos Preview */}
                     {j.photos && j.photos.length > 0 && (
-                      <div className="relative h-36 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800">
+                      <div className="relative h-36 rounded-xl overflow-hidden bg-stone-100 dark:bg-stone-800">
                         <img
                           src={j.photos[0]}
                           alt={j.title}
@@ -365,7 +365,7 @@ const Journal = () => {
                           }}
                         />
                         {j.photos.length > 1 && (
-                          <div className="absolute bottom-2 right-2 bg-slate-900/80 text-white text-xs font-bold px-2 py-1 rounded-md flex items-center gap-1 backdrop-blur-sm">
+                          <div className="absolute bottom-2 right-2 bg-stone-900/80 text-white text-xs font-bold px-2 py-1 rounded-md flex items-center gap-1 backdrop-blur-sm">
                             <Camera className="w-3 h-3" />+{j.photos.length - 1} more
                           </div>
                         )}
@@ -373,23 +373,23 @@ const Journal = () => {
                     )}
 
                     {/* Notes & Memories snippet */}
-                    <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+                    <p className="text-xs text-stone-600 dark:text-stone-300 line-clamp-3 leading-relaxed">
                       {j.notes || j.content}
                     </p>
 
                     {/* Places Visited Chip */}
                     {j.placesVisited && j.placesVisited.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">
-                        <span className="text-[11px] font-medium text-slate-400 flex items-center gap-1">
+                        <span className="text-[11px] font-medium text-stone-400 flex items-center gap-1">
                           <Compass className="w-3 h-3" /> Places:
                         </span>
                         {j.placesVisited.slice(0, 3).map((pv, idx) => (
-                          <span key={idx} className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+                          <span key={idx} className="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 font-medium">
                             {pv.name} ({pv.rating}★)
                           </span>
                         ))}
                         {j.placesVisited.length > 3 && (
-                          <span className="text-[10px] text-slate-400 font-bold self-center">
+                          <span className="text-[10px] text-stone-400 font-bold self-center">
                             +{j.placesVisited.length - 3} more
                           </span>
                         )}
@@ -400,7 +400,7 @@ const Journal = () => {
                     {j.highlights && j.highlights.length > 0 && (
                       <div className="flex flex-wrap gap-1">
                         {j.highlights.map((hl, idx) => (
-                          <span key={idx} className="text-[10px] px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 font-semibold border border-teal-200/40">
+                          <span key={idx} className="text-[10px] px-2 py-0.5 rounded-md bg-secondary-50 dark:bg-secondary-950/40 text-secondary-700 dark:text-secondary-300 font-semibold border border-secondary-200/40">
                             {hl}
                           </span>
                         ))}
@@ -409,24 +409,24 @@ const Journal = () => {
                   </div>
 
                   {/* Footer Actions */}
-                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  <div className="pt-4 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between">
                     <button
                       onClick={() => setDetailModalJournal(j)}
-                      className="text-xs font-bold text-teal-600 hover:text-teal-700 dark:text-teal-400 flex items-center gap-1"
+                      className="text-xs font-bold text-secondary-600 hover:text-secondary-700 dark:text-secondary-400 flex items-center gap-1"
                     >
                       View Details <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleOpenEditModal(j)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
                         title="Edit Entry"
                       >
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDeleteJournal(j._id)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                        className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
                         title="Delete Entry"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -447,54 +447,54 @@ const Journal = () => {
         <div className="space-y-8">
           {/* Overview Stat Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <Card className="p-6 space-y-2 border-l-4 border-l-teal-500">
+            <Card className="p-6 space-y-2 border-l-4 border-l-secondary-500">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Spending</span>
-                <DollarSign className="w-5 h-5 text-teal-600" />
+                <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">Total Spending</span>
+                <DollarSign className="w-5 h-5 text-secondary-600" />
               </div>
-              <p className="text-2xl font-black text-slate-900 dark:text-white">
+              <p className="text-2xl font-black text-stone-900 dark:text-white">
                 ₹{(analytics?.totalSpending || 0).toLocaleString()}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-stone-500">
                 Out of ₹{(analytics?.totalBudget || 0).toLocaleString()} allocated budget
               </p>
             </Card>
 
-            <Card className="p-6 space-y-2 border-l-4 border-l-emerald-500">
+            <Card className="p-6 space-y-2 border-l-4 border-l-olive-500">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Activities Completed</span>
-                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">Activities Completed</span>
+                <CheckCircle2 className="w-5 h-5 text-olive-600" />
               </div>
-              <p className="text-2xl font-black text-slate-900 dark:text-white">
+              <p className="text-2xl font-black text-stone-900 dark:text-white">
                 {analytics?.activitiesCompleted?.totalCompleted || 0}
               </p>
-              <p className="text-xs text-emerald-600 font-semibold">
+              <p className="text-xs text-olive-600 font-semibold">
                 {analytics?.activitiesCompleted?.completionRate || 100}% Completion rate
               </p>
             </Card>
 
             <Card className="p-6 space-y-2 border-l-4 border-l-secondary-600">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Destinations Visited</span>
+                <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">Destinations Visited</span>
                 <Globe className="w-5 h-5 text-secondary-600" />
               </div>
-              <p className="text-2xl font-black text-slate-900 dark:text-white">
+              <p className="text-2xl font-black text-stone-900 dark:text-white">
                 {analytics?.destinationsVisited?.totalDestinations || 0}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-stone-500">
                 Across {analytics?.destinationsVisited?.totalCountries || 1} countries
               </p>
             </Card>
 
             <Card className="p-6 space-y-2 border-l-4 border-l-amber-500">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Days Traveled</span>
+                <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">Days Traveled</span>
                 <Calendar className="w-5 h-5 text-amber-600" />
               </div>
-              <p className="text-2xl font-black text-slate-900 dark:text-white">
+              <p className="text-2xl font-black text-stone-900 dark:text-white">
                 {analytics?.travelPatterns?.totalDaysTraveled || 0} Days
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-stone-500">
                 Avg. {analytics?.travelPatterns?.averageTripDurationDays || 5} days per journey
               </p>
             </Card>
@@ -506,23 +506,23 @@ const Journal = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-bold">Spending Categories</h3>
-                  <p className="text-xs text-slate-500">Breakdown across flights, stays, food, activities & transport</p>
+                  <p className="text-xs text-stone-500">Breakdown across flights, stays, food, activities & transport</p>
                 </div>
-                <PieChart className="w-5 h-5 text-teal-600" />
+                <PieChart className="w-5 h-5 text-secondary-600" />
               </div>
 
               <div className="space-y-4">
                 {analytics?.spendingCategories?.map((item, idx) => (
                   <div key={idx} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-bold">
-                      <span className="text-slate-700 dark:text-slate-300">{item.category}</span>
-                      <span className="text-slate-900 dark:text-white">
+                      <span className="text-stone-700 dark:text-stone-300">{item.category}</span>
+                      <span className="text-stone-900 dark:text-white">
                         ₹{item.amount.toLocaleString()} ({item.percentage}%)
                       </span>
                     </div>
-                    <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                    <div className="w-full bg-stone-100 dark:bg-stone-800 rounded-full h-2.5 overflow-hidden">
                       <div
-                        className="bg-gradient-to-r from-teal-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500"
+                        className="bg-gradient-to-r from-secondary-500 to-olive-500 h-2.5 rounded-full transition-all duration-500"
                         style={{ width: `${Math.max(5, item.percentage)}%` }}
                       />
                     </div>
@@ -536,36 +536,36 @@ const Journal = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-bold">Derived Travel Patterns</h3>
-                  <p className="text-xs text-slate-500">Behavioral insights analyzed from completed trip data</p>
+                  <p className="text-xs text-stone-500">Behavioral insights analyzed from completed trip data</p>
                 </div>
                 <TrendingUp className="w-5 h-5 text-amber-500" />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase">Top Interests</span>
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-800/50 space-y-1">
+                  <span className="text-[11px] font-bold text-stone-400 uppercase">Top Interests</span>
+                  <p className="text-sm font-bold text-stone-900 dark:text-white">
                     {analytics?.travelPatterns?.favoriteInterests?.join(', ') || 'Nature, Adventure'}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase">Preferred Transport</span>
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-800/50 space-y-1">
+                  <span className="text-[11px] font-bold text-stone-400 uppercase">Preferred Transport</span>
+                  <p className="text-sm font-bold text-stone-900 dark:text-white">
                     {analytics?.travelPatterns?.preferredTransport?.join(', ') || 'Public transport'}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase">Accommodation Tier</span>
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-800/50 space-y-1">
+                  <span className="text-[11px] font-bold text-stone-400 uppercase">Accommodation Tier</span>
+                  <p className="text-sm font-bold text-stone-900 dark:text-white">
                     {analytics?.travelPatterns?.preferredAccommodation?.join(', ') || 'Budget hotels'}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 space-y-1">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase">Pacing & Duration</span>
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-800/50 space-y-1">
+                  <span className="text-[11px] font-bold text-stone-400 uppercase">Pacing & Duration</span>
+                  <p className="text-sm font-bold text-stone-900 dark:text-white">
                     {analytics?.travelPatterns?.preferredTravelStyle || 'Balanced'}, ~
                     {analytics?.travelPatterns?.averageTripDurationDays || 5} Days
                   </p>
@@ -574,14 +574,14 @@ const Journal = () => {
 
               {/* Destinations list */}
               <div className="space-y-3 pt-2">
-                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Visited Destinations</h4>
+                <h4 className="text-xs font-bold text-stone-500 uppercase tracking-wider">Visited Destinations</h4>
                 <div className="flex flex-wrap gap-2">
                   {analytics?.destinationsVisited?.list?.map((d, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1.5 rounded-lg bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 font-semibold text-xs border border-teal-200/50 flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-lg bg-secondary-50 dark:bg-secondary-950/50 text-secondary-700 dark:text-secondary-300 font-semibold text-xs border border-secondary-200/50 flex items-center gap-1.5"
                     >
-                      <MapPin className="w-3.5 h-3.5 text-teal-500" />
+                      <MapPin className="w-3.5 h-3.5 text-secondary-500" />
                       {d.name} ({d.visitCount} {d.visitCount > 1 ? 'trips' : 'trip'})
                     </span>
                   ))}
@@ -597,40 +597,40 @@ const Journal = () => {
          ───────────────────────────────────────────────────────────────── */}
       {activeTab === 'personalization' && (
         <div className="space-y-8">
-          <Card className="p-8 bg-slate-950 text-white space-y-6 relative overflow-hidden border border-slate-800">
+          <Card className="p-8 bg-stone-950 text-white space-y-6 relative overflow-hidden border border-stone-800">
 
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-2xl bg-teal-500/20 text-teal-300 border border-teal-500/30">
+              <div className="p-3 rounded-2xl bg-secondary-500/20 text-secondary-300 border border-secondary-500/30">
                 <Sparkles className="w-8 h-8 text-amber-300" />
               </div>
               <div>
                 <h2 className="text-2xl font-black">AI Copilot Personalization Matrix</h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-stone-400">
                   Your past completed trips & journals continuously refine recommendations for future journeys.
                 </p>
               </div>
             </div>
 
             {/* Example Box requested by prompt */}
-            <div className="p-6 rounded-2xl bg-slate-900/80 border border-teal-500/30 space-y-4 backdrop-blur-md">
-              <div className="flex items-center justify-between text-xs text-teal-400 font-mono">
+            <div className="p-6 rounded-2xl bg-stone-900/80 border border-secondary-500/30 space-y-4 backdrop-blur-md">
+              <div className="flex items-center justify-between text-xs text-secondary-400 font-mono">
                 <span>// Active Learned User Preferences Model</span>
-                <span className="px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 font-sans font-bold">
+                <span className="px-2 py-0.5 rounded bg-secondary-500/20 text-secondary-300 font-sans font-bold">
                   AUTO-TUNED
                 </span>
               </div>
 
               {/* Exact format requested by Module 14 specification */}
               <div className="space-y-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Personalization Model Output:</span>
-                <pre className="bg-slate-950/90 text-teal-300 p-4 rounded-xl font-mono text-sm leading-relaxed border border-teal-500/20 shadow-inner">
+                <span className="text-xs font-bold uppercase tracking-wider text-stone-400">Personalization Model Output:</span>
+                <pre className="bg-stone-950/90 text-secondary-300 p-4 rounded-xl font-mono text-sm leading-relaxed border border-secondary-500/20 shadow-inner">
 {personalization?.formattedSummary || `User frequently chooses:\nNature\nAdventure\nBudget hotels\nPublic transport`}
                 </pre>
               </div>
 
-              <div className="space-y-2 font-mono text-sm text-slate-200 pt-2 border-t border-slate-800">
+              <div className="space-y-2 font-mono text-sm text-stone-200 pt-2 border-t border-stone-800">
                 <p className="text-amber-300 font-bold">Learned Operational Dimensions:</p>
-                <ul className="list-disc list-inside space-y-1 text-slate-300 pl-2">
+                <ul className="list-disc list-inside space-y-1 text-stone-300 pl-2">
                   <li><span className="text-white font-semibold">Interests:</span> {personalization?.learnedInterests?.join(', ') || 'Nature, Adventure'}</li>
                   <li><span className="text-white font-semibold">Stay Style:</span> {personalization?.preferredAccommodation?.join(', ') || 'Budget hotels'}</li>
                   <li><span className="text-white font-semibold">Local Transit:</span> {personalization?.preferredTransport?.join(', ') || 'Public transport'}</li>
@@ -640,11 +640,11 @@ const Journal = () => {
             </div>
 
             {/* Privacy Compliance Banner */}
-            <div className="p-4 rounded-xl bg-teal-950/60 border border-teal-500/30 flex items-start gap-3 text-xs text-slate-300">
-              <ShieldCheck className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-xl bg-secondary-950/60 border border-secondary-500/30 flex items-start gap-3 text-xs text-stone-300">
+              <ShieldCheck className="w-5 h-5 text-secondary-400 shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-white mb-0.5">Strict Non-Sensitive Personalization Guarantee</p>
-                <p className="text-slate-400">
+                <p className="text-stone-400">
                   {personalization?.privacyNotice || 'Anti-bias Privacy Protection: All inferred data is strictly limited to non-sensitive travel parameters. The AI never infers sensitive personal characteristics such as religion, race, politics, or financial specifics.'}
                 </p>
               </div>
@@ -656,7 +656,7 @@ const Journal = () => {
                 size="lg"
                 icon={Compass}
                 onClick={() => navigate('/plan-trip')}
-                className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold"
+                className="bg-secondary-500 hover:bg-secondary-400 text-stone-950 font-bold"
               >
                 Plan Next Trip With Personalized AI
               </Button>
@@ -677,7 +677,7 @@ const Journal = () => {
           {/* Trip selection */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Associated Trip</label>
+              <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Associated Trip</label>
               <select
                 value={formData.tripId}
                 onChange={(e) => {
@@ -688,7 +688,7 @@ const Journal = () => {
                     location: selectedTrip?.destination?.name || prev.location,
                   }));
                 }}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3 py-2 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl text-sm focus:ring-2 focus:ring-secondary-500"
               >
                 <option value="">-- General Entry / Standalone --</option>
                 {userTrips.map((t) => (
@@ -700,86 +700,86 @@ const Journal = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Location / City</label>
+              <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Location / City</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. Manali, Dubai, Paris"
                 value={formData.location}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3 py-2 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl text-sm focus:ring-2 focus:ring-secondary-500"
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Journal Title</label>
+            <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Journal Title</label>
             <input
               type="text"
               required
               placeholder="e.g. Unforgettable Sunset at Solang Valley"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3 py-2 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl text-sm focus:ring-2 focus:ring-secondary-500"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Notes & Personal Reflection</label>
+            <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Notes & Personal Reflection</label>
             <textarea
               rows={4}
               required
               placeholder="Write your notes, feelings, and trip summary..."
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value, content: e.target.value })}
-              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3 py-2 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl text-sm focus:ring-2 focus:ring-secondary-500"
             />
           </div>
 
           {/* Key Memories & Highlights */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Memories (1 per line)</label>
+              <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Memories (1 per line)</label>
               <textarea
                 rows={3}
                 placeholder="Rented a bike at 6 AM&#10;Tried local spicy momos&#10;Stargazing at campsite"
                 value={formData.memoriesStr}
                 onChange={(e) => setFormData({ ...formData, memoriesStr: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3 py-2 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl text-sm focus:ring-2 focus:ring-secondary-500"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Highlights (comma separated)</label>
+              <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Highlights (comma separated)</label>
               <textarea
                 rows={3}
                 placeholder="Nature, Desert Dune Bashing, Local Street Food, Scenic View"
                 value={formData.highlightsStr}
                 onChange={(e) => setFormData({ ...formData, highlightsStr: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-teal-500"
+                className="w-full px-3 py-2 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl text-sm focus:ring-2 focus:ring-secondary-500"
               />
             </div>
           </div>
 
           {/* Photo URLs */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Photo URLs (1 per line)</label>
+            <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Photo URLs (1 per line)</label>
             <textarea
               rows={2}
               placeholder="https://images.unsplash.com/photo-..."
               value={formData.photosStr}
               onChange={(e) => setFormData({ ...formData, photosStr: e.target.value })}
-              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3 py-2 bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl text-sm focus:ring-2 focus:ring-secondary-500"
             />
           </div>
 
           {/* Star Ratings Breakdown */}
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 space-y-3">
-            <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Trip Ratings (1 - 5 Stars)</h4>
+          <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-800/50 space-y-3">
+            <h4 className="text-xs font-bold text-stone-700 dark:text-stone-300 uppercase tracking-wider">Trip Ratings (1 - 5 Stars)</h4>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
               {['overall', 'accommodation', 'activities', 'transport', 'food'].map((cat) => (
                 <div key={cat} className="space-y-1">
-                  <span className="capitalize text-slate-600 dark:text-slate-400 font-medium">{cat}</span>
+                  <span className="capitalize text-stone-600 dark:text-stone-400 font-medium">{cat}</span>
                   <select
                     value={formData.ratings[cat]}
                     onChange={(e) =>
@@ -788,7 +788,7 @@ const Journal = () => {
                         ratings: { ...formData.ratings, [cat]: Number(e.target.value) },
                       })
                     }
-                    className="w-full px-2 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg font-bold text-amber-500"
+                    className="w-full px-2 py-1 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-lg font-bold text-amber-500"
                   >
                     {[5, 4, 3, 2, 1].map((num) => (
                       <option key={num} value={num}>
@@ -804,29 +804,29 @@ const Journal = () => {
           {/* Places Visited list */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Places Visited & Ratings</label>
+              <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Places Visited & Ratings</label>
               <button
                 type="button"
                 onClick={handleAddPlaceRow}
-                className="text-xs font-bold text-teal-600 hover:text-teal-700 flex items-center gap-1"
+                className="text-xs font-bold text-secondary-600 hover:text-secondary-700 flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Place
               </button>
             </div>
 
             {formData.placesVisited.map((pv, idx) => (
-              <div key={idx} className="flex flex-col sm:flex-row items-center gap-2 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200/50 dark:border-slate-700/50">
+              <div key={idx} className="flex flex-col sm:flex-row items-center gap-2 p-3 bg-stone-50 dark:bg-stone-800/50 rounded-xl border border-stone-200/50 dark:border-stone-700/50">
                 <input
                   type="text"
                   placeholder="Place Name (e.g. Hadimba Temple)"
                   value={pv.name}
                   onChange={(e) => handlePlaceChange(idx, 'name', e.target.value)}
-                  className="flex-1 px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs"
+                  className="flex-1 px-3 py-1.5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-lg text-xs"
                 />
                 <select
                   value={pv.rating}
                   onChange={(e) => handlePlaceChange(idx, 'rating', Number(e.target.value))}
-                  className="px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-bold text-amber-500"
+                  className="px-2 py-1.5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 rounded-lg text-xs font-bold text-amber-500"
                 >
                   {[5, 4, 3, 2, 1].map((r) => (
                     <option key={r} value={r}>
@@ -847,11 +847,11 @@ const Journal = () => {
             ))}
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-stone-200 dark:border-stone-800">
             <Button variant="outline" size="md" type="button" onClick={() => setIsModalOpen(false)}>
               Cancel
             </Button>
-            <Button variant="primary" size="md" type="submit" className="bg-teal-600 text-white font-bold">
+            <Button variant="primary" size="md" type="submit" className="bg-secondary-600 text-white font-bold">
               {editingId ? 'Save Changes' : 'Publish Journal Entry'}
             </Button>
           </div>
@@ -870,7 +870,7 @@ const Journal = () => {
           <div className="space-y-6 max-h-[75vh] overflow-y-auto pr-1">
             <div className="flex items-center justify-between">
               {detailModalJournal.location && (
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-600 bg-teal-50 dark:bg-teal-950/60 px-3 py-1 rounded-lg">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-secondary-600 bg-secondary-50 dark:bg-secondary-950/60 px-3 py-1 rounded-lg">
                   <MapPin className="w-3.5 h-3.5" /> {detailModalJournal.location}
                 </div>
               )}
@@ -898,8 +898,8 @@ const Journal = () => {
 
             {/* Reflection / Notes */}
             <div className="space-y-1">
-              <h4 className="text-xs font-bold text-slate-400 uppercase">Notes & Reflection</h4>
-              <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl">
+              <h4 className="text-xs font-bold text-stone-400 uppercase">Notes & Reflection</h4>
+              <p className="text-sm text-stone-800 dark:text-stone-200 leading-relaxed whitespace-pre-line bg-stone-50 dark:bg-stone-800/50 p-4 rounded-xl">
                 {detailModalJournal.notes || detailModalJournal.content}
               </p>
             </div>
@@ -907,8 +907,8 @@ const Journal = () => {
             {/* Memories */}
             {detailModalJournal.memories?.length > 0 && (
               <div className="space-y-2">
-                <h4 className="text-xs font-bold text-slate-400 uppercase">Key Trip Memories</h4>
-                <ul className="list-disc list-inside space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                <h4 className="text-xs font-bold text-stone-400 uppercase">Key Trip Memories</h4>
+                <ul className="list-disc list-inside space-y-1 text-xs text-stone-700 dark:text-stone-300">
                   {detailModalJournal.memories.map((m, idx) => (
                     <li key={idx}>{m}</li>
                   ))}
@@ -919,11 +919,11 @@ const Journal = () => {
             {/* Places Visited */}
             {detailModalJournal.placesVisited?.length > 0 && (
               <div className="space-y-2">
-                <h4 className="text-xs font-bold text-slate-400 uppercase">Places Visited</h4>
+                <h4 className="text-xs font-bold text-stone-400 uppercase">Places Visited</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {detailModalJournal.placesVisited.map((pv, idx) => (
-                    <div key={idx} className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-900 dark:text-white">{pv.name}</span>
+                    <div key={idx} className="p-3 bg-stone-50 dark:bg-stone-800/50 rounded-xl flex items-center justify-between text-xs">
+                      <span className="font-bold text-stone-900 dark:text-white">{pv.name}</span>
                       <span className="font-bold text-amber-500">{pv.rating}★</span>
                     </div>
                   ))}

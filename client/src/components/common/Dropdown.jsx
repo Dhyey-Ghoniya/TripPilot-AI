@@ -28,7 +28,7 @@ const Dropdown = ({ trigger, items = [], align = 'right', className = '' }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.97 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute z-40 mt-2 w-52 rounded-xl bg-white dark:bg-[#101D2C] shadow-modal border border-[#E4E7EB] dark:border-slate-700 py-1.5 ${
+            className={`absolute z-40 mt-2 w-52 rounded-xl bg-white dark:bg-[#1C1B18] shadow-modal border border-[#E5DFD5] dark:border-stone-700 py-1.5 ${
               align === 'right' ? 'right-0' : 'left-0'
             } ${className}`}
           >
@@ -40,9 +40,9 @@ const Dropdown = ({ trigger, items = [], align = 'right', className = '' }) => {
                   if (item.onClick) item.onClick();
                   setIsOpen(false);
                 }}
-                className="w-full text-left px-4 py-2 text-sm font-medium text-[#202B38] dark:text-slate-200 hover:bg-[#F7F8F5] dark:hover:bg-slate-800/70 hover:text-[#16A6A1] flex items-center gap-2.5 transition-colors"
+                className="w-full text-left px-4 py-2 text-sm font-medium text-[#202B38] dark:text-stone-200 hover:bg-[#F7F8F5] dark:hover:bg-stone-800/70 hover:text-[#C96B45] flex items-center gap-2.5 transition-colors"
               >
-                {item.icon && <item.icon className="w-4 h-4 text-[#788493]" />}
+                {item.icon && <item.icon className="w-4 h-4 text-[#9A9184]" />}
                 <span>{item.label}</span>
               </button>
             ))}

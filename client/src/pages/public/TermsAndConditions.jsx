@@ -11,17 +11,17 @@ const TermsAndConditions = () => {
       {/* Header */}
       <div className="space-y-3">
         <Badge variant="primary" size="sm">Legal</Badge>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight">
           Terms and Conditions
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
           Last updated: {lastUpdated}
         </p>
       </div>
 
-      <Card className="p-6 sm:p-8 space-y-8 text-sm text-slate-700 dark:text-slate-300 leading-relaxed border border-slate-200 dark:border-slate-800">
+      <Card className="p-6 sm:p-8 space-y-8 text-sm text-stone-700 dark:text-stone-300 leading-relaxed border border-stone-200 dark:border-stone-800">
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <BookOpen className="w-5 h-5 text-secondary-600" />
             <h2>1. Agreement to Terms</h2>
           </div>
@@ -31,7 +31,7 @@ const TermsAndConditions = () => {
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <CheckCircle className="w-5 h-5 text-secondary-600" />
             <h2>2. User Accounts and Responsibilities</h2>
           </div>
@@ -41,7 +41,7 @@ const TermsAndConditions = () => {
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <AlertCircle className="w-5 h-5 text-secondary-600" />
             <h2>3. Informational Nature of Generated Itineraries</h2>
           </div>
@@ -56,7 +56,7 @@ const TermsAndConditions = () => {
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <Scale className="w-5 h-5 text-secondary-600" />
             <h2>4. Limitation of Liability</h2>
           </div>
@@ -66,7 +66,7 @@ const TermsAndConditions = () => {
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <RefreshCw className="w-5 h-5 text-secondary-600" />
             <h2>5. Service Modifications and Termination</h2>
           </div>
@@ -76,7 +76,7 @@ const TermsAndConditions = () => {
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
+          <div className="flex items-center gap-2 text-stone-900 dark:text-white font-bold text-base">
             <h2>6. Governing Law and Inquiries</h2>
           </div>
           <p>

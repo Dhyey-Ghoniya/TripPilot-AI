@@ -43,9 +43,9 @@ const DestinationCard = ({
 
   return (
     <article
-      className={`group rounded-lg bg-white dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] overflow-hidden shadow-soft transition-all duration-150 hover:shadow-card hover:-translate-y-0.5 flex flex-col h-full ${className}`}
+      className={`group rounded-xl bg-white dark:bg-[#25231E] border border-[#DED3C2] dark:border-[#3A362F] overflow-hidden shadow-soft transition-all duration-300 hover:shadow-card hover:-translate-y-1 hover:border-[#B85C3B]/35 dark:hover:border-[#E8A87C]/30 flex flex-col h-full ${className}`}
     >
-      <div className="aspect-[4/3] overflow-hidden bg-[#EFEAE2] dark:bg-[#1B2638] relative">
+      <div className="aspect-[4/3] overflow-hidden bg-[#E8DDCC] dark:bg-[#2E2B25] relative">
         <img
           src={coverImg}
           alt={name}
@@ -55,12 +55,13 @@ const DestinationCard = ({
               e.currentTarget.src = '/images/stitch/dest_hampi_heritage.jpg';
             }
           }}
-          className="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.03]"
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           loading="lazy"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#24231F]/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
 
         <div className="absolute top-3 left-3">
-          <Badge variant="neutral" size="sm" className="bg-white/95 dark:bg-[#151F2E]/95 text-[#1B4332] dark:text-[#90D2D0]">
+          <Badge variant="neutral" size="sm" className="bg-white/95 dark:bg-[#25231E]/95 text-[#8A4A2F] dark:text-[#E8A87C] backdrop-blur">
             {categoryName}
           </Badge>
         </div>
@@ -69,10 +70,10 @@ const DestinationCard = ({
           <button
             type="button"
             onClick={handleHeartClick}
-            className={`absolute top-3 right-3 p-2 rounded-lg border transition-colors duration-150 shadow-sm ${
+            className={`absolute top-3 right-3 p-2 rounded-lg border transition-all duration-200 shadow-sm hover:scale-105 ${
               isSaved
                 ? 'bg-[#BA1A1A] border-[#BA1A1A] text-white'
-                : 'bg-white/95 dark:bg-[#151F2E]/95 border-[#DFD9D0] dark:border-[#2C3A50] text-[#57534E] dark:text-[#C4C6CC] hover:text-[#BA1A1A]'
+                : 'bg-white/95 dark:bg-[#25231E]/95 border-[#DED3C2] dark:border-[#443F37] text-[#6B6257] dark:text-[#C4BCAF] hover:text-[#BA1A1A]'
             }`}
             aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
             title={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
@@ -82,8 +83,8 @@ const DestinationCard = ({
         )}
 
         {destination.rating && (
-          <div className="absolute bottom-3 left-3 bg-[#0F1E2E]/90 px-2.5 py-1 rounded-md text-xs font-semibold text-white flex items-center gap-1 tabular-nums">
-            <Star className="w-3.5 h-3.5 text-[#D97736] fill-current" />
+          <div className="absolute bottom-3 left-3 bg-[#24231F]/90 backdrop-blur px-2.5 py-1 rounded-md text-xs font-semibold text-white flex items-center gap-1 tabular-nums">
+            <Star className="w-3.5 h-3.5 text-[#F5A65B] fill-current" />
             <span>{destination.rating}</span>
             {destination.reviewCount !== undefined && (
               <span className="text-white/75 font-normal">({destination.reviewCount})</span>
@@ -95,40 +96,40 @@ const DestinationCard = ({
       <div className="p-5 flex-1 flex flex-col justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-baseline justify-between gap-2">
-            <h3 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] group-hover:text-[#226867] dark:group-hover:text-[#90D2D0] transition-colors">
+            <h3 className="font-headline text-lg font-semibold text-[#24231F] dark:text-[#F3EEE3] group-hover:text-[#B85C3B] dark:group-hover:text-[#E8A87C] transition-colors duration-200">
               {name}
             </h3>
-            <span className="font-label text-xs text-[#57534E] dark:text-[#C4C6CC] shrink-0 flex items-center gap-1">
-              <MapPin className="w-3 h-3 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
+            <span className="font-label text-xs text-[#6B6257] dark:text-[#C4BCAF] shrink-0 flex items-center gap-1">
+              <MapPin className="w-3 h-3 text-[#B85C3B] dark:text-[#E8A87C]" aria-hidden="true" />
               {destination.state || destination.city || 'India'}
             </span>
           </div>
-          <p className="text-sm text-[#57534E] dark:text-[#C4C6CC] line-clamp-2 leading-relaxed">
+          <p className="text-sm text-[#6B6257] dark:text-[#C4BCAF] line-clamp-2 leading-relaxed">
             {destination.tagline || destination.description || 'Explore routes, local stays, and attractions across India.'}
           </p>
         </div>
 
-        <div className="pt-3 border-t border-[#DFD9D0] dark:border-[#2C3A50] flex flex-wrap items-center justify-between gap-2">
+        <div className="pt-3 border-t border-[#DED3C2] dark:border-[#3A362F] flex flex-wrap items-center justify-between gap-2">
           {budgetDisplay ? (
-            <span className="font-mono text-[11px] text-[#78716C] dark:text-[#8E9196]">{budgetDisplay}</span>
+            <span className="font-mono text-[11px] text-[#8A8173] dark:text-[#9A9184]">{budgetDisplay}</span>
           ) : (
-            <span className="font-mono text-[11px] text-[#78716C] dark:text-[#8E9196]">India-wide route</span>
+            <span className="font-mono text-[11px] text-[#8A8173] dark:text-[#9A9184]">India-wide route</span>
           )}
           <div className="flex items-center gap-2">
             {slug && (
               <Link
                 to={`/destinations/${slug}`}
-                className="rounded-lg bg-[#F5F1EB] dark:bg-[#1B2638] px-3 py-1.5 text-xs font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] hover:bg-[#EFEAE2] dark:hover:bg-[#233044] transition-colors"
+                className="rounded-lg bg-[#EFE8DA] dark:bg-[#2E2B25] px-3 py-1.5 text-xs font-semibold text-[#24231F] dark:text-[#F3EEE3] hover:bg-[#F6E7DD] dark:hover:bg-[#B85C3B]/25 transition-colors duration-200"
               >
                 Explore
               </Link>
             )}
             <Link
               to={`/plan-trip?destination=${encodeURIComponent(name)}`}
-              className="inline-flex items-center gap-1 rounded-lg bg-[#0F1E2E] hover:bg-[#226867] text-white dark:bg-[#90D2D0] dark:text-[#003736] dark:hover:bg-[#ABEFED] px-3 py-1.5 text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#24231F] hover:bg-[#B85C3B] text-white dark:bg-[#E8A87C] dark:text-[#2A1A12] dark:hover:bg-[#F2C4A4] px-3 py-1.5 text-xs font-semibold transition-colors duration-200"
             >
               <span>Plan this trip</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>
         </div>

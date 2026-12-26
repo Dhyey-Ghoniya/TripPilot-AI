@@ -13,8 +13,8 @@ const ErrorState = ({
       <div className="w-14 h-14 rounded-xl bg-rose-100 dark:bg-rose-950/80 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
         <AlertOctagon className="w-7 h-7" />
       </div>
-      <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-1">{title}</h3>
-      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mb-6">{message}</p>
+      <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100 mb-1">{title}</h3>
+      <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 max-w-md mb-6">{message}</p>
       {onRetry && (
         <Button onClick={onRetry} variant="danger" size="md">
           Retry Action

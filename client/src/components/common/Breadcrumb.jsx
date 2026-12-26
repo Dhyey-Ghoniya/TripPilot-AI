@@ -5,7 +5,7 @@ import { ChevronRight, Home } from 'lucide-react';
 const Breadcrumb = ({ items = [] }) => {
   return (
     <nav className="flex" aria-label="Breadcrumb">
-      <ol className="inline-flex items-center space-x-1 md:space-x-3 text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400">
+      <ol className="inline-flex items-center space-x-1 md:space-x-3 text-xs md:text-sm font-medium text-stone-500 dark:text-stone-400">
         <li className="inline-flex items-center">
           <Link
             to="/"
@@ -18,7 +18,7 @@ const Breadcrumb = ({ items = [] }) => {
         {items.map((item, idx) => (
           <li key={idx}>
             <div className="flex items-center">
-              <ChevronRight className="w-4 h-4 text-slate-400 mx-1" />
+              <ChevronRight className="w-4 h-4 text-stone-400 mx-1" />
               {item.href ? (
                 <Link
                   to={item.href}
@@ -27,7 +27,7 @@ const Breadcrumb = ({ items = [] }) => {
                   {item.label}
                 </Link>
               ) : (
-                <span className="text-slate-800 dark:text-slate-200 font-semibold">
+                <span className="text-stone-800 dark:text-stone-200 font-semibold">
                   {item.label}
                 </span>
               )}

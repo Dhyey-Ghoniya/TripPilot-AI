@@ -25,8 +25,8 @@ const isValidCoordinate = (coordinates) => (
   Number.isFinite(coordinates?.lat) && Number.isFinite(coordinates?.lng) && (coordinates.lat !== 0 || coordinates.lng !== 0)
 );
 
-const markerColor = (marker) => marker.category === 'hotel' ? '#d97706' : marker.category === 'restaurant' ? '#ea580c' : '#16A6A1';
-const routeColor = (mode) => mode === 'Walking' ? '#16A6A1' : mode === 'Metro' ? '#0284c7' : mode === 'Train' ? '#101D2C' : mode === 'Car' ? '#FF9F68' : '#0d9488';
+const markerColor = (marker) => marker.category === 'hotel' ? '#d97706' : marker.category === 'restaurant' ? '#ea580c' : '#C96B45';
+const routeColor = (mode) => mode === 'Walking' ? '#C96B45' : mode === 'Metro' ? '#0284c7' : mode === 'Train' ? '#1C1B18' : mode === 'Car' ? '#FF9F68' : '#0d9488';
 
 const MapView = ({ trip, itinerary, selectedDay = 1, activeMode: selectedMode, onModeChange, onTelemetryChange }) => {
   const mapContainerRef = useRef(null);
@@ -133,7 +133,7 @@ const MapView = ({ trip, itinerary, selectedDay = 1, activeMode: selectedMode, o
 
   const hasMap = isValidCoordinate(telemetry?.mapCenter);
   return (
-    <Card className="overflow-hidden border border-slate-200 p-0 dark:border-slate-800">
+    <Card className="overflow-hidden border border-stone-200 p-0 dark:border-stone-800">
       <div className="flex flex-col gap-3 border-b-2 border-stone-900 bg-[#fffaf0] p-4 text-stone-900 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2"><Navigation className="h-4 w-4 text-secondary-600" /><div><span className="block text-xs font-bold">{destName} route map</span><span className="text-[10px] text-stone-500">Day {selectedDay} · verified stops only</span></div></div>
         <div role="group" aria-label="Choose transport mode" className="flex flex-wrap items-center gap-1 rounded-full border-2 border-stone-900 bg-white p-1">
@@ -152,21 +152,21 @@ const MapView = ({ trip, itinerary, selectedDay = 1, activeMode: selectedMode, o
         </div>
       </div>
       {mapError && <div className="flex items-start gap-2 border-b border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /><span>{mapError}</span></div>}
-      <div className="relative min-h-[440px] bg-slate-100 dark:bg-slate-950">
-        {hasMap ? <div ref={mapContainerRef} className="h-[440px] w-full" /> : <div className="flex min-h-[440px] items-center justify-center px-8 text-center"><div className="max-w-sm space-y-3"><div className="mx-auto flex h-12 w-12 items-center justify-center bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><Building2 className="h-5 w-5" /></div><h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">Map data is not ready yet</h3><p className="text-sm leading-6 text-slate-600 dark:text-slate-400">TripPilot will show the route once this trip has verified destination and activity coordinates. No estimated markers are drawn here.</p></div></div>}
-        {hasMap && <div className="absolute bottom-3 left-3 right-3 z-20 flex flex-col gap-2 rounded-lg border border-[#DFD9D0] dark:border-[#2C3A50] bg-white/95 dark:bg-[#151F2E]/95 p-3 text-xs text-[#57534E] dark:text-[#C4C6CC] shadow-soft backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative min-h-[440px] bg-stone-100 dark:bg-stone-950">
+        {hasMap ? <div ref={mapContainerRef} className="h-[440px] w-full" /> : <div className="flex min-h-[440px] items-center justify-center px-8 text-center"><div className="max-w-sm space-y-3"><div className="mx-auto flex h-12 w-12 items-center justify-center bg-stone-200 text-stone-600 dark:bg-stone-800 dark:text-stone-300"><Building2 className="h-5 w-5" /></div><h3 className="font-display text-lg font-bold text-stone-900 dark:text-white">Map data is not ready yet</h3><p className="text-sm leading-6 text-stone-600 dark:text-stone-400">TripPilot will show the route once this trip has verified destination and activity coordinates. No estimated markers are drawn here.</p></div></div>}
+        {hasMap && <div className="absolute bottom-3 left-3 right-3 z-20 flex flex-col gap-2 rounded-lg border border-[#DED3C2] dark:border-[#3A362F] bg-white/95 dark:bg-[#25231E]/95 p-3 text-xs text-[#6B6257] dark:text-[#C4BCAF] shadow-soft backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
           <div aria-live="polite" className="space-y-0.5">
-            <span className="block font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">{loading ? `Updating ${activeMode.toLowerCase()} estimate...` : `${telemetry?.activeMode || activeMode} route estimate`}</span>
+            <span className="block font-semibold text-[#24231F] dark:text-[#F3EEE3]">{loading ? `Updating ${activeMode.toLowerCase()} estimate...` : `${telemetry?.activeMode || activeMode} route estimate`}</span>
             {telemetry?.routeSegments?.length ? (
-              <span className="block font-mono text-[#57534E] dark:text-[#C4C6CC]">
+              <span className="block font-mono text-[#6B6257] dark:text-[#C4BCAF]">
                 {telemetry.tripIntelligence?.dailyDistanceKm} km - {telemetry.tripIntelligence?.dailyTravelTimeText}
               </span>
             ) : (
-              <span className="block text-[#78716C]">No verified route segments for this day yet.</span>
+              <span className="block text-[#8A8173]">No verified route segments for this day yet.</span>
             )}
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={handleOptimizeRoute} disabled={loading} className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F1E2E] hover:bg-[#226867] text-white dark:bg-[#90D2D0] dark:text-[#003736] px-3.5 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60"><Sparkles className="h-3.5 w-3.5" />Optimize verified stops</button>
+            <button type="button" onClick={handleOptimizeRoute} disabled={loading} className="inline-flex items-center gap-1.5 rounded-lg bg-[#24231F] hover:bg-[#B85C3B] text-white dark:bg-[#E8A87C] dark:text-[#2A1A12] px-3.5 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60"><Sparkles className="h-3.5 w-3.5" />Optimize verified stops</button>
             <Badge variant="secondary" size="sm">OpenStreetMap</Badge>
           </div>
         </div>}

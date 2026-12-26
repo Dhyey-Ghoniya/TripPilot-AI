@@ -9,6 +9,8 @@ const TravelJournal = require('../models/TravelJournal');
 const TravelCollection = require('../models/TravelCollection');
 const Report = require('../models/Report');
 const SystemConfig = require('../models/SystemConfig');
+const Partner = require('../models/Partner');
+const planService = require('../services/plan.service');
 const ApiResponse = require('../utils/apiResponse');
 
 // Services for provider checks
@@ -36,6 +38,9 @@ const getAdminStats = async (req, res) => {
     const totalCollections = await TravelCollection.countDocuments();
 
     const pendingReports = await Report.countDocuments({ status: 'PENDING' });
+    const totalPartners = await Partner.countDocuments();
+    const pendingPartners = await Partner.countDocuments({ status: 'pending' });
+    const verifiedPartners = await Partner.countDocuments({ status: 'verified' });
 
     return ApiResponse.success(res, {
       users: { total: totalUsers, active: activeUsers, admins: adminUsers },
@@ -49,6 +54,7 @@ const getAdminStats = async (req, res) => {
       trips: { total: totalTrips },
       journals: { total: totalJournals },
       reports: { pending: pendingReports },
+      partners: { total: totalPartners, pending: pendingPartners, verified: verifiedPartners },
       infrastructureNotice: 'The destination database is supporting infrastructure, NOT the primary product.',
     }, 'Admin dashboard metrics retrieved successfully.');
   } catch (error) {
@@ -504,6 +510,89 @@ const updateSystemConfig = async (req, res) => {
   }
 };
 
+const getPartners = async (req, res) => {
+  try {
+    const { status, type } = req.query;
+    const query = {};
+    if (status) query.status = status;
+    if (type) query.businessType = type;
+
+    const partners = await Partner.find(query)
+      .populate('userId', 'firstName lastName name email')
+      .sort({ createdAt: -1 })
+      .lean();
+
+    return ApiResponse.success(res, partners, 'Partner list retrieved.');
+  } catch (error) {
+    console.error('[AdminController] getPartners error:', error);
+    return ApiResponse.error(res, 'Failed to fetch partners: ' + error.message, 500);
+  }
+};
+
+const updatePartnerStatus = async (req, res) => {
+  try {
+    const { status, adminNote } = req.body;
+    if (!['pending', 'verified', 'rejected'].includes(status)) {
+      return ApiResponse.error(res, 'Status must be pending, verified or rejected.', 400);
+    }
+
+    const partner = await Partner.findById(req.params.partnerId);
+    if (!partner) {
+      return ApiResponse.error(res, 'Partner not found.', 404);
+    }
+
+    partner.status = status;
+    partner.adminNote = String(adminNote || '').trim().slice(0, 500);
+    partner.verifiedAt = status === 'verified' ? new Date() : null;
+    await partner.save();
+
+    return ApiResponse.success(res, partner, 'Partner status updated.');
+  } catch (error) {
+    console.error('[AdminController] updatePartnerStatus error:', error);
+    return ApiResponse.error(res, 'Failed to update partner: ' + error.message, 500);
+  }
+};
+
+const getPlans = async (req, res) => {
+  try {
+    const plans = await planService.listAllPlans();
+    return ApiResponse.success(res, plans, 'Plans retrieved.');
+  } catch (error) {
+    console.error('[AdminController] getPlans error:', error);
+    return ApiResponse.error(res, 'Failed to fetch plans: ' + error.message, 500);
+  }
+};
+
+const savePlan = async (req, res) => {
+  try {
+    const plan = await planService.upsertPlan(req.params.code, req.body);
+    return ApiResponse.success(res, plan, 'Plan saved.');
+  } catch (error) {
+    console.error('[AdminController] savePlan error:', error);
+    return ApiResponse.error(res, error.message || 'Failed to save plan.', error.statusCode || 500);
+  }
+};
+
+const getUpgradeRequests = async (req, res) => {
+  try {
+    const requests = await planService.listUpgradeRequests();
+    return ApiResponse.success(res, requests, 'Upgrade requests retrieved.');
+  } catch (error) {
+    console.error('[AdminController] getUpgradeRequests error:', error);
+    return ApiResponse.error(res, 'Failed to fetch upgrade requests: ' + error.message, 500);
+  }
+};
+
+const resolveUpgradeRequest = async (req, res) => {
+  try {
+    const result = await planService.resolveUpgradeRequest(req.params.userId, req.body);
+    return ApiResponse.success(res, result, req.body?.approve ? 'Plan activated.' : 'Request dismissed.');
+  } catch (error) {
+    console.error('[AdminController] resolveUpgradeRequest error:', error);
+    return ApiResponse.error(res, error.message || 'Failed to update the request.', error.statusCode || 500);
+  }
+};
+
 module.exports = {
   getAdminStats,
   getProviderStatus,
@@ -520,4 +609,10 @@ module.exports = {
   updateReportStatus,
   getSystemConfig,
   updateSystemConfig,
+  getPartners,
+  updatePartnerStatus,
+  getPlans,
+  savePlan,
+  getUpgradeRequests,
+  resolveUpgradeRequest,
 };

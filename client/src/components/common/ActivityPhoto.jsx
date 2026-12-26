@@ -53,7 +53,7 @@ const ActivityPhoto = ({ activity, destination, tripId = '', activityKey = '', c
   if (!photo?.url) {
     return (
       <div
-        className={`flex flex-col items-center justify-center rounded-lg bg-[#EDF0F3] text-[#788493] dark:bg-slate-800 dark:text-slate-500 ${className}`}
+        className={`flex flex-col items-center justify-center rounded-lg bg-[#EDF0F3] text-[#9A9184] dark:bg-stone-800 dark:text-stone-500 ${className}`}
         aria-label="No verified photo available"
       >
         <ImageIcon className="h-5 w-5" aria-hidden="true" />
@@ -72,9 +72,9 @@ const ActivityPhoto = ({ activity, destination, tripId = '', activityKey = '', c
         decoding="async"
       />
       {(photo.sourceUrl || photo.attribution) && (
-        <p className="mt-1 max-w-36 truncate text-[9px] leading-3 text-slate-500 dark:text-slate-400">
+        <p className="mt-1 max-w-36 truncate text-[9px] leading-3 text-stone-500 dark:text-stone-400">
           {photo.sourceUrl ? (
-            <a href={photo.sourceUrl} target="_blank" rel="noreferrer" className="underline decoration-slate-400/50">
+            <a href={photo.sourceUrl} target="_blank" rel="noreferrer" className="underline decoration-stone-400/50">
               {photo.attribution || 'Verified photo source'}
             </a>
           ) : (

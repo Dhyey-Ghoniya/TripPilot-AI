@@ -221,8 +221,8 @@ const AdminAttractions = () => {
       {/* Header & Title */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Attraction Management</h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <h1 className="text-2xl font-bold text-stone-900 dark:text-white">Attraction Management</h1>
+          <p className="text-xs text-stone-500 dark:text-stone-400">
             Add, edit, deactivate, or feature tourist places and activities.
           </p>
         </div>
@@ -232,7 +232,7 @@ const AdminAttractions = () => {
       </div>
 
       {/* Filter & Controls Bar */}
-      <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+      <div className="bg-white dark:bg-stone-800 p-4 rounded-xl border border-stone-200 dark:border-stone-700 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
         <div className="sm:col-span-5">
           <Input
             placeholder="Search attractions..."
@@ -265,10 +265,10 @@ const AdminAttractions = () => {
       </div>
 
       {/* Data Table */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+      <div className="bg-white dark:bg-stone-800 rounded-xl border border-stone-200 dark:border-stone-700 overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 uppercase font-semibold border-b border-slate-200 dark:border-slate-700">
+            <thead className="bg-stone-50 dark:bg-stone-900/50 text-stone-500 dark:text-stone-400 uppercase font-semibold border-b border-stone-200 dark:border-stone-700">
               <tr>
                 <th className="p-3">Attraction</th>
                 <th className="p-3">Destination</th>
@@ -280,28 +280,28 @@ const AdminAttractions = () => {
                 <th className="p-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-700/60 text-slate-700 dark:text-slate-300">
+            <tbody className="divide-y divide-stone-100 dark:divide-stone-700/60 text-stone-700 dark:text-stone-300">
               {loading ? (
                 <tr>
-                  <td colSpan="8" className="p-8 text-center text-slate-400">Loading attractions...</td>
+                  <td colSpan="8" className="p-8 text-center text-stone-400">Loading attractions...</td>
                 </tr>
               ) : attractions.length === 0 ? (
                 <tr>
-                  <td colSpan="8" className="p-8 text-center text-slate-400">No attractions found.</td>
+                  <td colSpan="8" className="p-8 text-center text-stone-400">No attractions found.</td>
                 </tr>
               ) : (
                 attractions.map((attraction) => (
-                  <tr key={attraction._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-700/30">
+                  <tr key={attraction._id} className="hover:bg-stone-50/50 dark:hover:bg-stone-700/30">
                     <td className="p-3">
                       <div className="flex items-center gap-3">
                         <img
                           src={attraction.coverImage}
                           alt={attraction.name}
-                          className="w-10 h-10 rounded-lg object-cover bg-slate-100 dark:bg-slate-900"
+                          className="w-10 h-10 rounded-lg object-cover bg-stone-100 dark:bg-stone-900"
                         />
                         <div>
-                          <div className="font-bold text-slate-900 dark:text-white line-clamp-1">{attraction.name}</div>
-                          <div className="text-[11px] text-slate-400 line-clamp-1">{attraction.shortDescription}</div>
+                          <div className="font-bold text-stone-900 dark:text-white line-clamp-1">{attraction.name}</div>
+                          <div className="text-[11px] text-stone-400 line-clamp-1">{attraction.shortDescription}</div>
                         </div>
                       </div>
                     </td>
@@ -311,7 +311,7 @@ const AdminAttractions = () => {
                     </td>
 
                     <td className="p-3">
-                      <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-medium">
+                      <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-700 text-stone-600 dark:text-stone-300 font-medium">
                         {attraction.category}
                       </span>
                     </td>
@@ -329,8 +329,8 @@ const AdminAttractions = () => {
                         onClick={() => handleToggleStatus(attraction)}
                         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                           attraction.isActive
-                            ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300'
-                            : 'bg-slate-100 dark:bg-slate-700 text-slate-500'
+                            ? 'bg-olive-100 dark:bg-olive-900/40 text-olive-700 dark:text-olive-300'
+                            : 'bg-stone-100 dark:bg-stone-700 text-stone-500'
                         }`}
                       >
                         {attraction.isActive ? <CheckCircle className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
@@ -342,7 +342,7 @@ const AdminAttractions = () => {
                       <button
                         onClick={() => handleToggleFeatured(attraction)}
                         className={`p-1 rounded-full transition-colors ${
-                          attraction.isFeatured ? 'text-amber-500 bg-amber-50 dark:bg-amber-900/30' : 'text-slate-300 dark:text-slate-600'
+                          attraction.isFeatured ? 'text-amber-500 bg-amber-50 dark:bg-amber-900/30' : 'text-stone-300 dark:text-stone-600'
                         }`}
                       >
                         <Sparkles className="w-4 h-4 fill-current" />
@@ -352,7 +352,7 @@ const AdminAttractions = () => {
                     <td className="p-3 text-right space-x-1">
                       <button
                         onClick={() => window.open(`/explore/attractions/${attraction.slug}`, '_blank')}
-                        className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                        className="p-1.5 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200"
                         title="View"
                       >
                         <Eye className="w-4 h-4" />
@@ -384,7 +384,7 @@ const AdminAttractions = () => {
 
         {/* Pagination Controls */}
         {pagination.totalPages > 1 && (
-          <div className="p-4 border-t border-slate-100 dark:border-slate-700 flex justify-center">
+          <div className="p-4 border-t border-stone-100 dark:border-stone-700 flex justify-center">
             <Pagination
               currentPage={pagination.page}
               totalPages={pagination.totalPages}
@@ -404,7 +404,7 @@ const AdminAttractions = () => {
         <form onSubmit={handleFormSubmit} className="space-y-4 max-h-[75vh] overflow-y-auto pr-2 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Attraction Name *</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Attraction Name *</label>
               <Input
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -414,7 +414,7 @@ const AdminAttractions = () => {
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Destination *</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Destination *</label>
               <Select
                 value={formData.destination}
                 onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
@@ -426,7 +426,7 @@ const AdminAttractions = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Category *</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Category *</label>
               <Select
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
@@ -435,7 +435,7 @@ const AdminAttractions = () => {
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Attraction Type</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Attraction Type</label>
               <Select
                 value={formData.type}
                 onChange={(e) => setFormData({ ...formData, type: e.target.value })}
@@ -445,7 +445,7 @@ const AdminAttractions = () => {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Short Description *</label>
+            <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Short Description *</label>
             <Input
               value={formData.shortDescription}
               onChange={(e) => setFormData({ ...formData, shortDescription: e.target.value })}
@@ -455,9 +455,9 @@ const AdminAttractions = () => {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Detailed Description *</label>
+            <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Detailed Description *</label>
             <textarea
-              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary-500"
+              className="w-full rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-3 text-stone-900 dark:text-white focus:ring-2 focus:ring-primary-500"
               rows="4"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -468,7 +468,7 @@ const AdminAttractions = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Cover Image URL *</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Cover Image URL *</label>
               <Input
                 value={formData.coverImage}
                 onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
@@ -477,7 +477,7 @@ const AdminAttractions = () => {
               />
             </div>
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Gallery Images (comma separated)</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Gallery Images (comma separated)</label>
               <Input
                 value={formData.images}
                 onChange={(e) => setFormData({ ...formData, images: e.target.value })}
@@ -486,9 +486,9 @@ const AdminAttractions = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-stone-50 dark:bg-stone-900/50 p-3 rounded-xl">
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Ticket Amount (₹)</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Ticket Amount (₹)</label>
               <Input
                 type="number"
                 value={formData.ticketPriceAmount}
@@ -496,7 +496,7 @@ const AdminAttractions = () => {
               />
             </div>
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Min Visit (Minutes)</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Min Visit (Minutes)</label>
               <Input
                 type="number"
                 value={formData.minMinutes}
@@ -504,7 +504,7 @@ const AdminAttractions = () => {
               />
             </div>
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Max Visit (Minutes)</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Max Visit (Minutes)</label>
               <Input
                 type="number"
                 value={formData.maxMinutes}
@@ -515,7 +515,7 @@ const AdminAttractions = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Latitude (-90 to 90)</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Latitude (-90 to 90)</label>
               <Input
                 type="number"
                 step="any"
@@ -525,7 +525,7 @@ const AdminAttractions = () => {
               />
             </div>
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Longitude (-180 to 180)</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Longitude (-180 to 180)</label>
               <Input
                 type="number"
                 step="any"
@@ -538,7 +538,7 @@ const AdminAttractions = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Address</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Address</label>
               <Input
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
@@ -546,7 +546,7 @@ const AdminAttractions = () => {
               />
             </div>
             <div>
-              <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Area / Locality</label>
+              <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Area / Locality</label>
               <Input
                 value={formData.area}
                 onChange={(e) => setFormData({ ...formData, area: e.target.value })}
@@ -556,7 +556,7 @@ const AdminAttractions = () => {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Tags (comma separated)</label>
+            <label className="block font-semibold text-stone-700 dark:text-stone-300 mb-1">Tags (comma separated)</label>
             <Input
               value={formData.tags}
               onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
@@ -585,7 +585,7 @@ const AdminAttractions = () => {
             </label>
           </div>
 
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-700 flex justify-end gap-2">
+          <div className="pt-4 border-t border-stone-100 dark:border-stone-700 flex justify-end gap-2">
             <Button variant="outline" type="button" onClick={() => setIsFormOpen(false)}>
               Cancel
             </Button>
@@ -604,7 +604,7 @@ const AdminAttractions = () => {
         maxWidth="max-w-md"
       >
         <div className="space-y-4">
-          <p className="text-xs text-slate-600 dark:text-slate-300">
+          <p className="text-xs text-stone-600 dark:text-stone-300">
             Are you sure you want to delete <strong>{selectedAttraction?.name}</strong>? This action cannot be undone.
           </p>
           <div className="flex justify-end gap-2">

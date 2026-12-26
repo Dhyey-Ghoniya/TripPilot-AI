@@ -94,26 +94,26 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
   };
 
   return (
-    <Card className="p-5 space-y-4 border border-slate-200 dark:border-slate-800 flex flex-col h-full relative">
+    <Card className="p-5 space-y-4 border border-stone-200 dark:border-stone-800 flex flex-col h-full relative">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+      <div className="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-stone-800">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary-900 via-teal-700 to-secondary-500 text-white flex items-center justify-center shadow-sm">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary-900 via-secondary-700 to-secondary-500 text-white flex items-center justify-center shadow-sm">
             <Bot className="w-4.5 h-4.5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">TripPilot AI Travel Agent</h3>
-            <p className="text-[11px] text-slate-500">Conversational trip state controller</p>
+            <h3 className="text-sm font-bold text-stone-900 dark:text-white">TripPilot AI Travel Agent</h3>
+            <p className="text-[11px] text-stone-500">Conversational trip state controller</p>
           </div>
         </div>
-        <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+        <span className="text-[10px] font-bold text-olive-500 bg-olive-500/10 px-2 py-0.5 rounded-md border border-olive-500/20">
           Active Trip Memory
         </span>
       </div>
 
       {/* Preset Command Shortcuts */}
       <div className="space-y-1.5">
-        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+        <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block">
           Agent Command Presets:
         </span>
         <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto pr-1">
@@ -121,7 +121,7 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
             <button
               key={idx}
               onClick={() => handleSubmit(cmd)}
-              className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-secondary-50 dark:hover:bg-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-300 transition border border-slate-200/60 dark:border-slate-700"
+              className="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-secondary-50 dark:hover:bg-stone-700 text-[11px] font-semibold text-stone-700 dark:text-stone-300 transition border border-stone-200/60 dark:border-stone-700"
             >
               {cmd}
             </button>
@@ -144,7 +144,7 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
               <div
                 className={`p-3.5 rounded-2xl max-w-[90%] leading-relaxed ${isUser
                     ? 'bg-secondary-600 text-white rounded-tr-none shadow-sm'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-tl-none border border-slate-200/50 dark:border-slate-700/50 shadow-sm'
+                    : 'bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 rounded-tl-none border border-stone-200/50 dark:border-stone-700/50 shadow-sm'
                   }`}
               >
                 <div className="whitespace-pre-wrap">{msg.text}</div>
@@ -156,19 +156,19 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
                 {/* 2. HOTEL CARDS */}
                 {sData?.hotels?.length > 0 && (
                   <div className="mt-3 space-y-2 w-full">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Neighborhood Hotel Fit Score</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-stone-500">Neighborhood Hotel Fit Score</p>
                     {sData.hotels.slice(0, 3).map((hotel, idx) => (
-                      <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 rounded-xl flex flex-col gap-2 shadow-sm">
+                      <div key={idx} className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 p-3 rounded-xl flex flex-col gap-2 shadow-sm">
                         <div className="flex justify-between items-start gap-2">
                           <div>
-                            <span className="font-bold text-[12px] text-slate-900 dark:text-white flex items-center gap-1.5">
+                            <span className="font-bold text-[12px] text-stone-900 dark:text-white flex items-center gap-1.5">
                               <Building2 className="w-3.5 h-3.5 text-secondary-500" />
                               {hotel.name}
                             </span>
-                            <span className="text-[10px] text-slate-500">{hotel.neighborhood || hotel.address || 'India Directory'}</span>
+                            <span className="text-[10px] text-stone-500">{hotel.neighborhood || hotel.address || 'India Directory'}</span>
                           </div>
                           <div className="flex flex-col items-end">
-                            <span className="font-black text-emerald-600 dark:text-emerald-400 text-xs">
+                            <span className="font-black text-olive-600 dark:text-olive-400 text-xs">
                               {hotel.pricePerNight?.amount
                                 ? `~₹${Number(hotel.pricePerNight.amount).toLocaleString('en-IN')}/night`
                                 : hotel.pricePerNight > 0
@@ -180,7 +180,7 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
                             )}
                           </div>
                         </div>
-                        <div className="flex justify-between items-center text-[10px] text-slate-500 pt-1 border-t border-slate-100 dark:border-slate-800">
+                        <div className="flex justify-between items-center text-[10px] text-stone-500 pt-1 border-t border-stone-100 dark:border-stone-800">
                           <span>{hotel.rating ? `Rating ${hotel.rating}/5` : hotel.providerName || 'Directory listing'}</span>
                           {hotel.bookingUrl ? (
                             <a
@@ -209,11 +209,11 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
                 {/* 3. RESTAURANT CARDS */}
                 {sData?.restaurants?.length > 0 && (
                   <div className="mt-3 space-y-2 w-full">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1">
                       <Utensils className="w-3 h-3 text-amber-500" /> Nearby Indian Restaurants
                     </p>
                     {sData.restaurants.slice(0, 5).map((rest, idx) => (
-                      <div key={rest.restaurantId || idx} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2.5 rounded-xl flex items-center justify-between gap-2.5 shadow-sm">
+                      <div key={rest.restaurantId || idx} className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 p-2.5 rounded-xl flex items-center justify-between gap-2.5 shadow-sm">
                         <div className="flex items-center gap-2.5 min-w-0">
                           {rest.imageUrl && (
                             <img
@@ -223,13 +223,13 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
                             />
                           )}
                           <div className="min-w-0">
-                            <span className="font-bold text-[11px] text-slate-900 dark:text-white flex items-center gap-1 truncate">
+                            <span className="font-bold text-[11px] text-stone-900 dark:text-white flex items-center gap-1 truncate">
                               {rest.name}
                             </span>
-                            <p className="text-[10px] text-slate-500 truncate">
+                            <p className="text-[10px] text-stone-500 truncate">
                               {rest.cuisine}{rest.vegetarianFriendly ? ' · Vegetarian' : ''}{rest.distanceKm !== null && rest.distanceKm !== undefined ? ` · ${rest.distanceKm} km` : ''}
                             </p>
-                            {rest.priceRange && <p className="text-[9px] text-slate-400 truncate">{rest.priceRange}</p>}
+                            {rest.priceRange && <p className="text-[9px] text-stone-400 truncate">{rest.priceRange}</p>}
                           </div>
                         </div>
                         <div className="flex flex-col items-end shrink-0">
@@ -239,7 +239,7 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
                             </span>
                           )}
                           {rest.mapUrl && (
-                            <a href={rest.mapUrl} target="_blank" rel="noreferrer" className="text-[10px] font-semibold text-[#16A6A1] hover:underline">
+                            <a href={rest.mapUrl} target="_blank" rel="noreferrer" className="text-[10px] font-semibold text-[#C96B45] hover:underline">
                               Map
                             </a>
                           )}
@@ -255,7 +255,7 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
                     <div className="flex items-center gap-1.5 font-bold text-amber-700 dark:text-amber-400 text-xs">
                       <Car className="w-4 h-4" /> Road Trip Telemetry
                     </div>
-                    <div className="grid grid-cols-2 gap-2 text-[10px] text-slate-700 dark:text-slate-300">
+                    <div className="grid grid-cols-2 gap-2 text-[10px] text-stone-700 dark:text-stone-300">
                       <div>Total Distance: <b>{sData.totalDistanceKm} km</b></div>
                       <div>Total Driving: <b>~{sData.totalDrivingHours} hrs</b></div>
                       <div>Fuel Estimate: <b>₹{sData.fuelEstimateCost}</b></div>
@@ -266,19 +266,19 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
 
                 {/* 5. BOOKING CHECKLIST */}
                 {sData?.bookingChecklist?.length > 0 && (
-                  <div className="mt-3 space-y-1.5 w-full bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
+                  <div className="mt-3 space-y-1.5 w-full bg-white dark:bg-stone-900 p-3 rounded-xl border border-stone-200 dark:border-stone-700">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1">
                       <FileText className="w-3 h-3 text-secondary-500" /> Booking Requirements Checklist
                     </p>
                     {sData.bookingChecklist.map((item, idx) => (
-                      <div key={idx} className="flex items-center justify-between text-[11px] py-1 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                      <div key={idx} className="flex items-center justify-between text-[11px] py-1 border-b border-stone-100 dark:border-stone-800 last:border-0">
                         <span className="flex items-center gap-2">
-                          <span className={item.status === 'booked' ? 'text-emerald-500 font-bold' : 'text-amber-500'}>
+                          <span className={item.status === 'booked' ? 'text-olive-500 font-bold' : 'text-amber-500'}>
                             {item.status === 'booked' ? '✓' : '○'}
                           </span>
                           <span>{item.item}</span>
                         </span>
-                        <span className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${item.status === 'booked' ? 'bg-emerald-500/10 text-emerald-600' : 'bg-amber-500/10 text-amber-600'}`}>
+                        <span className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${item.status === 'booked' ? 'bg-olive-500/10 text-olive-600' : 'bg-amber-500/10 text-amber-600'}`}>
                           {item.status}
                         </span>
                       </div>
@@ -288,9 +288,9 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
 
                 {/* 6. TRAVEL REQUIREMENTS */}
                 {sData?.travelRequirements && (
-                  <div className="mt-3 space-y-2 w-full bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[10px] text-slate-700 dark:text-slate-300">
-                    <p className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5 text-teal-600" /> Entry & Requirement Summary
+                  <div className="mt-3 space-y-2 w-full bg-white dark:bg-stone-900 p-3 rounded-xl border border-stone-200 dark:border-stone-700 text-[10px] text-stone-700 dark:text-stone-300">
+                    <p className="font-bold text-xs text-stone-900 dark:text-white flex items-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5 text-secondary-600" /> Entry & Requirement Summary
                     </p>
                     <p><b>Visa:</b> {sData.travelRequirements.visa}</p>
                     <p><b>Passport:</b> {sData.travelRequirements.passportValidity}</p>
@@ -301,16 +301,16 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
 
                 {/* 7. PACKING LIST */}
                 {sData?.packingList?.length > 0 && (
-                  <div className="mt-3 space-y-2 w-full bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-[10px]">
-                    <p className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <Package className="w-3.5 h-3.5 text-teal-600" /> Trip Packing Blueprint
+                  <div className="mt-3 space-y-2 w-full bg-white dark:bg-stone-900 p-3 rounded-xl border border-stone-200 dark:border-stone-700 text-[10px]">
+                    <p className="font-bold text-xs text-stone-900 dark:text-white flex items-center gap-1.5">
+                      <Package className="w-3.5 h-3.5 text-secondary-600" /> Trip Packing Blueprint
                     </p>
                     {sData.packingList.map((cat, idx) => (
                       <div key={idx} className="space-y-1">
                         <span className="font-bold text-secondary-600 dark:text-secondary-400 block">{cat.category}</span>
                         <div className="flex flex-wrap gap-1">
                           {cat.items.map((item, i) => (
-                            <span key={i} className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                            <span key={i} className="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
                               {item.packed ? '✓' : '○'} {item.name}
                             </span>
                           ))}
@@ -326,7 +326,7 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
           );
         })}
         {isExecuting && (
-          <div className="flex items-center gap-2 text-xs text-slate-500">
+          <div className="flex items-center gap-2 text-xs text-stone-500">
             <RefreshCw className="w-3.5 h-3.5 animate-spin text-secondary-500" />
             <span>Updating persistent trip state...</span>
           </div>
@@ -339,14 +339,14 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
           e.preventDefault();
           handleSubmit();
         }}
-        className="pt-2 border-t border-slate-100 dark:border-slate-800 flex gap-2"
+        className="pt-2 border-t border-stone-100 dark:border-stone-800 flex gap-2"
       >
         <input
           type="text"
           value={promptInput}
           onChange={(e) => setPromptInput(e.target.value)}
           placeholder="Ask TripPilot anything... e.g. 'Make it cheaper' or 'Add Kyoto'..."
-          className="flex-1 px-3.5 py-2.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary-500"
+          className="flex-1 px-3.5 py-2.5 text-xs rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary-500"
         />
         <Button
           type="submit"
@@ -361,31 +361,31 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
 
       {/* Provider Handoff Modal */}
       {handoffModalItem && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-stone-900 rounded-3xl p-6 max-w-md w-full border border-stone-200 dark:border-stone-800 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-stone-100 dark:border-stone-800">
               <span className="text-xs font-bold uppercase text-secondary-600 flex items-center gap-1">
                 <ExternalLink className="w-4 h-4" /> Live Provider Handoff
               </span>
-              <button onClick={() => setHandoffModalItem(null)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setHandoffModalItem(null)} className="text-stone-400 hover:text-stone-600">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">{handoffModalItem.title}</h3>
-              <p className="text-xs text-slate-500">Live price check via provider integration</p>
+              <h3 className="text-lg font-bold text-stone-900 dark:text-white">{handoffModalItem.title}</h3>
+              <p className="text-xs text-stone-500">Live price check via provider integration</p>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 text-xs space-y-2">
+            <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800 text-xs space-y-2">
               <div className="flex justify-between">
-                <span className="text-slate-500">Provider Partner:</span>
-                <span className="font-bold text-slate-900 dark:text-white">{handoffModalItem.provider}</span>
+                <span className="text-stone-500">Provider Partner:</span>
+                <span className="font-bold text-stone-900 dark:text-white">{handoffModalItem.provider}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Estimated Price:</span>
-                <span className="font-bold text-emerald-600">{handoffModalItem.price}</span>
+                <span className="text-stone-500">Estimated Price:</span>
+                <span className="font-bold text-olive-600">{handoffModalItem.price}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Context Status:</span>
+                <span className="text-stone-500">Context Status:</span>
                 <span className="font-bold text-blue-600">Trip Context Preserved ✓</span>
               </div>
             </div>
@@ -402,7 +402,7 @@ const AiTripAssistant = ({ tripId, destination, onExecuteCommand }) => {
               </a>
               <button
                 onClick={() => setHandoffModalItem(null)}
-                className="w-full py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-700"
+                className="w-full py-2 rounded-xl text-xs font-semibold text-stone-500 hover:text-stone-700"
               >
                 Return to Trip Workspace
               </button>

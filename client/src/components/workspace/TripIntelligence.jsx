@@ -98,15 +98,15 @@ const TripIntelligence = ({ trip, itinerary, telemetry }) => {
   });
 
   return (
-    <Card className="p-6 space-y-4 border border-slate-200 dark:border-slate-800">
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+    <Card className="p-6 space-y-4 border border-stone-200 dark:border-stone-800">
+      <div className="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-stone-800">
         <div className="flex items-center gap-2">
           <div className="p-2 rounded-xl bg-secondary-500/10 text-secondary-600 dark:text-secondary-400">
             <Zap className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">Trip & Map Intelligence Engine</h3>
-            <p className="text-xs text-slate-500">Live telemetry distance, travel time & routing efficiency</p>
+            <h3 className="text-base font-bold text-stone-900 dark:text-white">Trip & Map Intelligence Engine</h3>
+            <p className="text-xs text-stone-500">Live telemetry distance, travel time & routing efficiency</p>
           </div>
         </div>
         <Badge variant={warnings.length > 0 ? 'amber' : hasRouteEstimate ? 'secondary' : 'neutral'} size="sm">
@@ -116,16 +116,16 @@ const TripIntelligence = ({ trip, itinerary, telemetry }) => {
 
       {/* Summary KPI Badges */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-          <span className="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">Daily Distance</span>
-          <span className="text-base font-black text-slate-900 dark:text-white">{dailyDist === null ? 'Unavailable' : `${dailyDist} km`}</span>
+        <div className="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700/80">
+          <span className="text-[10px] text-stone-400 block font-bold uppercase tracking-wider">Daily Distance</span>
+          <span className="text-base font-black text-stone-900 dark:text-white">{dailyDist === null ? 'Unavailable' : `${dailyDist} km`}</span>
         </div>
-        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
-          <span className="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">Daily Travel Time</span>
-          <span className="text-base font-black text-slate-900 dark:text-white">{dailyTravelTime || 'Unavailable'}</span>
+        <div className="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700/80">
+          <span className="text-[10px] text-stone-400 block font-bold uppercase tracking-wider">Daily Travel Time</span>
+          <span className="text-base font-black text-stone-900 dark:text-white">{dailyTravelTime || 'Unavailable'}</span>
         </div>
-        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 col-span-2 sm:col-span-1">
-          <span className="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">Transit Mode</span>
+        <div className="p-3 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-700/80 col-span-2 sm:col-span-1">
+          <span className="text-[10px] text-stone-400 block font-bold uppercase tracking-wider">Transit Mode</span>
           <span className="text-base font-black text-secondary-600 dark:text-secondary-400">{transportMode}</span>
         </div>
       </div>
@@ -136,7 +136,7 @@ const TripIntelligence = ({ trip, itinerary, telemetry }) => {
           const Icon = item.icon;
           const borderClass =
             item.color === 'emerald'
-              ? 'border-emerald-500/20 bg-emerald-500/5'
+              ? 'border-olive-500/20 bg-olive-500/5'
               : item.color === 'amber'
               ? 'border-amber-500/20 bg-amber-500/5'
               : item.color === 'sky'
@@ -147,7 +147,7 @@ const TripIntelligence = ({ trip, itinerary, telemetry }) => {
 
           const iconColor =
             item.color === 'emerald'
-              ? 'text-emerald-500'
+              ? 'text-olive-500'
               : item.color === 'amber'
               ? 'text-amber-500'
               : item.color === 'sky'
@@ -165,8 +165,8 @@ const TripIntelligence = ({ trip, itinerary, telemetry }) => {
                 <Icon className="w-4 h-4" />
               </div>
               <div className="space-y-0.5 text-xs">
-                <h4 className="font-bold text-slate-800 dark:text-slate-200">{item.title}</h4>
-                <p className="text-slate-600 dark:text-slate-400 leading-normal">{item.description}</p>
+                <h4 className="font-bold text-stone-800 dark:text-stone-200">{item.title}</h4>
+                <p className="text-stone-600 dark:text-stone-400 leading-normal">{item.description}</p>
               </div>
             </div>
           );

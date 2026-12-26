@@ -98,6 +98,13 @@ class TripController {
     } catch (error) { next(error); }
   }
 
+  async getInvitePreview(req, res, next) {
+    try {
+      const preview = await tripService.getInvitePreview(req.params.inviteCode);
+      return ApiResponse.success(res, preview, 'Trip invite preview loaded');
+    } catch (error) { next(error); }
+  }
+
   async joinTrip(req, res, next) {
     try {
       const result = await tripService.joinTripByInvite(req.params.inviteCode, req.user._id);
@@ -109,6 +116,27 @@ class TripController {
     try {
       const collaborators = await tripService.getCollaborators(req.params.id, req.user._id);
       return ApiResponse.success(res, { collaborators }, 'Collaborators retrieved');
+    } catch (error) { next(error); }
+  }
+
+  async saveGroupPreference(req, res, next) {
+    try {
+      const result = await tripService.saveGroupPreference(req.params.id, req.user._id, req.body);
+      return ApiResponse.success(res, result, 'Your group preferences are saved');
+    } catch (error) { next(error); }
+  }
+
+  async updateTripPrep(req, res, next) {
+    try {
+      const result = await tripService.updateTripPrep(req.params.id, req.user._id, req.body);
+      return ApiResponse.success(res, result, 'Trip preparation list updated');
+    } catch (error) { next(error); }
+  }
+
+  async toggleGroupVote(req, res, next) {
+    try {
+      const result = await tripService.toggleGroupVote(req.params.id, req.user._id, req.body);
+      return ApiResponse.success(res, result, 'Vote updated');
     } catch (error) { next(error); }
   }
 

@@ -29,7 +29,7 @@ export const Reveal = ({ children, delay = 0, y = 18, duration = 0.5, className 
 /**
  * Word-by-word masked headline reveal for hero titles.
  */
-export const TextReveal = ({ text, className = '', highlightWord = '', highlightClass = 'text-teal-400', delay = 0 }) => {
+export const TextReveal = ({ text, className = '', highlightWord = '', highlightClass = 'text-secondary-400', delay = 0 }) => {
   const reduced = useReducedMotion();
   const words = text.split(' ');
 

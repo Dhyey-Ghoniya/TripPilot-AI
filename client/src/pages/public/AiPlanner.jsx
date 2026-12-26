@@ -170,24 +170,24 @@ const AiPlanner = () => {
   };
 
   return (
-    <div className="page-shell space-y-8 pb-16 pt-8">
+    <div className="page-shell space-y-8 pb-16 pt-8 animate-fadeUp">
       {/* Header Banner */}
       <div className="space-y-3">
         <p className="section-kicker">
           <Sparkles className="w-3.5 h-3.5" />
           Chat planner
         </p>
-        <h1 className="font-display text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#24231F] dark:text-[#F3EEE3] tracking-tight">
           Plan a trip in plain language
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+        <p className="text-sm sm:text-base text-[#6B6257] dark:text-[#C4BCAF] max-w-2xl leading-relaxed">
           Send destination, days, travelers, and budget. The planner extracts those details and builds a day-by-day itinerary you can open in the workspace.
         </p>
       </div>
 
       {/* Quick Prompt Presets */}
       <div className="space-y-2">
-        <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+        <span className="text-xs font-bold text-[#6B6257] dark:text-[#9A9184] uppercase tracking-wider block">
           Try Quick Prompt Presets:
         </span>
         <div className="flex flex-wrap gap-2">
@@ -195,10 +195,10 @@ const AiPlanner = () => {
             <button
               key={idx}
               onClick={() => handleSendMessage(preset)}
-              className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-secondary-50 dark:hover:bg-slate-700/80 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-[#EFE8DA] dark:bg-[#2E2B25] hover:bg-[#F6E7DD] dark:hover:bg-[#2E2B25] text-xs font-semibold text-[#24231F] dark:text-[#C4BCAF] border border-[#DED3C2] dark:border-[#3A362F] transition flex items-center gap-1.5"
             >
               <span>{preset}</span>
-              <ArrowRight className="w-3 h-3 text-secondary-500" />
+              <ArrowRight className="w-3 h-3 text-[#B85C3B] dark:text-[#E8A87C]" />
             </button>
           ))}
         </div>
@@ -208,21 +208,21 @@ const AiPlanner = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Conversational Copilot Chat (7 cols) */}
         <div className="lg:col-span-7 space-y-4 flex flex-col h-[650px]">
-          <Card className="flex-1 flex flex-col p-6 space-y-4 overflow-hidden border border-slate-200 dark:border-slate-800">
+          <Card className="flex-1 flex flex-col p-6 space-y-4 overflow-hidden border border-[#DED3C2] dark:border-[#443F37]">
             {/* Chat Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-[#DED3C2] dark:border-[#3A362F]">
               <div className="flex items-center gap-2.5">
                 <BrandLogo size="sm" to={null} />
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">TripPilot Agent</h3>
-                  <p className="text-[11px] text-emerald-500 font-semibold flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <h3 className="text-sm font-bold text-[#24231F] dark:text-[#F3EEE3]">TripPilot Agent</h3>
+                  <p className="text-[11px] text-olive-500 font-semibold flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-lg bg-olive-500 animate-pulse" />
                     Active Copilot Engine
                   </p>
                 </div>
               </div>
               {planningStage > 0 && planningStage < 4 && (
-                <div className="flex items-center gap-2 text-xs text-secondary-600 dark:text-secondary-400 font-bold bg-secondary-500/10 px-3 py-1 rounded-md">
+                <div className="flex items-center gap-2 text-xs text-[#B85C3B] dark:text-[#E8A87C] font-bold bg-[#B85C3B]/10 px-3 py-1 rounded-md">
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                   <span>Synthesizing...</span>
                 </div>
@@ -241,7 +241,7 @@ const AiPlanner = () => {
                     <div
                       className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 text-xs font-bold ${
                         isUser
-                          ? 'bg-secondary-600 text-white'
+                          ? 'bg-[#B85C3B] text-white'
                           : 'bg-primary-900 text-white'
                       }`}
                     >
@@ -250,20 +250,20 @@ const AiPlanner = () => {
                     <div
                       className={`max-w-[82%] p-4 rounded-2xl text-xs sm:text-sm leading-relaxed ${
                         isUser
-                          ? 'bg-secondary-600 text-white rounded-tr-none'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-tl-none border border-slate-200/50 dark:border-slate-700/50'
+                          ? 'bg-[#B85C3B] text-white rounded-tr-none'
+                          : 'bg-[#EFE8DA] dark:bg-[#2E2B25] text-[#24231F] dark:text-[#F3EEE3] rounded-tl-none border border-[#DED3C2] dark:border-[#3A362F]/50 dark:border-white/15/50'
                       }`}
                     >
                       <p className="whitespace-pre-line">{msg.content}</p>
 
                       {/* Attached Metadata Preview Badge */}
                       {msg.metadata?.destinationContext && (
-                        <div className="mt-3 p-3 rounded-xl bg-slate-900 text-white space-y-1 text-xs">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-secondary-400 block">
+                        <div className="mt-3 p-3 rounded-xl bg-[#24231F] text-white space-y-1 text-xs">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#B85C3B] dark:text-[#E8A87C] block">
                             Resolved Context
                           </span>
                           <p className="font-bold">{msg.metadata.destinationContext.name}, {msg.metadata.destinationContext.country}</p>
-                          <p className="text-[11px] text-slate-300 line-clamp-2">
+                          <p className="text-[11px] text-stone-300 line-clamp-2">
                             {msg.metadata.destinationContext.description}
                           </p>
                         </div>
@@ -278,8 +278,8 @@ const AiPlanner = () => {
                   <div className="w-7 h-7 rounded-xl bg-primary-900 text-white flex items-center justify-center shrink-0">
                     <Bot className="w-4 h-4" />
                   </div>
-                  <div className="p-3.5 rounded-2xl rounded-tl-none bg-slate-100 dark:bg-slate-800 text-xs text-slate-500 flex items-center gap-2">
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-secondary-500" />
+                  <div className="p-3.5 rounded-2xl rounded-tl-none bg-[#EFE8DA] dark:bg-[#2E2B25] text-xs text-[#6B6257] dark:text-[#9A9184] flex items-center gap-2">
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#B85C3B] dark:text-[#E8A87C]" />
                     <span>Processing parameters and resolving destination context...</span>
                   </div>
                 </div>
@@ -292,14 +292,14 @@ const AiPlanner = () => {
                 e.preventDefault();
                 handleSendMessage();
               }}
-              className="pt-3 border-t border-slate-100 dark:border-slate-800 flex gap-2"
+              className="pt-3 border-t border-[#DED3C2] dark:border-[#3A362F] flex gap-2"
             >
               <input
                 type="text"
                 value={inputPrompt}
                 onChange={(e) => setInputPrompt(e.target.value)}
                 placeholder="Ask TripPilot India (e.g. 'Plan a 7-day trip from Ahmedabad to Goa under ₹40,000')..."
-                className="flex-1 px-4 py-3 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary-500"
+                className="flex-1 px-4 py-3 text-xs sm:text-sm rounded-xl bg-[#F6F1E8] dark:bg-[#25231E] border border-[#DED3C2] dark:border-[#3A362F] text-[#24231F] dark:text-[#F3EEE3] focus:outline-none focus:ring-2 focus:ring-secondary-500"
               />
               <Button
                 type="submit"
@@ -318,40 +318,40 @@ const AiPlanner = () => {
         <div className="lg:col-span-5 space-y-6">
           {/* Planning Pipeline Progress */}
           <Card className="p-6 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-              <Zap className="w-4 h-4 text-secondary-500" />
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6257] dark:text-[#9A9184] flex items-center gap-2">
+              <Zap className="w-4 h-4 text-[#B85C3B] dark:text-[#E8A87C]" />
               AI Planning Telemetry
             </h3>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="text-slate-700 dark:text-slate-300">1. Parse Prompt</span>
+                <span className="text-[#24231F] dark:text-[#C4BCAF]">1. Parse Prompt</span>
                 {planningStage >= 1 ? (
-                  <span className="text-emerald-500 flex items-center gap-1">
+                  <span className="text-olive-500 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Parsed
                   </span>
                 ) : (
-                  <span className="text-slate-400">Pending</span>
+                  <span className="text-[#8A8173] dark:text-[#9A9184]">Pending</span>
                 )}
               </div>
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="text-slate-700 dark:text-slate-300">2. Destination Resolver</span>
+                <span className="text-[#24231F] dark:text-[#C4BCAF]">2. Destination Resolver</span>
                 {planningStage >= 2 ? (
-                  <span className="text-emerald-500 flex items-center gap-1">
+                  <span className="text-olive-500 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Resolved
                   </span>
                 ) : (
-                  <span className="text-slate-400">Pending</span>
+                  <span className="text-[#8A8173] dark:text-[#9A9184]">Pending</span>
                 )}
               </div>
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="text-slate-700 dark:text-slate-300">3. Synthesize Itinerary</span>
+                <span className="text-[#24231F] dark:text-[#C4BCAF]">3. Synthesize Itinerary</span>
                 {planningStage >= 3 ? (
-                  <span className="text-emerald-500 flex items-center gap-1">
+                  <span className="text-olive-500 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Synthesized
                   </span>
                 ) : (
-                  <span className="text-slate-400">Pending</span>
+                  <span className="text-[#8A8173] dark:text-[#9A9184]">Pending</span>
                 )}
               </div>
             </div>
@@ -360,8 +360,8 @@ const AiPlanner = () => {
           {/* Extracted Parameters Card */}
           {extractedParams && Object.keys(extractedParams).length > 0 && (
             <Card className="p-6 space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-secondary-500" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6257] dark:text-[#9A9184] flex items-center gap-2">
+                <Layers className="w-4 h-4 text-[#B85C3B] dark:text-[#E8A87C]" />
                 Extracted Parameters
               </h3>
               <div className="flex flex-wrap gap-2 text-xs">
@@ -397,9 +397,9 @@ const AiPlanner = () => {
 
           {/* Generated Trip Blueprint Preview */}
           {generatedTrip ? (
-            <Card className="p-6 bg-slate-900 text-white border border-slate-800 space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+            <Card className="p-6 bg-[#24231F] text-white border border-[#3A362F] space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-[#3A362F]">
+                <span className="text-xs font-bold uppercase tracking-wider text-olive-400 flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
                   Trip Blueprint Synthesized
                 </span>
@@ -410,7 +410,7 @@ const AiPlanner = () => {
 
               <div className="space-y-1">
                 <h3 className="text-xl font-black">{generatedTrip.title}</h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#8A8173] dark:text-[#9A9184]">
                   Origin: {generatedTrip.origin?.name || 'Ahmedabad'} · Duration:{' '}
                   {generatedTrip.dates?.durationDays} Days
                 </p>
@@ -419,7 +419,7 @@ const AiPlanner = () => {
               {/* Itinerary Days Breakdown with Authentic Activity Photos */}
               {generatedItinerary && (
                 <div className="space-y-3 pt-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block">
+                  <span className="text-xs font-bold uppercase tracking-wider text-stone-300 block">
                     Day-by-Day Itinerary Blueprint:
                   </span>
                   <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
@@ -435,7 +435,7 @@ const AiPlanner = () => {
                       return (
                         <div
                           key={day.dayNumber}
-                          className="rounded-2xl bg-slate-800/80 border border-slate-700/80 overflow-hidden shadow-lg space-y-0 flex flex-col sm:flex-row"
+                          className="rounded-2xl bg-[#2E2B25] border border-[#3A362F] overflow-hidden shadow-lg space-y-0 flex flex-col sm:flex-row"
                         >
                           <ActivityPhoto
                             activity={firstAct}
@@ -446,24 +446,24 @@ const AiPlanner = () => {
                           />
                           <div className="p-3.5 flex-1 space-y-2">
                             <div className="flex items-center justify-between text-xs">
-                              <span className="font-bold text-secondary-400">
+                              <span className="font-bold text-[#B85C3B] dark:text-[#E8A87C]">
                                 Day {day.dayNumber}: {cleanTheme}
                               </span>
-                              <span className="text-[11px] text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/50">
+                              <span className="text-[11px] text-olive-400 font-bold bg-olive-950/60 px-2 py-0.5 rounded-md border border-olive-800/50">
                                 ₹{day.estimatedDayCost?.toLocaleString() || '1,500'}
                               </span>
                             </div>
 
-                            <p className="text-[11px] text-slate-200 font-medium leading-relaxed">
+                            <p className="text-[11px] text-stone-200 font-medium leading-relaxed">
                               {cleanActivity}
                             </p>
 
                             <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
-                              <span className="px-2 py-0.5 rounded-full bg-slate-700/80 text-slate-300 font-semibold flex items-center gap-1">
+                              <span className="px-2 py-0.5 rounded-lg bg-[#2E2B25] text-[#C4BCAF] font-semibold flex items-center gap-1">
                                 {cleanLocation}
                               </span>
                               {firstAct.transportModeToNext && (
-                                <span className="px-2 py-0.5 rounded-full bg-secondary-900/60 text-secondary-300 font-semibold border border-secondary-700/50">
+                                <span className="px-2 py-0.5 rounded-lg bg-[#B85C3B]/25 text-[#E8A87C] font-semibold border border-[#E8A87C]/25">
                                   {firstAct.transportModeToNext}
                                 </span>
                               )}
@@ -481,18 +481,18 @@ const AiPlanner = () => {
                 size="lg"
                 icon={Eye}
                 onClick={handleSaveOrViewTrip}
-                className="w-full bg-gradient-to-r from-secondary-600 to-amber-600 hover:from-secondary-500 hover:to-amber-500 text-white font-black text-sm shadow-xl"
+                className="w-full bg-[#D47A45] hover:bg-[#B85C3B] text-white font-bold text-sm"
               >
-                {isAuthenticated ? 'Open Full Trip Workspace ➔' : 'Sign In to Save Blueprint ➔'}
+                {isAuthenticated ? 'Open Full Trip Workspace ' : 'Sign In to Save Blueprint '}
               </Button>
             </Card>
           ) : (
-            <Card className="p-8 text-center space-y-3 bg-slate-50 dark:bg-slate-900 border-dashed border-2 border-slate-200 dark:border-slate-800">
-              <Compass className="w-8 h-8 text-slate-400 mx-auto" />
-              <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300">
+            <Card className="p-8 text-center space-y-3 bg-[#F6F1E8] dark:bg-[#1F1D19] border-dashed border-2 border-[#DED3C2] dark:border-[#443F37]">
+              <Compass className="w-8 h-8 text-[#8A8173] dark:text-[#9A9184] mx-auto" />
+              <h4 className="text-sm font-bold text-[#24231F] dark:text-[#C4BCAF]">
                 No Trip Blueprint Generated Yet
               </h4>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#6B6257] dark:text-[#9A9184]">
                 Type a travel query or click a quick prompt preset above to start synthesizing!
               </p>
             </Card>

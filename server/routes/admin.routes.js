@@ -30,6 +30,16 @@ router.delete('/collections/:id', adminController.deleteTravelCollection);
 router.get('/reports', adminController.getReports);
 router.patch('/reports/:id', adminController.updateReportStatus);
 
+// 4b. Partner Verification
+router.get('/partners', adminController.getPartners);
+router.patch('/partners/:partnerId/status', adminController.updatePartnerStatus);
+
+// 4c. Plans and Upgrade Requests
+router.get('/plans', adminController.getPlans);
+router.put('/plans/:code', adminController.savePlan);
+router.get('/upgrade-requests', adminController.getUpgradeRequests);
+router.patch('/upgrade-requests/:userId', adminController.resolveUpgradeRequest);
+
 // 5. System Configuration
 router.get('/config', adminController.getSystemConfig);
 router.put('/config', adminController.updateSystemConfig);

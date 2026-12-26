@@ -163,11 +163,11 @@ const Profile = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-12">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-5">
+      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-[#DED3C2] dark:border-[#3A362F] pb-5">
         <div>
-          <span className="text-xs font-semibold text-[#226867] dark:text-[#90D2D0] uppercase tracking-wider">Account &amp; Preferences</span>
-          <h1 className="font-display text-3xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Traveler Profile</h1>
-          <p className="text-[#57534E] dark:text-[#C4C6CC] text-sm">
+          <span className="text-xs font-semibold text-[#B85C3B] dark:text-[#E8A87C] uppercase tracking-wider">Account &amp; Preferences</span>
+          <h1 className="font-display text-3xl font-semibold text-[#24231F] dark:text-[#F3EEE3]">Traveler Profile</h1>
+          <p className="text-[#6B6257] dark:text-[#C4BCAF] text-sm">
             Manage your personal details and AI travel agent context for India routes
           </p>
         </div>
@@ -197,22 +197,22 @@ const Profile = () => {
             src={user?.avatar || user?.profileImage || '/images/stitch/avatar_traveler.jpg'}
             name={displayName}
             size="xl"
-            className="ring-2 ring-[#DFD9D0] dark:ring-[#2C3A50]"
+            className="ring-2 ring-[#DED3C2] dark:ring-[#3A362F]"
           />
           <div className="space-y-2 text-center sm:text-left flex-1">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-              <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">{displayName}</h2>
+              <h2 className="font-headline text-2xl font-semibold text-[#24231F] dark:text-[#F3EEE3]">{displayName}</h2>
               <Badge variant={user?.role === 'ADMIN' ? 'accent' : 'secondary'} size="md">
                 {user?.role || 'USER'}
               </Badge>
             </div>
-            <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] flex items-center justify-center sm:justify-start gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0]" />
+            <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF] flex items-center justify-center sm:justify-start gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-[#B85C3B] dark:text-[#E8A87C]" />
               {user?.email}
             </p>
             {user?.phone && (
-              <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] flex items-center justify-center sm:justify-start gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-[#78716C]" />
+              <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF] flex items-center justify-center sm:justify-start gap-1.5">
+                <Phone className="w-3.5 h-3.5 text-[#8A8173]" />
                 {user?.phone}
               </p>
             )}
@@ -225,41 +225,41 @@ const Profile = () => {
 
       {activeTab === 'details' ? (
         <Card className="p-8 space-y-6">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white pb-3 border-b border-slate-100 dark:border-slate-800">
+          <h3 className="text-lg font-bold text-stone-900 dark:text-white pb-3 border-b border-stone-100 dark:border-stone-800">
             Account Details
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-400 block mb-1">
                 Full Name
               </span>
-              <p className="font-semibold text-slate-800 dark:text-slate-200">{displayName}</p>
+              <p className="font-semibold text-stone-800 dark:text-stone-200">{displayName}</p>
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-400 block mb-1">
                 Email Address
               </span>
-              <p className="font-semibold text-slate-800 dark:text-slate-200">{user?.email}</p>
+              <p className="font-semibold text-stone-800 dark:text-stone-200">{user?.email}</p>
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-400 block mb-1">
                 Phone Number
               </span>
-              <p className="font-semibold text-slate-800 dark:text-slate-200">
+              <p className="font-semibold text-stone-800 dark:text-stone-200">
                 {user?.phone || 'Not provided'}
               </p>
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-400 block mb-1">
                 System Role
               </span>
-              <p className="font-semibold text-slate-800 dark:text-slate-200">{user?.role || 'USER'}</p>
+              <p className="font-semibold text-stone-800 dark:text-stone-200">{user?.role || 'USER'}</p>
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-400 block mb-1">
                 Account Status
               </span>
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-olive-600 dark:text-olive-400">
                 Active Account
               </span>
             </div>
@@ -267,12 +267,12 @@ const Profile = () => {
         </Card>
       ) : (
         <Card className="p-8 space-y-8">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex items-center justify-between pb-4 border-b border-stone-100 dark:border-stone-800">
             <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h3 className="text-lg font-bold text-stone-900 dark:text-white">
                 AI Travel Preferences
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-stone-500">
                 Default baseline settings consumed by TripPilot AI Copilot for synthesis
               </p>
             </div>
@@ -304,7 +304,7 @@ const Profile = () => {
 
           {/* Preferred Transport */}
           <div className="space-y-3">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400 flex items-center gap-1.5">
               <Plane className="w-3.5 h-3.5 text-secondary-500" />
               Preferred Modes of Transport
             </label>
@@ -319,7 +319,7 @@ const Profile = () => {
                     className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition ${
                       isSelected
                         ? 'bg-secondary-600 text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
+                        : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
                     }`}
                   >
                     <span>{mode}</span>
@@ -332,7 +332,7 @@ const Profile = () => {
 
           {/* Accommodation Preferences */}
           <div className="space-y-3">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400 flex items-center gap-1.5">
               <HomeIcon className="w-3.5 h-3.5 text-secondary-500" />
               Accommodation Preference
             </label>
@@ -347,7 +347,7 @@ const Profile = () => {
                     className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition ${
                       isSelected
                         ? 'bg-primary-900 text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
+                        : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
                     }`}
                   >
                     <span>{type}</span>
@@ -360,7 +360,7 @@ const Profile = () => {
 
           {/* Interests */}
           <div className="space-y-3">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400 flex items-center gap-1.5">
               <Heart className="w-3.5 h-3.5 text-rose-500" />
               Interests & Travel Vibes
             </label>
@@ -374,14 +374,14 @@ const Profile = () => {
                     onClick={() => toggleArrayItem('interests', interest)}
                     className={`p-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition ${
                       isSelected
-                        ? 'border-secondary-500 bg-secondary-50 dark:bg-slate-800 text-secondary-700 dark:text-secondary-300 shadow-sm'
-                        : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        ? 'border-secondary-500 bg-secondary-50 dark:bg-stone-800 text-secondary-700 dark:text-secondary-300 shadow-sm'
+                        : 'border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-400 hover:bg-stone-50 dark:hover:bg-stone-800'
                     }`}
                   >
                     <span>{interest}</span>
                     <Heart
                       className={`w-3.5 h-3.5 ${
-                        isSelected ? 'fill-current text-rose-500' : 'text-slate-300'
+                        isSelected ? 'fill-current text-rose-500' : 'text-stone-300'
                       }`}
                     />
                   </button>
@@ -392,7 +392,7 @@ const Profile = () => {
 
           {/* Dietary & Food Preferences */}
           <div className="space-y-3">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400 flex items-center gap-1.5">
               <Utensils className="w-3.5 h-3.5 text-amber-500" />
               Food & Dietary Preferences
             </label>
@@ -407,7 +407,7 @@ const Profile = () => {
                     className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition ${
                       isSelected
                         ? 'bg-amber-500 text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
+                        : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
                     }`}
                   >
                     <span>{food}</span>
@@ -420,8 +420,8 @@ const Profile = () => {
 
           {/* Preferred Activities */}
           <div className="space-y-3">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
-              <Activity className="w-3.5 h-3.5 text-emerald-500" />
+            <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400 flex items-center gap-1.5">
+              <Activity className="w-3.5 h-3.5 text-olive-500" />
               Preferred Activities
             </label>
             <div className="flex flex-wrap gap-2">
@@ -434,8 +434,8 @@ const Profile = () => {
                     onClick={() => toggleArrayItem('preferredActivities', act)}
                     className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition ${
                       isSelected
-                        ? 'bg-emerald-600 text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
+                        ? 'bg-olive-600 text-white shadow-sm'
+                        : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200'
                     }`}
                   >
                     <span>{act}</span>
@@ -474,7 +474,7 @@ const Profile = () => {
             onChange={(e) => setFormData({ ...formData, avatar: e.target.value })}
           />
 
-          <div className="pt-4 flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-4 flex justify-end gap-3 border-t border-stone-100 dark:border-stone-800">
             <Button
               type="button"
               variant="outline"

@@ -83,8 +83,8 @@ const AdminDashboard = () => {
         actions={<Badge variant="accent" size="sm">Admin Authorized</Badge>}
       />
 
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center gap-3 text-xs text-slate-700 dark:text-slate-300">
-        <Info className="w-4 h-4 shrink-0 text-teal-600 dark:text-teal-400" />
+      <div className="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 flex items-center gap-3 text-xs text-stone-700 dark:text-stone-300">
+        <Info className="w-4 h-4 shrink-0 text-secondary-600 dark:text-secondary-400" />
         <span>
           <strong>Architectural Guideline:</strong> {stats?.infrastructureNotice || 'The destination database is supporting infrastructure, NOT the primary product.'}
         </span>
@@ -125,7 +125,7 @@ const AdminDashboard = () => {
       {/* Provider Status Quick Summary Section */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-xl font-black text-stone-900 dark:text-white flex items-center gap-2">
             <Activity className="w-5 h-5 text-amber-500" />
             Integration Dashboard: External Providers
           </h2>
@@ -140,12 +140,12 @@ const AdminDashboard = () => {
           {providersData?.summary?.map((provider, idx) => (
             <Card key={idx} className="p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-bold text-sm text-slate-900 dark:text-white truncate">
+                <h3 className="font-bold text-sm text-stone-900 dark:text-white truncate">
                   {provider.name}
                 </h3>
                 {getStatusBadge(provider.status)}
               </div>
-              <p className="text-xs text-slate-500 line-clamp-2">{provider.details}</p>
+              <p className="text-xs text-stone-500 line-clamp-2">{provider.details}</p>
             </Card>
           ))}
         </div>
@@ -153,7 +153,7 @@ const AdminDashboard = () => {
 
       {/* Admin Modules Quick Grid */}
       <div className="space-y-4">
-        <h2 className="text-xl font-black text-slate-900 dark:text-white">
+        <h2 className="text-xl font-black text-stone-900 dark:text-white">
           Administrative Modules
         </h2>
 
@@ -163,10 +163,10 @@ const AdminDashboard = () => {
               <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center font-bold">
                 <Users className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-amber-500 transition">
+              <h3 className="font-bold text-base text-stone-900 dark:text-white group-hover:text-amber-500 transition">
                 User Management
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-stone-400">
                 Control user accounts, roles (USER/ADMIN), active statuses, and account deletions.
               </p>
             </Card>
@@ -174,13 +174,13 @@ const AdminDashboard = () => {
 
           <Link to="/admin/destinations">
             <Card className="p-6 space-y-3 hover:border-amber-500/50 transition group">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-olive-500/10 text-olive-500 flex items-center justify-center font-bold">
                 <MapPin className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-amber-500 transition">
+              <h3 className="font-bold text-base text-stone-900 dark:text-white group-hover:text-amber-500 transition">
                 Destinations Infrastructure
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-stone-400">
                 Manage curated destinations database supporting trip generation.
               </p>
             </Card>
@@ -191,10 +191,10 @@ const AdminDashboard = () => {
               <div className="w-10 h-10 rounded-xl bg-secondary-500/10 text-secondary-600 flex items-center justify-center font-bold">
                 <Layers className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-amber-500 transition">
+              <h3 className="font-bold text-base text-stone-900 dark:text-white group-hover:text-amber-500 transition">
                 Travel Collections
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-stone-400">
                 Curate travel themes, weekend packages, and featured itinerary guides.
               </p>
             </Card>
@@ -205,10 +205,10 @@ const AdminDashboard = () => {
               <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold">
                 <Compass className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-amber-500 transition">
+              <h3 className="font-bold text-base text-stone-900 dark:text-white group-hover:text-amber-500 transition">
                 Curated Experiences & Activities
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-stone-400">
                 Manage attractions, activities, and dining places across all destinations.
               </p>
             </Card>
@@ -219,10 +219,10 @@ const AdminDashboard = () => {
               <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold">
                 <Flag className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-amber-500 transition">
+              <h3 className="font-bold text-base text-stone-900 dark:text-white group-hover:text-amber-500 transition">
                 Reported Content Moderation
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-stone-400">
                 Review and resolve user-submitted content flags and safety reports.
               </p>
             </Card>
@@ -230,13 +230,13 @@ const AdminDashboard = () => {
 
           <Link to="/admin/settings">
             <Card className="p-6 space-y-3 hover:border-amber-500/50 transition group">
-              <div className="w-10 h-10 rounded-xl bg-slate-500/10 text-slate-400 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-stone-500/10 text-stone-400 flex items-center justify-center font-bold">
                 <Settings className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-amber-500 transition">
+              <h3 className="font-bold text-base text-stone-900 dark:text-white group-hover:text-amber-500 transition">
                 System Configuration
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-stone-400">
                 Toggle feature flags, default currencies, rate limit rules, and maintenance mode.
               </p>
             </Card>

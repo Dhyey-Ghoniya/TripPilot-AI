@@ -3,28 +3,28 @@ import { cn } from '../../utils/cn';
 
 const StatCard = ({ label, value, helper, icon: Icon, tone = 'teal', className = '' }) => {
   const tones = {
-    teal: 'bg-[#16A6A1]/10 text-[#16A6A1] dark:bg-[#16A6A1]/15 dark:text-[#76D1CE]',
-    navy: 'bg-[#101D2C]/8 text-[#101D2C] dark:bg-slate-800 dark:text-slate-200',
+    teal: 'bg-[#C96B45]/10 text-[#C96B45] dark:bg-[#C96B45]/15 dark:text-[#76D1CE]',
+    navy: 'bg-[#1C1B18]/8 text-[#1C1B18] dark:bg-stone-800 dark:text-stone-200',
     orange: 'bg-[#FF9F68]/15 text-[#C4531D] dark:bg-[#FF9F68]/15 dark:text-[#FF9F68]',
-    emerald: 'bg-[#16A6A1]/10 text-[#128B87] dark:bg-[#16A6A1]/15 dark:text-[#76D1CE]',
-    slate: 'bg-[#F7F8F5] text-[#202B38] dark:bg-slate-800 dark:text-slate-300',
+    emerald: 'bg-[#C96B45]/10 text-[#128B87] dark:bg-[#C96B45]/15 dark:text-[#76D1CE]',
+    slate: 'bg-[#F7F8F5] text-[#202B38] dark:bg-stone-800 dark:text-stone-300',
     amber: 'bg-[#FF9F68]/15 text-[#C4531D] dark:bg-[#FF9F68]/15 dark:text-[#FF9F68]',
   };
 
   return (
     <div
       className={cn(
-        'rounded-xl border border-[#E4E7EB] dark:border-slate-800 bg-white dark:bg-[#101D2C] p-5 shadow-soft transition-all duration-200 hover:border-[#16A6A1]/40',
+        'rounded-xl border border-[#E5DFD5] dark:border-stone-800 bg-white dark:bg-[#1C1B18] p-5 shadow-soft transition-all duration-200 hover:border-[#C96B45]/40',
         className
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium text-[#788493] dark:text-slate-400">{label}</p>
-          <p className="mt-2 font-display text-2xl font-bold tracking-tight text-[#101D2C] dark:text-white truncate">
+          <p className="text-xs font-medium text-[#9A9184] dark:text-stone-400">{label}</p>
+          <p className="mt-2 font-display text-2xl font-bold tracking-tight text-[#1C1B18] dark:text-white truncate">
             {value}
           </p>
-          {helper && <p className="mt-1 text-xs text-[#788493] dark:text-slate-400 truncate">{helper}</p>}
+          {helper && <p className="mt-1 text-xs text-[#9A9184] dark:text-stone-400 truncate">{helper}</p>}
         </div>
         {Icon && (
           <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-lg', tones[tone] || tones.teal)}>

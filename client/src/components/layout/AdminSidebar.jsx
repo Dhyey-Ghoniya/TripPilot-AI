@@ -14,6 +14,8 @@ import {
   BarChart3,
   Plane,
   Hotel,
+  Handshake,
+  CreditCard,
 } from 'lucide-react';
 
 const AdminSidebar = ({ isOpen, onClose }) => {
@@ -23,6 +25,8 @@ const AdminSidebar = ({ isOpen, onClose }) => {
     { label: 'Overview', path: '/admin', icon: Shield },
     { label: 'Provider Status', path: '/admin/providers', icon: Activity },
     { label: 'Users', path: '/admin/users', icon: Users },
+    { label: 'Partners', path: '/admin/partners', icon: Handshake },
+    { label: 'Subscriptions', path: '/admin/subscriptions', icon: CreditCard },
     { label: 'Destinations', path: '/admin/destinations', icon: MapPin },
     { label: 'Curated Content', path: '/admin/attractions', icon: Compass },
     { label: 'Collections', path: '/admin/collections', icon: Layers },
@@ -34,21 +38,21 @@ const AdminSidebar = ({ isOpen, onClose }) => {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-40 lg:hidden"
           onClick={onClose}
         />
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 lg:z-30 w-64 bg-[#101D2C] text-slate-300 flex flex-col justify-between p-6 border-r border-white/10 transition-transform duration-300 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 lg:z-30 w-64 bg-[#1C1B18] text-stone-300 flex flex-col justify-between p-6 border-r border-white/10 transition-transform duration-300 ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         <div>
           {/* Header */}
-          <div className="flex items-center justify-between pb-6 border-b border-slate-800">
+          <div className="flex items-center justify-between pb-6 border-b border-stone-800">
             <Link to="/admin" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-[#16A6A1] flex items-center justify-center text-white font-bold shadow-sm">
+              <div className="w-9 h-9 rounded-lg bg-[#C96B45] flex items-center justify-center text-white font-bold shadow-sm">
                 <Shield className="w-5 h-5" />
               </div>
               <div>
@@ -56,7 +60,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
                 <span className="text-[10px] uppercase tracking-widest text-[#FF9F68] font-semibold">TripPilot AI</span>
               </div>
             </Link>
-            <button onClick={onClose} className="lg:hidden p-1 text-slate-400 hover:text-white">
+            <button onClick={onClose} className="lg:hidden p-1 text-stone-400 hover:text-white">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -72,8 +76,8 @@ const AdminSidebar = ({ isOpen, onClose }) => {
                   onClick={onClose}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-medium text-xs uppercase tracking-wider transition-colors duration-200 ${
                     isActive
-                      ? 'bg-[#16A6A1] text-white shadow-sm font-semibold'
-                      : 'text-slate-400 hover:text-white hover:bg-white/5'
+                      ? 'bg-[#C96B45] text-white shadow-sm font-semibold'
+                      : 'text-stone-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <item.icon className="w-4 h-4" />
@@ -85,10 +89,10 @@ const AdminSidebar = ({ isOpen, onClose }) => {
         </div>
 
         {/* Return link */}
-        <div className="pt-6 border-t border-slate-800">
+        <div className="pt-6 border-t border-stone-800">
           <Link
             to="/dashboard"
-            className="flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-amber-400 transition"
+            className="flex items-center gap-2 text-xs font-semibold text-stone-400 hover:text-amber-400 transition"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to User App

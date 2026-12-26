@@ -127,10 +127,10 @@ const AdminCollections = () => {
     <div className="space-y-8 pb-12">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white">
+          <h1 className="text-3xl font-black text-stone-900 dark:text-white">
             Travel Collections
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
+          <p className="text-stone-500 dark:text-stone-400 text-xs sm:text-sm">
             Curate themes, weekend packages, and recommended travel collections for users
           </p>
         </div>
@@ -155,16 +155,16 @@ const AdminCollections = () => {
           <LoadingState message="Loading travel collections..." />
         ) : filteredCollections.length === 0 ? (
           <div className="text-center py-12 space-y-3">
-            <Layers className="w-12 h-12 text-slate-300 mx-auto" />
-            <h3 className="font-bold text-slate-700 dark:text-slate-300">No Travel Collections Found</h3>
-            <p className="text-xs text-slate-400">Click "Create Collection" to build a new travel collection theme.</p>
+            <Layers className="w-12 h-12 text-stone-300 mx-auto" />
+            <h3 className="font-bold text-stone-700 dark:text-stone-300">No Travel Collections Found</h3>
+            <p className="text-xs text-stone-400">Click "Create Collection" to build a new travel collection theme.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredCollections.map((col) => (
               <div
                 key={col._id}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900 flex flex-col justify-between"
+                className="rounded-2xl border border-stone-200 dark:border-stone-800 overflow-hidden bg-white dark:bg-stone-900 flex flex-col justify-between"
               >
                 <div>
                   <div className="relative h-44">
@@ -175,25 +175,25 @@ const AdminCollections = () => {
                     </div>
                   </div>
                   <div className="p-5 space-y-2">
-                    <h3 className="font-black text-base text-slate-900 dark:text-white">{col.title}</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{col.description || col.subtitle}</p>
+                    <h3 className="font-black text-base text-stone-900 dark:text-white">{col.title}</h3>
+                    <p className="text-xs text-stone-500 dark:text-stone-400 line-clamp-2">{col.description || col.subtitle}</p>
                   </div>
                 </div>
 
-                <div className="p-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-400 font-semibold">
+                <div className="p-4 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between">
+                  <span className="text-[11px] text-stone-400 font-semibold">
                     {col.tags?.length || 0} tags attached
                   </span>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleOpenEdit(col)}
-                      className="p-1.5 rounded-lg text-secondary-600 hover:bg-secondary-50 dark:hover:bg-slate-800"
+                      className="p-1.5 rounded-lg text-secondary-600 hover:bg-secondary-50 dark:hover:bg-stone-800"
                     >
                       <Edit className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => setDeletingItem(col)}
-                      className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-slate-800"
+                      className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-stone-800"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -265,12 +265,12 @@ const AdminCollections = () => {
               onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
               className="rounded text-amber-500 focus:ring-amber-500"
             />
-            <label htmlFor="isFeatured" className="text-xs font-bold text-slate-700 dark:text-slate-300">
+            <label htmlFor="isFeatured" className="text-xs font-bold text-stone-700 dark:text-stone-300">
               Mark as Featured Collection
             </label>
           </div>
 
-          <div className="pt-4 flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-4 flex justify-end gap-3 border-t border-stone-100 dark:border-stone-800">
             <Button type="button" variant="outline" size="md" onClick={() => setIsModalOpen(false)}>
               Cancel
             </Button>
@@ -288,9 +288,9 @@ const AdminCollections = () => {
         title="Delete Collection"
         maxWidth="max-w-md"
       >
-        <div className="space-y-4 py-2 text-sm text-slate-600 dark:text-slate-300">
+        <div className="space-y-4 py-2 text-sm text-stone-600 dark:text-stone-300">
           <p>Are you sure you want to delete collection <strong>{deletingItem?.title}</strong>?</p>
-          <div className="pt-2 flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-2 flex justify-end gap-3 border-t border-stone-100 dark:border-stone-800">
             <Button variant="outline" size="md" onClick={() => setDeletingItem(null)}>Cancel</Button>
             <Button variant="danger" size="md" onClick={handleDelete}>Delete</Button>
           </div>

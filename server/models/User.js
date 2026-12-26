@@ -50,6 +50,16 @@ const UserSchema = new mongoose.Schema(
       type: TravelPreferencesSchema,
       default: () => ({}),
     },
+    // Subscription plan. Plans are configured in the database and activated by an admin.
+    subscription: {
+      planCode: { type: String, default: 'free', trim: true, lowercase: true },
+      status: { type: String, enum: ['active', 'cancelled'], default: 'active' },
+      startedAt: { type: Date, default: null },
+      expiresAt: { type: Date, default: null },
+      requestedPlanCode: { type: String, default: '', trim: true, lowercase: true },
+      requestNote: { type: String, default: '', trim: true, maxlength: 300 },
+      requestedAt: { type: Date, default: null },
+    },
   },
   { timestamps: true }
 );

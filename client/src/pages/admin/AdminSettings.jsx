@@ -71,10 +71,10 @@ const AdminSettings = () => {
     <div className="max-w-4xl space-y-8 pb-12">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white">
+          <h1 className="text-3xl font-black text-stone-900 dark:text-white">
             System Configuration
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
+          <p className="text-stone-500 dark:text-stone-400 text-xs sm:text-sm">
             Control platform defaults, rate limits, feature flags, and global system status notices
           </p>
         </div>
@@ -86,7 +86,7 @@ const AdminSettings = () => {
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* Core Settings Card */}
         <Card className="p-6 space-y-6">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h3 className="text-lg font-bold text-stone-900 dark:text-white flex items-center gap-2">
             <Settings className="w-5 h-5 text-amber-500" />
             General Platform Settings
           </h3>
@@ -136,8 +136,8 @@ const AdminSettings = () => {
 
         {/* Feature Flags Card */}
         <Card className="p-6 space-y-6">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-500" />
+          <h3 className="text-lg font-bold text-stone-900 dark:text-white flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-olive-500" />
             Platform Feature Flags & Module Toggles
           </h3>
 
@@ -156,13 +156,13 @@ const AdminSettings = () => {
                 <div
                   key={flag.key}
                   onClick={() => handleToggleFlag(flag.key)}
-                  className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition"
+                  className="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 flex items-center justify-between gap-3 cursor-pointer hover:bg-stone-50 dark:hover:bg-stone-800/50 transition"
                 >
                   <div>
-                    <h4 className="font-bold text-sm text-slate-900 dark:text-white">{flag.label}</h4>
-                    <p className="text-[11px] text-slate-400">{flag.desc}</p>
+                    <h4 className="font-bold text-sm text-stone-900 dark:text-white">{flag.label}</h4>
+                    <p className="text-[11px] text-stone-400">{flag.desc}</p>
                   </div>
-                  <div className={`text-2xl transition ${isActive ? 'text-emerald-500' : 'text-slate-300 dark:text-slate-700'}`}>
+                  <div className={`text-2xl transition ${isActive ? 'text-olive-500' : 'text-stone-300 dark:text-stone-700'}`}>
                     {isActive ? <ToggleRight className="w-8 h-8" /> : <ToggleLeft className="w-8 h-8" />}
                   </div>
                 </div>

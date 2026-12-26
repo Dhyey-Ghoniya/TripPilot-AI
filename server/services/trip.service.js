@@ -79,8 +79,98 @@ class TripService {
 
     const tripObj = trip.toObject();
     tripObj.isReadOnly = !canEditTrip(trip, userId);
+    tripObj.isOwner = isOwner;
 
     return tripObj;
+  }
+
+  /**
+   * Save one member's group planning inputs (budget, interests, pace, note).
+   * Any trip member (owner or collaborator) can set their own inputs.
+   */
+  async saveGroupPreference(tripId, userId, payload = {}) {
+    const trip = await Trip.findById(tripId);
+    if (!trip) {
+      const err = new Error('Trip not found');
+      err.statusCode = 404;
+      throw err;
+    }
+    if (!canViewTrip(trip, userId)) {
+      const err = new Error('Access denied. You are not a member of this trip.');
+      err.statusCode = 403;
+      throw err;
+    }
+
+    const rawBudget = Number(payload.budgetPerPerson);
+    const budgetPerPerson = Number.isFinite(rawBudget) ? Math.max(0, Math.min(10000000, Math.round(rawBudget))) : 0;
+    const interests = Array.isArray(payload.interests)
+      ? [...new Set(payload.interests.map((item) => String(item).trim()).filter(Boolean))].slice(0, 12)
+      : [];
+    const pace = ['relaxed', 'balanced', 'packed'].includes(payload.pace) ? payload.pace : 'balanced';
+    const note = String(payload.note || '').trim().slice(0, 280);
+
+    const user = await User.findById(userId).select('firstName lastName name email');
+    const displayName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim() || user?.name || user?.email || 'Member';
+
+    const existing = (trip.groupPreferences || []).find((entry) => String(entry.userId) === String(userId));
+    if (existing) {
+      existing.name = displayName;
+      existing.budgetPerPerson = budgetPerPerson;
+      existing.interests = interests;
+      existing.pace = pace;
+      existing.note = note;
+      existing.updatedAt = new Date();
+    } else {
+      trip.groupPreferences.push({ userId, name: displayName, budgetPerPerson, interests, pace, note });
+    }
+
+    await trip.save();
+    return { groupPreferences: trip.groupPreferences, groupVotes: trip.groupVotes || [] };
+  }
+
+  /**
+   * Toggle a member's vote on a stay or activity in the shared plan.
+   */
+  async toggleGroupVote(tripId, userId, payload = {}) {
+    const trip = await Trip.findById(tripId);
+    if (!trip) {
+      const err = new Error('Trip not found');
+      err.statusCode = 404;
+      throw err;
+    }
+    if (!canViewTrip(trip, userId)) {
+      const err = new Error('Access denied. You are not a member of this trip.');
+      err.statusCode = 403;
+      throw err;
+    }
+
+    const kind = String(payload.kind || '');
+    if (!['stay', 'activity'].includes(kind)) {
+      const err = new Error('Vote type must be stay or activity.');
+      err.statusCode = 400;
+      throw err;
+    }
+    const itemKey = String(payload.itemKey || '').trim().slice(0, 200);
+    if (!itemKey) {
+      const err = new Error('Vote item is required.');
+      err.statusCode = 400;
+      throw err;
+    }
+    const label = String(payload.label || '').trim().slice(0, 160);
+
+    let vote = (trip.groupVotes || []).find((entry) => entry.kind === kind && entry.itemKey === itemKey);
+    if (!vote) {
+      trip.groupVotes.push({ kind, itemKey, label, voters: [userId] });
+    } else {
+      const alreadyVoted = (vote.voters || []).some((voterId) => String(voterId) === String(userId));
+      vote.voters = alreadyVoted
+        ? vote.voters.filter((voterId) => String(voterId) !== String(userId))
+        : [...(vote.voters || []), userId];
+      if (label) vote.label = label;
+    }
+
+    await trip.save();
+    return { groupPreferences: trip.groupPreferences || [], groupVotes: trip.groupVotes };
   }
 
   /**
@@ -263,6 +353,55 @@ class TripService {
     return await trip.save();
   }
 
+  /**
+   * Save the packing checklist and booking checklist for a trip.
+   */
+  async updateTripPrep(tripId, userId, payload = {}) {
+    const trip = await Trip.findById(tripId);
+    if (!trip) {
+      const err = new Error('Trip not found');
+      err.statusCode = 404;
+      throw err;
+    }
+
+    assertTripEditAccess(trip, userId);
+
+    if (payload.packingList !== undefined) {
+      if (!Array.isArray(payload.packingList)) {
+        const err = new Error('Packing list must be a list.');
+        err.statusCode = 400;
+        throw err;
+      }
+      trip.packingList = payload.packingList.slice(0, 25).map((category) => ({
+        category: String(category?.category || 'General').trim().slice(0, 60) || 'General',
+        items: (Array.isArray(category?.items) ? category.items : [])
+          .slice(0, 80)
+          .map((item) => ({ name: String(item?.name || '').trim().slice(0, 90), packed: Boolean(item?.packed) }))
+          .filter((item) => item.name),
+      }));
+    }
+
+    if (payload.bookingChecklist !== undefined) {
+      if (!Array.isArray(payload.bookingChecklist)) {
+        const err = new Error('Booking checklist must be a list.');
+        err.statusCode = 400;
+        throw err;
+      }
+      trip.bookingChecklist = payload.bookingChecklist.slice(0, 60).map((entry) => ({
+        item: String(entry?.item || '').trim().slice(0, 120),
+        type: String(entry?.type || 'other').trim().slice(0, 30) || 'other',
+        status: ['pending', 'booked', 'not_needed'].includes(entry?.status) ? entry.status : 'pending',
+        reference: String(entry?.reference || '').trim().slice(0, 80),
+      })).filter((entry) => entry.item);
+    }
+
+    await trip.save();
+    return {
+      packingList: trip.packingList || [],
+      bookingChecklist: trip.bookingChecklist || [],
+    };
+  }
+
   async setTripSharing(tripId, userId, isPublic) {
     const trip = await Trip.findById(tripId);
     if (!trip) throw Object.assign(new Error('Trip not found'), { statusCode: 404 });
@@ -282,6 +421,40 @@ class TripService {
       await trip.save();
     }
     return { inviteCode: trip.shareSettings.inviteCode };
+  }
+
+  /**
+   * Public preview of a trip invite. Shows only what a guest needs to decide
+   * whether to join. No itinerary, budget, or private data is returned.
+   */
+  async getInvitePreview(inviteCode) {
+    const code = String(inviteCode || '').trim();
+    if (!code) throw Object.assign(new Error('This trip invite is invalid or has expired.'), { statusCode: 404 });
+    const trip = await Trip.findOne({ 'shareSettings.inviteCode': code })
+      .select('title destinations dates travelers collaborators userId')
+      .populate('userId', 'firstName lastName name');
+    if (!trip) throw Object.assign(new Error('This trip invite is invalid or has expired.'), { statusCode: 404 });
+
+    const destination = trip.destinations?.[0];
+    const owner = trip.userId;
+    const ownerName = (owner?.name || `${owner?.firstName || ''} ${owner?.lastName || ''}`).trim() || 'Trip owner';
+
+    return {
+      title: trip.title,
+      destination: {
+        name: destination?.name || 'India',
+        state: destination?.state || '',
+        country: 'India',
+      },
+      dates: {
+        startDate: trip.dates?.startDate || null,
+        endDate: trip.dates?.endDate || null,
+        durationDays: trip.dates?.durationDays || 1,
+      },
+      travelersCount: trip.travelers?.count || 1,
+      memberCount: (trip.collaborators?.length || 0) + 1,
+      ownerName,
+    };
   }
 
   async joinTripByInvite(inviteCode, userId) {
@@ -327,16 +500,34 @@ class TripService {
   }
 
   async getCollaborators(tripId, userId) {
-    const trip = await Trip.findById(tripId).populate('collaborators.userId', 'email firstName lastName');
+    const trip = await Trip.findById(tripId)
+      .populate('collaborators.userId', 'email firstName lastName name')
+      .populate('userId', 'email firstName lastName name');
     if (!trip) throw Object.assign(new Error('Trip not found'), { statusCode: 404 });
     if (!canViewTrip(trip, userId)) throw Object.assign(new Error('Access denied.'), { statusCode: 403 });
-    return trip.collaborators.map((member) => ({
-      id: member.userId?._id,
-      email: member.userId?.email,
-      name: `${member.userId?.firstName || ''} ${member.userId?.lastName || ''}`.trim(),
-      role: member.role,
-      addedAt: member.addedAt,
-    }));
+
+    const describe = (person) => {
+      if (!person) return { id: null, email: '', name: 'Trip owner' };
+      const name = (person.name || `${person.firstName || ''} ${person.lastName || ''}`).trim() || 'Trip owner';
+      return { id: person._id || person, email: person.email || '', name };
+    };
+
+    const owner = describe(trip.userId);
+    const members = trip.collaborators.map((member) => {
+      const person = describe(member.userId);
+      return {
+        id: person.id,
+        email: person.email,
+        name: person.name === 'Trip owner' ? 'Trip member' : person.name,
+        role: member.role,
+        addedAt: member.addedAt,
+      };
+    });
+
+    return [
+      { id: owner.id, email: owner.email, name: owner.name, role: 'owner', addedAt: trip.createdAt },
+      ...members,
+    ];
   }
 
   async getTripConversation(tripId, userId) {
@@ -518,6 +709,8 @@ class TripService {
     delete trip.optimizationHistory;
     delete trip.constraints;
     delete trip.shareSettings;
+    delete trip.groupPreferences;
+    delete trip.groupVotes;
 
     return {
       ...trip,

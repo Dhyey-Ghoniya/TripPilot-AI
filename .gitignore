@@ -39,3 +39,6 @@ logs
 test-results/
 client/test-results/
 playwright-report/
+
+# Local verification screenshots
+out/

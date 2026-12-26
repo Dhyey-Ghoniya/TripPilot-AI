@@ -13,17 +13,17 @@ const Wishlist = () => {
   return (
     <div className="space-y-8 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-5">
+      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-[#DED3C2] dark:border-[#3A362F] pb-5">
         <div>
           <Badge variant="secondary" size="sm" className="mb-1.5">
             Bookmarked Places
           </Badge>
-          <h1 className="font-display text-3xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Saved Wishlist</h1>
-          <p className="text-[#57534E] dark:text-[#C4C6CC] text-sm mt-1">
+          <h1 className="font-display text-3xl font-semibold text-[#24231F] dark:text-[#F3EEE3]">Saved Wishlist</h1>
+          <p className="text-[#6B6257] dark:text-[#C4BCAF] text-sm mt-1">
             Indian destinations you have saved for future trip planning
           </p>
         </div>
-        <span className="font-mono text-xs font-semibold text-[#57534E] dark:text-[#C4C6CC] bg-[#F5F1EB] dark:bg-[#1B2638] border border-[#DFD9D0] dark:border-[#2C3A50] px-3 py-1.5 rounded-lg">
+        <span className="font-mono text-xs font-semibold text-[#6B6257] dark:text-[#C4BCAF] bg-[#EFE8DA] dark:bg-[#2E2B25] border border-[#DED3C2] dark:border-[#3A362F] px-3 py-1.5 rounded-lg">
           {wishlistItems.length} Saved {wishlistItems.length === 1 ? 'Destination' : 'Destinations'}
         </span>
       </div>

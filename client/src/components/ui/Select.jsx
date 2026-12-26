@@ -14,22 +14,22 @@ const Select = ({
   return (
     <div className="w-full">
       {label && (
-        <label htmlFor={selectId} className="block text-xs font-semibold tracking-wide text-[#1A1917] dark:text-[#F5F1EB] mb-1.5">
+        <label htmlFor={selectId} className="block text-xs font-semibold tracking-wide text-[#24231F] dark:text-[#F3EEE3] mb-1.5">
           {label}
         </label>
       )}
-      <div className="relative rounded-md">
+      <div className="relative rounded-lg group">
         {Icon && (
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#78716C] dark:text-[#8E9196]">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#8A8173] dark:text-[#9A9184] transition-colors duration-200 group-focus-within:text-[#B85C3B] dark:group-focus-within:text-[#E8A87C]">
             <Icon className="h-4 w-4" />
           </div>
         )}
         <select
           id={selectId}
-          className={`w-full appearance-none rounded-md border bg-white dark:bg-[#0B111A] text-[#1A1917] dark:text-[#F5F1EB] text-sm transition duration-150 focus:outline-none focus:ring-1 focus:ring-[#226867] focus:border-[#226867] ${
+          className={`w-full appearance-none rounded-lg border bg-white dark:bg-[#1F1D19] text-[#24231F] dark:text-[#F3EEE3] text-sm transition duration-200 focus:outline-none focus:ring-2 focus:ring-[#B85C3B]/40 focus:border-[#B85C3B] ${
             Icon ? 'pl-10' : 'px-4'
           } pr-10 py-2.5 ${
-            error ? 'border-[#BA1A1A]' : 'border-[#DFD9D0] dark:border-[#2C3A50] hover:border-[#78716C]/60'
+            error ? 'border-[#BA1A1A]' : 'border-[#DED3C2] dark:border-[#443F37] hover:border-[#B85C3B]/45 dark:hover:border-[#E8A87C]/40'
           } ${className}`}
           {...props}
         >
@@ -39,7 +39,7 @@ const Select = ({
             </option>
           ))}
         </select>
-        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#78716C] dark:text-[#8E9196]">
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#8A8173] dark:text-[#9A9184]">
           <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20">
             <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
           </svg>

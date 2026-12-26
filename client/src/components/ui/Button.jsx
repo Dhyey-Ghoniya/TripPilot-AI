@@ -9,27 +9,28 @@ const Button = ({
   isLoading = false,
   disabled = false,
   icon: Icon,
+  iconRight: IconRight,
   className = '',
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center rounded-lg font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#226867] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0F1722] disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99]';
+    'group/btn inline-flex items-center justify-center rounded-lg font-semibold tracking-[-0.01em] transition-all duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B85C3B] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#171613] disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] hover:-translate-y-px';
 
   const variants = {
     primary:
-      'bg-[#0F1E2E] hover:bg-[#226867] text-white shadow-sm dark:bg-[#90D2D0] dark:text-[#003736] dark:hover:bg-[#ABEFED]',
+      'bg-[#24231F] hover:bg-[#B85C3B] text-white shadow-sm hover:shadow-card dark:bg-[#E8A87C] dark:text-[#2A1A12] dark:hover:bg-[#F2C4A4]',
     navy:
-      'bg-[#0F1E2E] hover:bg-[#1B2638] text-white shadow-sm dark:bg-[#233142] dark:hover:bg-[#2C3A50]',
+      'bg-[#24231F] hover:bg-[#3A3833] text-white shadow-sm dark:bg-[#3A362F] dark:hover:bg-[#4A443B]',
     teal:
-      'bg-[#226867] hover:bg-[#0F1E2E] text-white shadow-sm dark:bg-[#00504F] dark:text-[#ABEFED] dark:hover:bg-[#226867]',
+      'bg-[#B85C3B] hover:bg-[#8E4227] text-white shadow-sm hover:shadow-card dark:bg-[#B85C3B] dark:hover:bg-[#139089] dark:text-white',
     secondary:
-      'bg-[#F5F1EB] hover:bg-[#EFEAE2] text-[#0F1E2E] border border-[#DFD9D0] dark:bg-[#1B2638] dark:hover:bg-[#233044] dark:text-[#F5F1EB] dark:border-[#2C3A50]',
+      'bg-[#EFE8DA] hover:bg-[#E2D5C1] text-[#24231F] border border-[#DED3C2] dark:bg-[#2E2B25] dark:hover:bg-[#3A362F] dark:text-[#F3EEE3] dark:border-[#443F37]',
     accent:
-      'bg-[#D97736] hover:bg-[#B95E1E] text-white shadow-sm',
+      'bg-[#D47A45] hover:bg-[#B85C3B] text-white shadow-sm hover:shadow-card',
     outline:
-      'border border-[#DFD9D0] dark:border-[#2C3A50] bg-white dark:bg-[#151F2E] text-[#0F1E2E] dark:text-[#F5F1EB] hover:bg-[#F5F1EB] dark:hover:bg-[#1B2638] hover:border-[#226867]/50',
+      'border border-[#D2C5B0] dark:border-[#443F37] bg-white dark:bg-[#25231E] text-[#24231F] dark:text-[#F3EEE3] hover:bg-[#F6F1E8] dark:hover:bg-[#2E2B25] hover:border-[#B85C3B]/60 dark:hover:border-[#E8A87C]/50',
     ghost:
-      'bg-transparent text-[#57534E] dark:text-[#C4C6CC] hover:bg-[#F5F1EB] dark:hover:bg-[#1B2638] hover:text-[#0F1E2E] dark:hover:text-[#F5F1EB]',
+      'bg-transparent text-[#6B6257] dark:text-[#C4BCAF] hover:bg-[#EFE8DA] dark:hover:bg-[#2E2B25] hover:text-[#24231F] dark:hover:text-[#F3EEE3]',
     danger:
       'bg-[#BA1A1A] hover:bg-[#93000A] text-white shadow-sm',
   };
@@ -49,9 +50,12 @@ const Button = ({
       {isLoading ? (
         <Spinner size="sm" className="mr-1" />
       ) : Icon ? (
-        <Icon className="w-4 h-4 shrink-0" />
+        <Icon className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/btn:scale-110" />
       ) : null}
       {children}
+      {!isLoading && IconRight ? (
+        <IconRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
+      ) : null}
     </button>
   );
 };

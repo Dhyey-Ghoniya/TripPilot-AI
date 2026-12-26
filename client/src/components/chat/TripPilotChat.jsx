@@ -248,31 +248,31 @@ const TripPilotChat = ({
   }, [autoSendInitialPrompt, initialPrompt, isExecuting]);
 
   return (
-    <div className={`${isLanding ? 'bg-transparent p-0 shadow-none border-0' : 'bg-white dark:bg-[#151F2E] p-5 sm:p-6 rounded-xl shadow-soft border border-[#DFD9D0] dark:border-[#2C3A50]'} text-[#1A1917] dark:text-[#F5F1EB] max-w-4xl mx-auto text-left space-y-4 ${className}`}>
+    <div className={`${isLanding ? 'bg-transparent p-0 shadow-none border-0' : 'bg-white dark:bg-[#25231E] p-5 sm:p-6 rounded-xl shadow-soft border border-[#DED3C2] dark:border-[#3A362F]'} text-[#24231F] dark:text-[#F3EEE3] max-w-4xl mx-auto text-left space-y-4 ${className}`}>
       {/* Workspace Header */}
       {isLanding ? (
-        <div className="border-b border-[#DFD9D0] pb-4 dark:border-[#2C3A50]">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#226867] dark:text-[#90D2D0]">TripPilot planner</p>
-          <h2 className="font-display mt-1.5 text-2xl font-semibold tracking-tight text-[#0F1E2E] dark:text-[#F5F1EB]">Where would you like to go?</h2>
-          <p className="mt-1 text-sm leading-5 text-[#57534E] dark:text-[#C4C6CC]">Start with an Indian destination, dates, travelers, or rupee budget.</p>
+        <div className="border-b border-[#DED3C2] pb-4 dark:border-[#3A362F]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B85C3B] dark:text-[#E8A87C]">TripPilot planner</p>
+          <h2 className="font-display mt-1.5 text-2xl font-semibold tracking-tight text-[#24231F] dark:text-[#F3EEE3]">Where would you like to go?</h2>
+          <p className="mt-1 text-sm leading-5 text-[#6B6257] dark:text-[#C4BCAF]">Start with an Indian destination, dates, travelers, or rupee budget.</p>
         </div>
       ) : (
-      <div className="flex items-center justify-between pb-3 border-b border-[#DFD9D0] dark:border-[#2C3A50]">
+      <div className="flex items-center justify-between pb-3 border-b border-[#DED3C2] dark:border-[#3A362F]">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-[#E6F4F3] dark:bg-[#00504F] text-[#226867] dark:text-[#90D2D0]">
+          <div className="p-2 rounded-lg bg-[#F6E7DD] dark:bg-[#6E3320] text-[#B85C3B] dark:text-[#E8A87C]">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-headline text-base font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] flex items-center gap-2">
+            <h3 className="font-headline text-base font-semibold text-[#24231F] dark:text-[#F3EEE3] flex items-center gap-2">
               {title}
             </h3>
-            <p className="text-xs text-[#57534E] dark:text-[#C4C6CC]">India-wide conversational planner - Maintains trip context</p>
+            <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF]">India-wide conversational planner - Maintains trip context</p>
           </div>
         </div>
 
         {!isAuthenticated && (
           <div className="hidden sm:flex items-center gap-2">
-            <span className="text-[11px] text-[#B95E1E] dark:text-[#FFB68C] font-semibold flex items-center gap-1 bg-[#FFEDE5] dark:bg-[#753400]/50 px-2.5 py-1 rounded-md border border-[#D97736]/30">
+            <span className="text-[11px] text-[#9C4A2E] dark:text-[#FFB68C] font-semibold flex items-center gap-1 bg-[#FFEDE5] dark:bg-[#753400]/50 px-2.5 py-1 rounded-md border border-[#D47A45]/30">
               <LogIn className="w-3 h-3" /> Guest session saved locally
             </span>
           </div>
@@ -282,7 +282,7 @@ const TripPilotChat = ({
 
       {/* Suggested Prompts Strip */}
       <div className="space-y-1.5">
-        <span className="text-[11px] font-semibold text-[#78716C] dark:text-[#8E9196] uppercase tracking-wider block">
+        <span className="text-[11px] font-semibold text-[#8A8173] dark:text-[#9A9184] uppercase tracking-wider block">
           {isLanding ? 'Try a prompt' : 'Suggested prompts'}
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -292,7 +292,7 @@ const TripPilotChat = ({
               type="button"
               onClick={() => handleSendMessage(promptText)}
               disabled={isExecuting}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F5F1EB] dark:bg-[#0B111A] hover:bg-[#E6F4F3] dark:hover:bg-[#00504F] text-[#1A1917] dark:text-[#F5F1EB] border border-[#DFD9D0] dark:border-[#2C3A50] hover:border-[#226867] transition-colors duration-150 flex items-center gap-1 text-left"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#EFE8DA] dark:bg-[#1F1D19] hover:bg-[#F6E7DD] dark:hover:bg-[#6E3320] text-[#24231F] dark:text-[#F3EEE3] border border-[#DED3C2] dark:border-[#3A362F] hover:border-[#B85C3B] transition-colors duration-150 flex items-center gap-1 text-left"
             >
               <span>{promptText}</span>
             </button>
@@ -302,7 +302,7 @@ const TripPilotChat = ({
 
       {/* One-step planning entry points */}
       {!isLanding && <div className="space-y-1.5">
-        <span className="text-[11px] font-semibold text-[#78716C] dark:text-[#8E9196] uppercase tracking-wider block">
+        <span className="text-[11px] font-semibold text-[#8A8173] dark:text-[#9A9184] uppercase tracking-wider block">
           Start with one thing
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -312,14 +312,14 @@ const TripPilotChat = ({
               type="button"
               onClick={() => handleSendMessage(prompt)}
               disabled={isExecuting}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-[#0B111A] hover:bg-[#E6F4F3] dark:hover:bg-[#1B2638] text-[#0F1E2E] dark:text-[#F5F1EB] border border-[#DFD9D0] dark:border-[#2C3A50] transition-colors duration-150 disabled:opacity-50"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-[#1F1D19] hover:bg-[#F6E7DD] dark:hover:bg-[#2E2B25] text-[#24231F] dark:text-[#F3EEE3] border border-[#DED3C2] dark:border-[#3A362F] transition-colors duration-150 disabled:opacity-50"
             >
               {label}
             </button>
           ))}
           <Link
             to="/contact"
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#226867] dark:text-[#90D2D0] border border-[#226867]/30 hover:bg-[#E6F4F3] dark:hover:bg-[#00504F]/40 transition-colors duration-150"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#B85C3B] dark:text-[#E8A87C] border border-[#B85C3B]/30 hover:bg-[#F6E7DD] dark:hover:bg-[#6E3320]/40 transition-colors duration-150"
           >
             Talk to an expert
           </Link>
@@ -329,7 +329,7 @@ const TripPilotChat = ({
       {/* Chat Stream History */}
       {(!isLanding || chatLog.length > 1) && <div
         ref={chatContainerRef}
-        className={`bg-[#FAF8F5] dark:bg-[#0B111A] border border-[#DFD9D0] dark:border-[#2C3A50] rounded-xl p-4 overflow-y-auto space-y-4 text-sm ${
+        className={`bg-[#F6F1E8] dark:bg-[#1F1D19] border border-[#DED3C2] dark:border-[#3A362F] rounded-xl p-4 overflow-y-auto space-y-4 text-sm ${
           compact ? 'max-h-[280px]' : 'max-h-[400px]'
         }`}
       >
@@ -353,8 +353,8 @@ const TripPilotChat = ({
               <div
                 className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 font-bold text-xs ${
                   isUser
-                    ? 'bg-[#0F1E2E] text-white dark:bg-[#90D2D0] dark:text-[#003736]'
-                    : 'bg-[#E6F4F3] text-[#226867] dark:bg-[#00504F] dark:text-[#90D2D0] border border-[#226867]/20'
+                    ? 'bg-[#24231F] text-white dark:bg-[#E8A87C] dark:text-[#2A1A12]'
+                    : 'bg-[#F6E7DD] text-[#B85C3B] dark:bg-[#6E3320] dark:text-[#E8A87C] border border-[#B85C3B]/20'
                 }`}
               >
                 {isUser ? 'U' : <Bot className="w-4 h-4" />}
@@ -363,8 +363,8 @@ const TripPilotChat = ({
               <div
                 className={`p-4 rounded-xl max-w-[88%] leading-relaxed ${
                   isUser
-                    ? 'bg-[#0F1E2E] text-white dark:bg-[#233142] dark:text-[#F5F1EB] rounded-tr-sm'
-                    : 'bg-white dark:bg-[#151F2E] text-[#1A1917] dark:text-[#F5F1EB] rounded-tl-sm border border-[#DFD9D0] dark:border-[#2C3A50] shadow-soft'
+                    ? 'bg-[#24231F] text-white dark:bg-[#233142] dark:text-[#F3EEE3] rounded-tr-sm'
+                    : 'bg-white dark:bg-[#25231E] text-[#24231F] dark:text-[#F3EEE3] rounded-tl-sm border border-[#DED3C2] dark:border-[#3A362F] shadow-soft'
                 }`}
               >
                 <div className="whitespace-pre-wrap">{msg.text}</div>
@@ -376,7 +376,7 @@ const TripPilotChat = ({
                       <span className="text-[11px] font-bold text-secondary-600 dark:text-secondary-400 block">
                         Active Trip Blueprint: {meta.trip.title}
                       </span>
-                      <span className="text-[10px] text-slate-500">
+                      <span className="text-[10px] text-stone-500">
                         {meta.trip.destinations?.[0]?.name} · {meta.trip.dates?.durationDays || 5} Days ·{' '}
                         {meta.trip.travelers?.count || 2} Travelers
                       </span>
@@ -396,20 +396,20 @@ const TripPilotChat = ({
                 {/* INLINE HOTEL CARDS */}
                 {sData?.hotels?.length > 0 && (
                   <div className="mt-3 space-y-2 w-full">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
                       Sample stay estimates, not live availability
                     </p>
                     {sData.hotels.slice(0, 2).map((ht, hIdx) => (
                       <div
                         key={hIdx}
-                        className="bg-slate-50 dark:bg-slate-800/80 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center text-[11px]"
+                        className="bg-stone-50 dark:bg-stone-800/80 p-2.5 rounded-xl border border-stone-200 dark:border-stone-700 flex justify-between items-center text-[11px]"
                       >
                         <div>
-                          <span className="font-bold text-slate-900 dark:text-white">{ht.name}</span>
-                          <span className="text-[9px] text-slate-400 block">{ht.neighborhood || ht.address}</span>
+                          <span className="font-bold text-stone-900 dark:text-white">{ht.name}</span>
+                          <span className="text-[9px] text-stone-400 block">{ht.neighborhood || ht.address}</span>
                         </div>
                         <div className="text-right">
-                          <span className="font-bold text-emerald-600 dark:text-emerald-400 block">
+                          <span className="font-bold text-olive-600 dark:text-olive-400 block">
                             {ht.pricePerNight?.amount || ht.pricePerNight ? `₹${(ht.pricePerNight?.amount || ht.pricePerNight).toLocaleString()}/nt` : 'Price unavailable'}
                           </span>
                           <button
@@ -459,19 +459,19 @@ const TripPilotChat = ({
             animate={{ opacity: 1, y: 0 }}
             className="flex items-start gap-2.5 py-2"
           >
-            <div className="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 bg-slate-900 text-teal-400 border border-slate-700/80">
+            <div className="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 bg-stone-900 text-secondary-400 border border-stone-700/80">
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
             </div>
-            <div className="flex-1 max-w-md rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 space-y-2.5 shadow-sm">
+            <div className="flex-1 max-w-md rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5 space-y-2.5 shadow-sm">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-teal-700 dark:text-teal-300">
+                <p className="text-xs font-semibold text-secondary-700 dark:text-secondary-300">
                   Planning itinerary, routes, and stays...
                 </p>
                 <span className="inline-flex items-center gap-1">
                   {[0, 1, 2].map((dot) => (
                     <motion.span
                       key={dot}
-                      className="h-1.5 w-1.5 rounded-sm bg-teal-500"
+                      className="h-1.5 w-1.5 rounded-sm bg-secondary-500"
                       animate={{ opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
                       transition={{ duration: 0.9, repeat: Infinity, delay: dot * 0.18 }}
                     />
@@ -493,7 +493,7 @@ const TripPilotChat = ({
           e.preventDefault();
           handleSendMessage();
         }}
-        className={`${isLanding ? 'flex flex-col gap-2 rounded-xl border border-[#E4E7EB] bg-[#F7F8F5] p-2.5 focus-within:border-[#16A6A1] focus-within:bg-white dark:border-slate-700 dark:bg-slate-800/60 dark:focus-within:bg-[#101D2C] transition-colors duration-200' : 'flex items-center gap-2 pt-1'}`}
+        className={`${isLanding ? 'flex flex-col gap-2 rounded-xl border border-[#E5DFD5] bg-[#F7F8F5] p-2.5 focus-within:border-[#C96B45] focus-within:bg-white dark:border-stone-700 dark:bg-stone-800/60 dark:focus-within:bg-[#1C1B18] transition-colors duration-200' : 'flex items-center gap-2 pt-1'}`}
       >
         <textarea
           rows={isLanding ? 2 : 1}
@@ -506,7 +506,7 @@ const TripPilotChat = ({
             }
           }}
           placeholder={isLanding ? 'Example: 5 days in Goa, flying from Ahmedabad, under ₹40,000' : "Ask TripPilot anything... e.g. 'Plan 5 days in Goa' or 'Add Dudhsagar Falls to Day 4'..."}
-          className={`${isLanding ? 'w-full resize-none border-0 bg-transparent px-3 py-2 text-sm leading-6' : 'flex-1 rounded-lg border border-[#DFD9D0] dark:border-[#2C3A50] bg-[#FAF8F5] dark:bg-[#0B111A] px-4 py-3 text-sm font-medium'} text-[#1A1917] dark:text-[#F5F1EB] placeholder-[#78716C] focus:outline-none focus:ring-1 focus:ring-[#226867]`}
+          className={`${isLanding ? 'w-full resize-none border-0 bg-transparent px-3 py-2 text-sm leading-6' : 'flex-1 rounded-lg border border-[#DED3C2] dark:border-[#3A362F] bg-[#F6F1E8] dark:bg-[#1F1D19] px-4 py-3 text-sm font-medium'} text-[#24231F] dark:text-[#F3EEE3] placeholder-[#8A8173] focus:outline-none focus:ring-1 focus:ring-[#B85C3B]`}
         />
         <Button
           type="submit"
@@ -522,7 +522,7 @@ const TripPilotChat = ({
 
       {/* Guest Mode Auth Prompt Strip */}
       {!isAuthenticated && chatLog.length > 2 && (
-        <div className="p-3 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 text-xs border border-slate-700">
+        <div className="p-3 rounded-xl bg-stone-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 text-xs border border-stone-700">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
             <span>
@@ -546,28 +546,28 @@ const TripPilotChat = ({
 
       {/* Provider Handoff Modal */}
       {handoffModalItem && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-6 max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-modal space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-stone-900 rounded-xl p-6 max-w-md w-full border border-stone-200 dark:border-stone-800 shadow-modal space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-stone-100 dark:border-stone-800">
               <span className="text-xs font-bold uppercase text-secondary-600 flex items-center gap-1">
                 <ExternalLink className="w-4 h-4" /> Provider Booking Link
               </span>
-              <button onClick={() => setHandoffModalItem(null)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setHandoffModalItem(null)} className="text-stone-400 hover:text-stone-600">
                 <X className="h-4 w-4" />
               </button>
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">{handoffModalItem.title}</h3>
-              <p className="text-xs text-slate-500">Review the provider's current availability and final price before booking.</p>
+              <h3 className="text-lg font-bold text-stone-900 dark:text-white">{handoffModalItem.title}</h3>
+              <p className="text-xs text-stone-500">Review the provider's current availability and final price before booking.</p>
             </div>
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 text-xs space-y-2">
+            <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800 text-xs space-y-2">
               <div className="flex justify-between">
-                <span className="text-slate-500">Provider Partner:</span>
-                <span className="font-bold text-slate-900 dark:text-white">{handoffModalItem.provider}</span>
+                <span className="text-stone-500">Provider Partner:</span>
+                <span className="font-bold text-stone-900 dark:text-white">{handoffModalItem.provider}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Price shown:</span>
-                <span className="font-bold text-emerald-600">{handoffModalItem.price}</span>
+                <span className="text-stone-500">Price shown:</span>
+                <span className="font-bold text-olive-600">{handoffModalItem.price}</span>
               </div>
             </div>
             <div className="space-y-2">
@@ -590,7 +590,7 @@ const TripPilotChat = ({
               <button
                 type="button"
                 onClick={() => setHandoffModalItem(null)}
-                className="w-full py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-700"
+                className="w-full py-2 rounded-xl text-xs font-semibold text-stone-500 hover:text-stone-700"
               >
                 Return to Conversation
               </button>

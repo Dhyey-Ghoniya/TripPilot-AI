@@ -228,10 +228,10 @@ const AdminDestinations = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white">
+          <h1 className="text-3xl font-black text-stone-900 dark:text-white">
             Destination Management
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
+          <p className="text-stone-500 dark:text-stone-400 text-xs sm:text-sm">
             Manage travel locations, categories, pricing, active status, and featured spots
           </p>
         </div>
@@ -279,14 +279,14 @@ const AdminDestinations = () => {
           <LoadingState message="Loading destination management records..." />
         ) : destinations.length === 0 ? (
           <div className="text-center py-12 space-y-3">
-            <MapPin className="w-12 h-12 text-slate-300 mx-auto" />
-            <h3 className="font-bold text-slate-700 dark:text-slate-300">No Destinations Found</h3>
-            <p className="text-xs text-slate-400">Click "Add New Destination" to create your first entry.</p>
+            <MapPin className="w-12 h-12 text-stone-300 mx-auto" />
+            <h3 className="font-bold text-stone-700 dark:text-stone-300">No Destinations Found</h3>
+            <p className="text-xs text-stone-400">Click "Add New Destination" to create your first entry.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-400 font-bold uppercase tracking-wider">
+              <thead className="border-b border-stone-200 dark:border-stone-800 text-stone-400 font-bold uppercase tracking-wider">
                 <tr>
                   <th className="pb-3 px-2">Destination</th>
                   <th className="pb-3 px-2">Category</th>
@@ -297,11 +297,11 @@ const AdminDestinations = () => {
                   <th className="pb-3 px-2 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
                 {destinations.map((dest) => {
                   const id = dest._id || dest.id;
                   return (
-                    <tr key={id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                    <tr key={id} className="hover:bg-stone-50 dark:hover:bg-stone-800/50 transition">
                       <td className="py-4 px-2">
                         <div className="flex items-center gap-3">
                           <img
@@ -310,8 +310,8 @@ const AdminDestinations = () => {
                             className="w-12 h-12 rounded-xl object-cover"
                           />
                           <div>
-                            <h4 className="font-bold text-slate-900 dark:text-white text-sm">{dest.name}</h4>
-                            <p className="text-[11px] text-slate-400">
+                            <h4 className="font-bold text-stone-900 dark:text-white text-sm">{dest.name}</h4>
+                            <p className="text-[11px] text-stone-400">
                               {dest.city}, {dest.state}
                             </p>
                           </div>
@@ -324,12 +324,12 @@ const AdminDestinations = () => {
                         </Badge>
                       </td>
 
-                      <td className="py-4 px-2 font-bold text-slate-800 dark:text-slate-200">
+                      <td className="py-4 px-2 font-bold text-stone-800 dark:text-stone-200">
                         ₹{dest.estimatedBudget?.minPerDay?.toLocaleString() || 2500} – ₹
                         {dest.estimatedBudget?.maxPerDay?.toLocaleString() || 5000}
                       </td>
 
-                      <td className="py-4 px-2 font-bold text-slate-800 dark:text-slate-200">
+                      <td className="py-4 px-2 font-bold text-stone-800 dark:text-stone-200">
                         ⭐ {dest.rating || 4.5}
                       </td>
 
@@ -339,7 +339,7 @@ const AdminDestinations = () => {
                           onClick={() => handleToggleStatus(dest)}
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold transition ${
                             dest.isActive
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                              ? 'bg-olive-100 text-olive-800 dark:bg-olive-950 dark:text-olive-300'
                               : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
                           }`}
                         >
@@ -354,7 +354,7 @@ const AdminDestinations = () => {
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold transition ${
                             dest.isFeatured
                               ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                              : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                              : 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-400'
                           }`}
                         >
                           {dest.isFeatured ? '★ Featured' : 'Standard'}
@@ -365,20 +365,20 @@ const AdminDestinations = () => {
                       <td className="py-4 px-2 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <Link to={`/destinations/${dest.slug}`}>
-                            <button className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" title="View Public Page">
+                            <button className="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800" title="View Public Page">
                               <Eye className="w-4 h-4" />
                             </button>
                           </Link>
                           <button
                             onClick={() => handleOpenEditModal(dest)}
-                            className="p-1.5 rounded-lg text-secondary-600 hover:bg-secondary-50 dark:hover:bg-slate-800"
+                            className="p-1.5 rounded-lg text-secondary-600 hover:bg-secondary-50 dark:hover:bg-stone-800"
                             title="Edit Destination"
                           >
                             <Edit className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => setDeletingDestination(dest)}
-                            className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-slate-800"
+                            className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-stone-800"
                             title="Delete Destination"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -495,7 +495,7 @@ const AdminDestinations = () => {
             />
           </div>
 
-          <div className="pt-4 flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-4 flex justify-end gap-3 border-t border-stone-100 dark:border-stone-800">
             <Button type="button" variant="outline" size="md" onClick={() => setIsFormModalOpen(false)}>
               Cancel
             </Button>
@@ -513,14 +513,14 @@ const AdminDestinations = () => {
         title="Confirm Delete Destination"
         maxWidth="max-w-md"
       >
-        <div className="space-y-4 py-2 text-sm text-slate-600 dark:text-slate-300">
+        <div className="space-y-4 py-2 text-sm text-stone-600 dark:text-stone-300">
           <p>
             Are you sure you want to delete <strong>{deletingDestination?.name}</strong>?
           </p>
           <p className="text-xs text-rose-500">
             This action will permanently delete the destination record and remove it from public search results and user wishlists.
           </p>
-          <div className="pt-2 flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-2 flex justify-end gap-3 border-t border-stone-100 dark:border-stone-800">
             <Button variant="outline" size="md" onClick={() => setDeletingDestination(null)}>
               Cancel
             </Button>

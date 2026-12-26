@@ -65,21 +65,21 @@ const Settings = () => {
   return (
     <div className="max-w-3xl mx-auto space-y-8 pb-12">
       <div>
-        <h1 className="text-3xl font-black text-slate-900 dark:text-white">Account Settings</h1>
-        <p className="text-slate-500 dark:text-slate-400 text-sm">
+        <h1 className="text-3xl font-black text-stone-900 dark:text-white">Account Settings</h1>
+        <p className="text-stone-500 dark:text-stone-400 text-sm">
           Manage your account security, notifications, and display preference
         </p>
       </div>
 
       {/* CHANGE PASSWORD CARD */}
       <Card className="p-8 space-y-6">
-        <div className="flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-center gap-3 pb-4 border-b border-stone-100 dark:border-stone-800">
           <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-500">
             <Key className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Change Password</h3>
-            <p className="text-xs text-slate-500">Update your security password for TripPilot AI</p>
+            <h3 className="text-lg font-bold text-stone-900 dark:text-white">Change Password</h3>
+            <p className="text-xs text-stone-500">Update your security password for TripPilot AI</p>
           </div>
         </div>
 
@@ -145,8 +145,8 @@ const Settings = () => {
       <Card className="p-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b-2 border-stone-900">
           <div>
-            <h4 className="font-bold text-base text-slate-900 dark:text-white">Display preference</h4>
-            <p className="text-xs text-slate-500">Choose light or dark appearance for this browser</p>
+            <h4 className="font-bold text-base text-stone-900 dark:text-white">Display preference</h4>
+            <p className="text-xs text-stone-500">Choose light or dark appearance for this browser</p>
           </div>
           <div role="group" aria-label="Display preference" className="flex gap-2">
             <Button variant={!isDark ? 'primary' : 'outline'} size="sm" aria-pressed={!isDark} onClick={() => isDark && toggleTheme()} icon={Sun}>
@@ -159,7 +159,7 @@ const Settings = () => {
         </div>
 
         <div className="space-y-4">
-          <h4 className="font-bold text-sm text-slate-900 dark:text-white">Notification Preferences</h4>
+          <h4 className="font-bold text-sm text-stone-900 dark:text-white">Notification Preferences</h4>
           <Checkbox
             label="Email Trip Reminders"
             defaultChecked

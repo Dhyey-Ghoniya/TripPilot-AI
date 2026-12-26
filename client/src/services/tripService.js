@@ -31,8 +31,12 @@ const tripService = {
 
   setSharing: async (id, isPublic) => api.put(`/trips/${id}/sharing`, { isPublic }),
   getInvite: async (id, rotate = false) => api.post(`/trips/${id}/invite`, { rotate }),
+  getInvitePreview: async (code) => api.get(`/trips/join/${encodeURIComponent(code)}`),
   joinTrip: async (code) => api.post(`/trips/join/${encodeURIComponent(code)}`),
   getCollaborators: async (id) => api.get(`/trips/${id}/collaborators`),
+  updateTripPrep: async (id, payload) => api.put(`/trips/${id}/prep`, payload),
+  saveGroupPreference: async (id, payload) => api.put(`/trips/${id}/group-preferences`, payload),
+  toggleGroupVote: async (id, payload) => api.post(`/trips/${id}/group-votes`, payload),
   addCollaborator: async (id, email, role = 'editor') => api.post(`/trips/${id}/collaborators`, { email, role }),
   removeCollaborator: async (id, userId) => api.delete(`/trips/${id}/collaborators/${userId}`),
   getConversation: async (id) => api.get(`/trips/${id}/conversation`),

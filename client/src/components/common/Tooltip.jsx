@@ -18,7 +18,7 @@ const Tooltip = ({ children, text, position = 'top' }) => {
     >
       {children}
       {isVisible && (
-        <div className={`absolute z-50 px-2.5 py-1 text-xs font-medium text-white bg-slate-900 dark:bg-slate-700 rounded-md shadow-md whitespace-nowrap pointer-events-none transition-opacity ${positions[position]}`}>
+        <div className={`absolute z-50 px-2.5 py-1 text-xs font-medium text-white bg-stone-900 dark:bg-stone-700 rounded-md shadow-md whitespace-nowrap pointer-events-none transition-opacity ${positions[position]}`}>
           {text}
         </div>
       )}

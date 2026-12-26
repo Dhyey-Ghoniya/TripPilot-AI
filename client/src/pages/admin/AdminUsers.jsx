@@ -86,10 +86,10 @@ const AdminUsers = () => {
     <div className="space-y-8 pb-12">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white">
+          <h1 className="text-3xl font-black text-stone-900 dark:text-white">
             User Accounts Management
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
+          <p className="text-stone-500 dark:text-stone-400 text-xs sm:text-sm">
             Manage user accounts, administrative privileges, and account active statuses
           </p>
         </div>
@@ -124,14 +124,14 @@ const AdminUsers = () => {
           <LoadingState message="Loading registered user accounts..." />
         ) : users.length === 0 ? (
           <div className="text-center py-12 space-y-3">
-            <Users className="w-12 h-12 text-slate-300 mx-auto" />
-            <h3 className="font-bold text-slate-700 dark:text-slate-300">No Users Found</h3>
-            <p className="text-xs text-slate-400">Try adjusting your search or role filter.</p>
+            <Users className="w-12 h-12 text-stone-300 mx-auto" />
+            <h3 className="font-bold text-stone-700 dark:text-stone-300">No Users Found</h3>
+            <p className="text-xs text-stone-400">Try adjusting your search or role filter.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-400 font-bold uppercase tracking-wider">
+              <thead className="border-b border-stone-200 dark:border-stone-800 text-stone-400 font-bold uppercase tracking-wider">
                 <tr>
                   <th className="pb-3 px-2">User Profile</th>
                   <th className="pb-3 px-2">Email</th>
@@ -141,9 +141,9 @@ const AdminUsers = () => {
                   <th className="pb-3 px-2 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
                 {users.map((u) => (
-                  <tr key={u._id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                  <tr key={u._id} className="hover:bg-stone-50 dark:hover:bg-stone-800/50 transition">
                     <td className="py-3.5 px-2">
                       <div className="flex items-center gap-3">
                         {u.avatar || u.profileImage ? (
@@ -153,20 +153,20 @@ const AdminUsers = () => {
                             className="w-9 h-9 rounded-full object-cover"
                           />
                         ) : (
-                          <div className="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold">
+                          <div className="w-9 h-9 rounded-full bg-stone-200 dark:bg-stone-800 flex items-center justify-center text-stone-600 dark:text-stone-300 font-bold">
                             {(u.firstName || u.name || 'U').charAt(0).toUpperCase()}
                           </div>
                         )}
                         <div>
-                          <h4 className="font-bold text-slate-900 dark:text-white text-sm">
+                          <h4 className="font-bold text-stone-900 dark:text-white text-sm">
                             {u.name || `${u.firstName || ''} ${u.lastName || ''}`}
                           </h4>
-                          <span className="text-[10px] text-slate-400 font-mono">ID: {u._id}</span>
+                          <span className="text-[10px] text-stone-400 font-mono">ID: {u._id}</span>
                         </div>
                       </div>
                     </td>
 
-                    <td className="py-3.5 px-2 font-medium text-slate-700 dark:text-slate-300">
+                    <td className="py-3.5 px-2 font-medium text-stone-700 dark:text-stone-300">
                       {u.email}
                     </td>
 
@@ -191,7 +191,7 @@ const AdminUsers = () => {
                         onClick={() => handleToggleStatus(u)}
                         className={`px-2.5 py-1 rounded-full text-[10px] font-bold transition ${
                           u.isActive
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                            ? 'bg-olive-100 text-olive-800 dark:bg-olive-950 dark:text-olive-300'
                             : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
                         }`}
                       >
@@ -199,7 +199,7 @@ const AdminUsers = () => {
                       </button>
                     </td>
 
-                    <td className="py-3.5 px-2 text-slate-400 font-medium">
+                    <td className="py-3.5 px-2 text-stone-400 font-medium">
                       {new Date(u.createdAt).toLocaleDateString()}
                     </td>
 
@@ -207,14 +207,14 @@ const AdminUsers = () => {
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => handleToggleStatus(u)}
-                          className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          className="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800"
                           title={u.isActive ? 'Deactivate Account' : 'Reactivate Account'}
                         >
-                          {u.isActive ? <UserX className="w-4 h-4 text-amber-500" /> : <UserCheck className="w-4 h-4 text-emerald-500" />}
+                          {u.isActive ? <UserX className="w-4 h-4 text-amber-500" /> : <UserCheck className="w-4 h-4 text-olive-500" />}
                         </button>
                         <button
                           onClick={() => setDeletingUser(u)}
-                          className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-slate-800"
+                          className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-stone-800"
                           title="Delete User Account"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -236,14 +236,14 @@ const AdminUsers = () => {
         title="Confirm User Account Deletion"
         maxWidth="max-w-md"
       >
-        <div className="space-y-4 py-2 text-sm text-slate-600 dark:text-slate-300">
+        <div className="space-y-4 py-2 text-sm text-stone-600 dark:text-stone-300">
           <p>
             Are you sure you want to delete user <strong>{deletingUser?.name || deletingUser?.email}</strong>?
           </p>
           <p className="text-xs text-rose-500">
             This action is permanent and will remove all login permissions for this account.
           </p>
-          <div className="pt-2 flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-2 flex justify-end gap-3 border-t border-stone-100 dark:border-stone-800">
             <Button variant="outline" size="md" onClick={() => setDeletingUser(null)}>
               Cancel
             </Button>

@@ -5,8 +5,8 @@ const Card = ({ children, className = '', hover = false, padding = 'p-6', ...pro
   return (
     <div
       className={cn(
-        'bg-white dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] rounded-lg shadow-soft transition-all duration-150',
-        hover && 'hover:-translate-y-0.5 hover:shadow-card hover:border-[#226867]/45 dark:hover:border-[#90D2D0]/45',
+        'bg-white dark:bg-[#25231E] border border-[#DED3C2] dark:border-[#3A362F] rounded-xl shadow-soft transition-all duration-300',
+        hover && 'hover:-translate-y-0.5 hover:shadow-card hover:border-[#B85C3B]/40 dark:hover:border-[#E8A87C]/35',
         padding,
         className
       )}

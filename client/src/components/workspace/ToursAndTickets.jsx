@@ -34,9 +34,9 @@ const ToursAndTickets = ({ destination }) => {
     <Card className="space-y-4 p-5">
       <div className="flex items-center gap-2">
         <Ticket className="h-5 w-5 text-secondary-600" />
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">Tours and tickets</h3>
+        <h3 className="text-lg font-bold text-stone-900 dark:text-white">Tours and tickets</h3>
       </div>
-      <p className="text-sm text-slate-600 dark:text-slate-400">
+      <p className="text-sm text-stone-600 dark:text-stone-400">
         Browse activities and attraction tickets in {place} on a booking partner.
       </p>
       <div className="flex flex-wrap gap-3">
@@ -46,15 +46,15 @@ const ToursAndTickets = ({ destination }) => {
             href={partner.url}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:border-secondary-500 hover:text-secondary-700 dark:border-slate-700 dark:text-slate-100 dark:hover:text-secondary-300"
+            className="inline-flex items-center gap-2 rounded-lg border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-800 transition-colors hover:border-secondary-500 hover:text-secondary-700 dark:border-stone-700 dark:text-stone-100 dark:hover:text-secondary-300"
           >
             Search {partner.providerName}
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
         ))}
       </div>
-      {linkData.affiliateDisclosure && <p className="text-xs text-slate-500 dark:text-slate-400">Some links may earn TripPilot a commission at no extra cost to you.</p>}
-      <p className="text-xs text-slate-500 dark:text-slate-400">
+      {linkData.affiliateDisclosure && <p className="text-xs text-stone-500 dark:text-stone-400">Some links may earn TripPilot a commission at no extra cost to you.</p>}
+      <p className="text-xs text-stone-500 dark:text-stone-400">
         These links open the partner site. Prices and availability are shown there, not here.
       </p>
     </Card>

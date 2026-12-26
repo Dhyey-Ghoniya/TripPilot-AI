@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Sparkles,
   Search,
@@ -22,6 +23,7 @@ import Modal from '../../components/common/Modal';
 import exploreService from '../../services/exploreService';
 import useWishlist from '../../hooks/useWishlist';
 import { getProxiedImageUrl } from '../../utils/imageUrl';
+import { StaggerItem, TextReveal } from '../../components/common/MotionPrimitives';
 
 const CATEGORY_CHIPS = [
   { id: 'All', label: 'All India' },
@@ -128,8 +130,8 @@ const Explore = () => {
   if (isLoading) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col items-center justify-center gap-4">
-        <div className="w-10 h-10 border-4 border-[#226867] border-t-transparent rounded-full animate-spin" />
-        <span className="text-sm font-medium text-[#57534E] dark:text-[#C4C6CC]">Loading India Discovery Desk...</span>
+        <div className="w-10 h-10 border-4 border-[#B85C3B] border-t-transparent rounded-full animate-spin" />
+        <span className="text-sm font-medium text-[#6B6257] dark:text-[#C4BCAF]">Loading India Discovery Desk...</span>
       </div>
     );
   }
@@ -137,16 +139,18 @@ const Explore = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 space-y-12 pb-20">
       {/* Header & Search */}
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-2 max-w-2xl">
-            <span className="text-xs font-semibold text-[#226867] dark:text-[#90D2D0] uppercase tracking-wider">
+      <section className="relative overflow-hidden rounded-2xl border border-[#DED3C2] dark:border-[#3A362F] bg-[#EFE8DA] dark:bg-[#25231E] p-5 sm:p-8 flex flex-col gap-6">
+        <div className="pointer-events-none absolute inset-0 bg-editorial-grid opacity-60" aria-hidden="true" />
+        <div className="relative flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-col gap-2.5 max-w-2xl">
+            <span className="section-kicker self-start">
+              <Compass className="h-3.5 w-3.5" aria-hidden="true" />
               Unrestricted India Discovery
             </span>
-            <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] text-balance">
-              Search any place in India.
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#24231F] dark:text-[#F3EEE3] text-balance">
+              <TextReveal text="Search any place in India." highlightWord="India." highlightClass="text-gradient-teal" />
             </h1>
-            <p className="text-sm sm:text-base text-[#57534E] dark:text-[#C4C6CC]">
+            <p className="text-sm sm:text-base text-[#6B6257] dark:text-[#C4BCAF]">
               Cities, villages, beaches, waterfalls, islands, or mountain passes: TripPilot AI researches any Indian location dynamically.
             </p>
           </div>
@@ -154,9 +158,9 @@ const Explore = () => {
           <button
             type="button"
             onClick={() => setShowMapPanel((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-lg bg-white dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] px-4 py-2.5 text-sm font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] hover:border-[#226867] transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-white dark:bg-[#25231E] border border-[#DED3C2] dark:border-[#3A362F] px-4 py-2.5 text-sm font-semibold text-[#24231F] dark:text-[#F3EEE3] hover:border-[#B85C3B] transition-colors"
           >
-            <MapIcon className="w-4 h-4 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
+            <MapIcon className="w-4 h-4 text-[#B85C3B] dark:text-[#E8A87C]" aria-hidden="true" />
             <span>{showMapPanel ? 'Hide Map View' : 'Open Map View'}</span>
           </button>
         </div>
@@ -167,20 +171,20 @@ const Explore = () => {
             e.preventDefault();
             handleRunAiDiscovery();
           }}
-          className="relative flex items-center"
+          className="relative flex items-center group"
         >
-          <Search className="w-5 h-5 text-[#226867] dark:text-[#90D2D0] absolute left-4 pointer-events-none" aria-hidden="true" />
+          <Search className="w-5 h-5 text-[#B85C3B] dark:text-[#E8A87C] absolute left-4 pointer-events-none" aria-hidden="true" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search any city, village, beach, waterfall, mountain or place in India..."
-            className="w-full rounded-lg border border-[#DFD9D0] dark:border-[#2C3A50] bg-white dark:bg-[#151F2E] pl-12 pr-36 py-3.5 text-sm sm:text-base text-[#1A1917] dark:text-[#F5F1EB] placeholder-[#78716C] shadow-soft focus:border-[#226867] focus:ring-1 focus:ring-[#226867] focus:outline-none"
+            className="w-full rounded-lg border border-[#DED3C2] dark:border-[#3A362F] bg-white dark:bg-[#25231E] pl-12 pr-36 py-3.5 text-sm sm:text-base text-[#24231F] dark:text-[#F3EEE3] placeholder-[#8A8173] shadow-soft focus:border-[#B85C3B] focus:ring-1 focus:ring-[#B85C3B] focus:outline-none"
           />
           <button
             type="submit"
             disabled={isAiLoading || !searchQuery.trim()}
-            className="absolute right-2 rounded-lg bg-[#0F1E2E] hover:bg-[#226867] disabled:opacity-50 text-white dark:bg-[#90D2D0] dark:text-[#003736] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors"
+            className="absolute right-2 rounded-lg bg-[#24231F] hover:bg-[#B85C3B] disabled:opacity-50 text-white dark:bg-[#E8A87C] dark:text-[#2A1A12] px-4 py-2 text-xs sm:text-sm font-semibold transition-colors"
           >
             {isAiLoading ? 'Researching...' : 'Research Place'}
           </button>
@@ -188,8 +192,8 @@ const Explore = () => {
 
         {/* India-only alert banner when triggered */}
         {intlWarning && (
-          <div role="alert" className="rounded-lg bg-[#FFEDE5] dark:bg-[#753400]/50 border border-[#D97736]/40 p-4 flex items-start gap-3">
-            <Info className="w-5 h-5 text-[#B95E1E] dark:text-[#FFB68C] shrink-0 mt-0.5" aria-hidden="true" />
+          <div role="alert" className="rounded-lg bg-[#FFEDE5] dark:bg-[#753400]/50 border border-[#D47A45]/40 p-4 flex items-start gap-3">
+            <Info className="w-5 h-5 text-[#9C4A2E] dark:text-[#FFB68C] shrink-0 mt-0.5" aria-hidden="true" />
             <div className="flex flex-col gap-0.5">
               <span className="text-xs font-semibold text-[#532200] dark:text-[#FFEDE5]">India-only destination engine</span>
               <p className="text-xs text-[#532200] dark:text-[#FFB68C]">{intlWarning}</p>
@@ -199,19 +203,19 @@ const Explore = () => {
 
         {/* Dynamic Custom Place Quick Action */}
         {searchQuery.trim().length >= 2 && (
-          <div className="rounded-lg bg-white dark:bg-[#151F2E] border border-[#226867] p-5 flex flex-wrap items-center justify-between gap-4 shadow-soft">
+          <div className="rounded-lg bg-white dark:bg-[#25231E] border border-[#B85C3B] p-5 flex flex-wrap items-center justify-between gap-4 shadow-soft">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-lg bg-[#E6F4F3] dark:bg-[#00504F] text-[#226867] dark:text-[#90D2D0] flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-lg bg-[#F6E7DD] dark:bg-[#6E3320] text-[#B85C3B] dark:text-[#E8A87C] flex items-center justify-center shrink-0">
                 <Compass className="w-5 h-5" aria-hidden="true" />
               </div>
               <div className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-headline text-base font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                  <h2 className="font-headline text-base font-semibold text-[#24231F] dark:text-[#F3EEE3]">
                     {searchQuery.trim()} (India)
                   </h2>
                   <Badge variant="secondary" size="xs">Live Dynamic Resolution</Badge>
                 </div>
-                <p className="text-xs text-[#57534E] dark:text-[#C4C6CC]">
+                <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF]">
                   Ready to plan attractions, nearby stays, restaurants, weather, and INR budget for this Indian destination.
                 </p>
               </div>
@@ -222,7 +226,7 @@ const Explore = () => {
               </Button>
               <Link
                 to={`/plan-trip?destination=${encodeURIComponent(searchQuery.trim())}`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F1E2E] hover:bg-[#226867] text-white dark:bg-[#90D2D0] dark:text-[#003736] px-4 py-2 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#24231F] hover:bg-[#B85C3B] text-white dark:bg-[#E8A87C] dark:text-[#2A1A12] px-4 py-2 text-xs font-semibold transition-colors"
               >
                 <span>Plan a Trip</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -241,12 +245,20 @@ const Explore = () => {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${active
-                  ? 'bg-[#0F1E2E] text-white dark:bg-[#90D2D0] dark:text-[#003736]'
-                  : 'bg-white dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] text-[#1A1917] dark:text-[#F5F1EB] hover:border-[#226867]'
+                className={`relative rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 ${active
+                  ? 'text-white dark:text-[#2A1A12]'
+                  : 'bg-white dark:bg-[#25231E] border border-[#DED3C2] dark:border-[#3A362F] text-[#24231F] dark:text-[#F3EEE3] hover:border-[#B85C3B] hover:-translate-y-px'
                   }`}
               >
-                {cat.label}
+                {active && (
+                  <motion.span
+                    layoutId="explore-chip-bg"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-lg bg-[#24231F] dark:bg-[#E8A87C]"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative">{cat.label}</span>
               </button>
             );
           })}
@@ -255,9 +267,9 @@ const Explore = () => {
 
       {/* Interactive Map Discovery Panel */}
       {showMapPanel && (
-        <section className="rounded-xl bg-[#F5F1EB] dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] p-6 flex flex-col gap-4">
+        <section className="rounded-xl bg-[#EFE8DA] dark:bg-[#25231E] border border-[#DED3C2] dark:border-[#3A362F] p-6 flex flex-col gap-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+            <h2 className="font-headline text-lg font-semibold text-[#24231F] dark:text-[#F3EEE3]">
               India Geographic Discovery Pins
             </h2>
             <Badge variant="secondary" size="sm">{recommendedForYou.length} Destinations Loaded</Badge>
@@ -268,16 +280,16 @@ const Explore = () => {
                 type="button"
                 key={d._id || d.name}
                 onClick={() => navigate(`/destinations/${d.slug || d._id}`)}
-                className="p-3.5 rounded-lg bg-white dark:bg-[#0B111A] border border-[#DFD9D0] dark:border-[#2C3A50] hover:border-[#226867] text-left transition-colors space-y-1"
+                className="p-3.5 rounded-lg bg-white dark:bg-[#1F1D19] border border-[#DED3C2] dark:border-[#3A362F] hover:border-[#B85C3B] text-left transition-colors space-y-1"
               >
                 <div className="flex items-center justify-between gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0] shrink-0" aria-hidden="true" />
-                  <span className="font-mono text-[10px] font-semibold text-[#1B4332] dark:text-[#90D2D0]">
+                  <MapPin className="w-3.5 h-3.5 text-[#B85C3B] dark:text-[#E8A87C] shrink-0" aria-hidden="true" />
+                  <span className="font-mono text-[10px] font-semibold text-[#1B4332] dark:text-[#E8A87C]">
                     {d.matchScore || 90}% match
                   </span>
                 </div>
-                <p className="text-sm font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] truncate">{d.name}</p>
-                <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] truncate">{d.state || d.country}</p>
+                <p className="text-sm font-semibold text-[#24231F] dark:text-[#F3EEE3] truncate">{d.name}</p>
+                <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF] truncate">{d.state || d.country}</p>
               </button>
             ))}
           </div>
@@ -286,12 +298,12 @@ const Explore = () => {
 
       {/* Recommended / Filtered Destinations Grid */}
       <section className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DED3C2] dark:border-[#3A362F] pb-4">
           <div>
-            <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+            <h2 className="font-headline text-2xl font-semibold text-[#24231F] dark:text-[#F3EEE3]">
               Recommended Indian Destinations
             </h2>
-            <p className="text-xs text-[#57534E] dark:text-[#C4C6CC]">
+            <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF]">
               Matched from TripPilot discovery data and real location photography
             </p>
           </div>
@@ -299,14 +311,15 @@ const Explore = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredDestinations.map((dest) => {
+          {filteredDestinations.map((dest, idx) => {
             const id = dest._id;
             return (
+              <StaggerItem key={id || dest.name} index={idx} className="h-full">
               <article
                 key={id || dest.name}
-                className="group rounded-lg bg-white dark:bg-[#151F2E] border border-[#DFD9D0] dark:border-[#2C3A50] overflow-hidden shadow-soft hover:shadow-card transition-all duration-150 hover:-translate-y-0.5 flex flex-col h-full"
+                className="group rounded-lg bg-white dark:bg-[#25231E] border border-[#DED3C2] dark:border-[#3A362F] overflow-hidden shadow-soft hover:shadow-card transition-all duration-150 hover:-translate-y-0.5 flex flex-col h-full"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-[#EFEAE2] dark:bg-[#1B2638] relative">
+                <div className="aspect-[4/3] overflow-hidden bg-[#E8DDCC] dark:bg-[#2E2B25] relative">
                   <img
                     src={getProxiedImageUrl(dest.coverImage || dest.images?.[0])}
                     alt={dest.name}
@@ -320,7 +333,7 @@ const Explore = () => {
                     loading="lazy"
                   />
                   {dest.matchScore && (
-                    <span className="absolute top-3 left-3 rounded-md bg-white/95 dark:bg-[#151F2E]/95 text-[#1B4332] dark:text-[#90D2D0] px-2.5 py-1 text-[11px] font-semibold border border-[#DFD9D0] dark:border-[#2C3A50]">
+                    <span className="absolute top-3 left-3 rounded-md bg-white/95 dark:bg-[#25231E]/95 text-[#1B4332] dark:text-[#E8A87C] px-2.5 py-1 text-[11px] font-semibold border border-[#DED3C2] dark:border-[#3A362F]">
                       {dest.matchScore}% Match
                     </span>
                   )}
@@ -328,7 +341,7 @@ const Explore = () => {
                     type="button"
                     onClick={() => toggleWishlist(id, dest.name)}
                     aria-label={isSaved(id) ? 'Remove from wishlist' : 'Save to wishlist'}
-                    className="absolute top-3 right-3 p-2 rounded-lg bg-white/95 dark:bg-[#151F2E]/95 border border-[#DFD9D0] dark:border-[#2C3A50] text-[#57534E] hover:text-[#BA1A1A] transition-colors"
+                    className="absolute top-3 right-3 p-2 rounded-lg bg-white/95 dark:bg-[#25231E]/95 border border-[#DED3C2] dark:border-[#3A362F] text-[#6B6257] hover:text-[#BA1A1A] transition-colors"
                   >
                     <Heart className={`w-4 h-4 ${isSaved(id) ? 'fill-[#BA1A1A] text-[#BA1A1A]' : ''}`} />
                   </button>
@@ -337,38 +350,38 @@ const Explore = () => {
                 <div className="p-5 flex flex-col flex-1 justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex items-baseline justify-between gap-2">
-                      <h3 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] group-hover:text-[#226867] dark:group-hover:text-[#90D2D0] transition-colors">
+                      <h3 className="font-headline text-lg font-semibold text-[#24231F] dark:text-[#F3EEE3] group-hover:text-[#B85C3B] dark:group-hover:text-[#E8A87C] transition-colors">
                         {dest.name}
                       </h3>
-                      <span className="font-mono text-xs text-[#57534E] dark:text-[#C4C6CC] shrink-0">
+                      <span className="font-mono text-xs text-[#6B6257] dark:text-[#C4BCAF] shrink-0">
                         {dest.state || dest.country}
                       </span>
                     </div>
-                    <p className="text-sm text-[#57534E] dark:text-[#C4C6CC] line-clamp-2">
+                    <p className="text-sm text-[#6B6257] dark:text-[#C4BCAF] line-clamp-2">
                       {dest.shortDescription}
                     </p>
                     {dest.recommendationReason && (
-                      <div className="mt-2 p-2.5 rounded-md bg-[#E6F4F3] dark:bg-[#00504F]/40 text-[#003736] dark:text-[#ABEFED] text-xs font-medium flex items-center gap-2">
-                        <Zap className="w-3.5 h-3.5 text-[#226867] dark:text-[#90D2D0] shrink-0" aria-hidden="true" />
+                      <div className="mt-2 p-2.5 rounded-md bg-[#F6E7DD] dark:bg-[#6E3320]/40 text-[#2A1A12] dark:text-[#F2D3BC] text-xs font-medium flex items-center gap-2">
+                        <Zap className="w-3.5 h-3.5 text-[#B85C3B] dark:text-[#E8A87C] shrink-0" aria-hidden="true" />
                         <span className="truncate">{dest.recommendationReason}</span>
                       </div>
                     )}
                   </div>
 
-                  <div className="pt-3 border-t border-[#DFD9D0] dark:border-[#2C3A50] flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs text-[#57534E] dark:text-[#C4C6CC]">
+                  <div className="pt-3 border-t border-[#DED3C2] dark:border-[#3A362F] flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs text-[#6B6257] dark:text-[#C4BCAF]">
                       ~{formatCurrency(dest.estimatedBudget?.maxPerDay || 4000)}/day
                     </span>
                     <div className="flex items-center gap-2">
                       <Link
                         to={`/destinations/${dest.slug || id}`}
-                        className="rounded-lg bg-[#F5F1EB] dark:bg-[#1B2638] px-3 py-1.5 text-xs font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] hover:bg-[#EFEAE2]"
+                        className="rounded-lg bg-[#EFE8DA] dark:bg-[#2E2B25] px-3 py-1.5 text-xs font-semibold text-[#24231F] dark:text-[#F3EEE3] hover:bg-[#E8DDCC]"
                       >
                         Explore
                       </Link>
                       <Link
                         to={`/plan-trip?destination=${encodeURIComponent(dest.name)}`}
-                        className="rounded-lg bg-[#0F1E2E] hover:bg-[#226867] text-white dark:bg-[#90D2D0] dark:text-[#003736] px-3 py-1.5 text-xs font-semibold transition-colors"
+                        className="rounded-lg bg-[#24231F] hover:bg-[#B85C3B] text-white dark:bg-[#E8A87C] dark:text-[#2A1A12] px-3 py-1.5 text-xs font-semibold transition-colors"
                       >
                         Plan a Trip
                       </Link>
@@ -376,6 +389,7 @@ const Explore = () => {
                   </div>
                 </div>
               </article>
+              </StaggerItem>
             );
           })}
         </div>
@@ -384,9 +398,9 @@ const Explore = () => {
       {/* AI Discoveries */}
       {aiDiscoveries.length > 0 && (
         <section className="space-y-6">
-          <div className="border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-4 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
-            <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">AI Discoveries</h2>
+          <div className="border-b border-[#DED3C2] dark:border-[#3A362F] pb-4 flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-[#B85C3B] dark:text-[#E8A87C]" aria-hidden="true" />
+            <h2 className="font-headline text-2xl font-semibold text-[#24231F] dark:text-[#F3EEE3]">AI Discoveries</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -394,8 +408,8 @@ const Explore = () => {
               <Card key={disc.id} className="p-6 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
                   <Badge variant="accent" size="xs">{disc.badge}</Badge>
-                  <h3 className="font-headline text-base font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">{disc.title}</h3>
-                  <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] leading-relaxed">{disc.description}</p>
+                  <h3 className="font-headline text-base font-semibold text-[#24231F] dark:text-[#F3EEE3]">{disc.title}</h3>
+                  <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF] leading-relaxed">{disc.description}</p>
                 </div>
                 <Button
                   variant="secondary"
@@ -418,9 +432,9 @@ const Explore = () => {
       {/* Travel Collections */}
       {travelCollections.length > 0 && (
         <section className="space-y-6">
-          <div className="border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-4 flex items-center gap-2">
-            <Layers className="w-5 h-5 text-[#226867] dark:text-[#90D2D0]" aria-hidden="true" />
-            <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Travel Collections</h2>
+          <div className="border-b border-[#DED3C2] dark:border-[#3A362F] pb-4 flex items-center gap-2">
+            <Layers className="w-5 h-5 text-[#B85C3B] dark:text-[#E8A87C]" aria-hidden="true" />
+            <h2 className="font-headline text-2xl font-semibold text-[#24231F] dark:text-[#F3EEE3]">Travel Collections</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -429,7 +443,7 @@ const Explore = () => {
                 type="button"
                 key={coll.id}
                 onClick={() => handleRunAiDiscovery(`Show ${coll.title} destinations in India`)}
-                className="relative rounded-xl overflow-hidden h-64 group text-left border border-[#DFD9D0] dark:border-[#2C3A50] shadow-soft"
+                className="relative rounded-xl overflow-hidden h-64 group text-left border border-[#DED3C2] dark:border-[#3A362F] shadow-soft"
               >
                 <img
                   src={getProxiedImageUrl(coll.coverImage)}
@@ -442,16 +456,16 @@ const Explore = () => {
                   }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1E2E]/95 via-[#0F1E2E]/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#24231F]/95 via-[#24231F]/40 to-transparent" />
                 <div className="absolute top-4 left-4">
-                  <span className="px-2.5 py-1 rounded-md bg-white/90 text-[#0F1E2E] text-[11px] font-semibold">
+                  <span className="px-2.5 py-1 rounded-md bg-white/90 text-[#24231F] text-[11px] font-semibold">
                     {coll.tag}
                   </span>
                 </div>
                 <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
-                  <span className="font-mono text-xs text-[#90D2D0] block">{coll.destinationCount} Destinations</span>
+                  <span className="font-mono text-xs text-[#E8A87C] block">{coll.destinationCount} Destinations</span>
                   <h3 className="font-headline text-xl font-semibold">{coll.title}</h3>
-                  <p className="text-xs text-slate-200 line-clamp-1">{coll.subtitle}</p>
+                  <p className="text-xs text-stone-200 line-clamp-1">{coll.subtitle}</p>
                 </div>
               </button>
             ))}
@@ -462,15 +476,15 @@ const Explore = () => {
       {/* Popular Experiences & Weekend Ideas */}
       {popularExperiences.length > 0 && (
         <section className="space-y-6">
-          <div className="border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-4 flex items-center gap-2">
-            <Star className="w-5 h-5 text-[#D97736]" aria-hidden="true" />
-            <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Popular Experiences</h2>
+          <div className="border-b border-[#DED3C2] dark:border-[#3A362F] pb-4 flex items-center gap-2">
+            <Star className="w-5 h-5 text-[#D47A45]" aria-hidden="true" />
+            <h2 className="font-headline text-2xl font-semibold text-[#24231F] dark:text-[#F3EEE3]">Popular Experiences</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {popularExperiences.map((exp) => (
               <Card key={exp.id} padding="p-0" className="overflow-hidden flex flex-col justify-between">
-                <div className="relative h-40 overflow-hidden bg-[#EFEAE2] dark:bg-[#1B2638]">
+                <div className="relative h-40 overflow-hidden bg-[#E8DDCC] dark:bg-[#2E2B25]">
                   <img
                     src={getProxiedImageUrl(exp.coverImage)}
                     alt={exp.title}
@@ -482,24 +496,24 @@ const Explore = () => {
                     }}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-[#0F1E2E]/90 text-white text-[11px] font-semibold flex items-center gap-1">
-                    <Star className="w-3 h-3 text-[#D97736] fill-current" aria-hidden="true" />
+                  <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-[#24231F]/90 text-white text-[11px] font-semibold flex items-center gap-1">
+                    <Star className="w-3 h-3 text-[#D47A45] fill-current" aria-hidden="true" />
                     <span>{exp.rating}</span>
                   </div>
                 </div>
                 <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div className="space-y-1">
-                    <span className="text-[11px] font-semibold uppercase text-[#78716C] dark:text-[#8E9196]">
+                    <span className="text-[11px] font-semibold uppercase text-[#8A8173] dark:text-[#9A9184]">
                       {exp.category} - {exp.location}
                     </span>
-                    <h4 className="text-sm font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] line-clamp-2">{exp.title}</h4>
+                    <h4 className="text-sm font-semibold text-[#24231F] dark:text-[#F3EEE3] line-clamp-2">{exp.title}</h4>
                   </div>
-                  <div className="pt-2 border-t border-[#DFD9D0] dark:border-[#2C3A50] flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-1 text-[#57534E] dark:text-[#C4C6CC]">
+                  <div className="pt-2 border-t border-[#DED3C2] dark:border-[#3A362F] flex items-center justify-between text-xs">
+                    <span className="flex items-center gap-1 text-[#6B6257] dark:text-[#C4BCAF]">
                       <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                       {Math.round(exp.durationMinutes / 60)}h
                     </span>
-                    <span className="font-mono font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                    <span className="font-mono font-semibold text-[#24231F] dark:text-[#F3EEE3]">
                       {formatCurrency(exp.estimatedCost)}
                     </span>
                   </div>
@@ -512,9 +526,9 @@ const Explore = () => {
 
       {weekendIdeas.length > 0 && (
         <section className="space-y-6">
-          <div className="border-b border-[#DFD9D0] dark:border-[#2C3A50] pb-4 flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-[#1B4332] dark:text-[#90D2D0]" aria-hidden="true" />
-            <h2 className="font-headline text-2xl font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">Weekend Ideas</h2>
+          <div className="border-b border-[#DED3C2] dark:border-[#3A362F] pb-4 flex items-center gap-2">
+            <Calendar className="w-5 h-5 text-[#1B4332] dark:text-[#E8A87C]" aria-hidden="true" />
+            <h2 className="font-headline text-2xl font-semibold text-[#24231F] dark:text-[#F3EEE3]">Weekend Ideas</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -523,15 +537,15 @@ const Explore = () => {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <Badge variant="emerald" size="xs">{idea.quickTag}</Badge>
-                    <span className="font-mono text-xs text-[#57534E] dark:text-[#C4C6CC]">{idea.idealDays} Days</span>
+                    <span className="font-mono text-xs text-[#6B6257] dark:text-[#C4BCAF]">{idea.idealDays} Days</span>
                   </div>
-                  <h3 className="font-headline text-lg font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">{idea.name}</h3>
-                  <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] line-clamp-2">{idea.shortDescription}</p>
+                  <h3 className="font-headline text-lg font-semibold text-[#24231F] dark:text-[#F3EEE3]">{idea.name}</h3>
+                  <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF] line-clamp-2">{idea.shortDescription}</p>
                 </div>
-                <div className="pt-3 border-t border-[#DFD9D0] dark:border-[#2C3A50] flex items-center justify-between">
+                <div className="pt-3 border-t border-[#DED3C2] dark:border-[#3A362F] flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] text-[#78716C] block font-semibold uppercase">Total Trip Est.</span>
-                    <span className="font-mono text-base font-semibold text-[#1B4332] dark:text-[#90D2D0]">
+                    <span className="text-[10px] text-[#8A8173] block font-semibold uppercase">Total Trip Est.</span>
+                    <span className="font-mono text-base font-semibold text-[#1B4332] dark:text-[#E8A87C]">
                       {formatCurrency(idea.estimatedTotalBudget)}
                     </span>
                   </div>
@@ -559,20 +573,20 @@ const Explore = () => {
         <div className="space-y-5 py-2">
           {isAiLoading ? (
             <div className="p-12 flex flex-col items-center justify-center space-y-3">
-              <div className="w-9 h-9 border-3 border-[#226867] border-t-transparent rounded-full animate-spin" />
-              <span className="text-xs text-[#57534E] font-semibold">Researching Indian destination matches...</span>
+              <div className="w-9 h-9 border-3 border-[#B85C3B] border-t-transparent rounded-full animate-spin" />
+              <span className="text-xs text-[#6B6257] font-semibold">Researching Indian destination matches...</span>
             </div>
           ) : aiResult ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-lg bg-[#F5F1EB] dark:bg-[#0B111A] border border-[#DFD9D0] dark:border-[#2C3A50] space-y-1">
-                <span className="text-[11px] font-semibold text-[#226867] dark:text-[#90D2D0] uppercase tracking-wider">
+              <div className="p-4 rounded-lg bg-[#EFE8DA] dark:bg-[#1F1D19] border border-[#DED3C2] dark:border-[#3A362F] space-y-1">
+                <span className="text-[11px] font-semibold text-[#B85C3B] dark:text-[#E8A87C] uppercase tracking-wider">
                   Discovery Response
                 </span>
-                <p className="font-semibold text-[#0F1E2E] dark:text-[#F5F1EB] text-sm">{aiResult.message}</p>
+                <p className="font-semibold text-[#24231F] dark:text-[#F3EEE3] text-sm">{aiResult.message}</p>
               </div>
 
               <div className="space-y-3">
-                <h4 className="text-xs font-semibold text-[#78716C] uppercase tracking-wider">
+                <h4 className="text-xs font-semibold text-[#8A8173] uppercase tracking-wider">
                   Matches Found ({aiResult.results?.length || 0})
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -581,7 +595,7 @@ const Explore = () => {
                     return (
                       <Card key={idx} padding="p-4" className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-[#0F1E2E] dark:text-[#F5F1EB]">
+                          <span className="text-sm font-semibold text-[#24231F] dark:text-[#F3EEE3]">
                             {dest.name || item.title}
                           </span>
                           {item.estimatedTotal4DayCost && (
@@ -589,14 +603,14 @@ const Explore = () => {
                           )}
                         </div>
                         {item.highlights && (
-                          <ul className="text-xs text-[#57534E] dark:text-[#C4C6CC] space-y-1 list-disc pl-4">
+                          <ul className="text-xs text-[#6B6257] dark:text-[#C4BCAF] space-y-1 list-disc pl-4">
                             {item.highlights.map((h, i) => (
                               <li key={i}>{h}</li>
                             ))}
                           </ul>
                         )}
                         {dest.shortDescription && (
-                          <p className="text-xs text-[#57534E] dark:text-[#C4C6CC] line-clamp-2">{dest.shortDescription}</p>
+                          <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF] line-clamp-2">{dest.shortDescription}</p>
                         )}
                         <div className="pt-2 flex justify-end">
                           <Button
@@ -617,7 +631,7 @@ const Explore = () => {
               </div>
             </div>
           ) : (
-            <span className="text-xs text-[#57534E]">No results found.</span>
+            <span className="text-xs text-[#6B6257]">No results found.</span>
           )}
         </div>
       </Modal>

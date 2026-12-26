@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Search,
   Filter,
@@ -104,13 +105,15 @@ const AttractionsExplorer = () => {
   const remainingSpots = activities.slice(4);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 py-8 px-4 sm:px-6 lg:px-8 transition-colors space-y-10">
+    <div className="min-h-screen bg-[#F6F1E8] dark:bg-[#1F1D19] py-8 px-4 sm:px-6 lg:px-8 transition-colors space-y-10">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Header Hero Section */}
-        <div className="relative pt-10 pb-12 px-6 sm:px-10 bg-slate-950 text-white rounded-xl overflow-hidden border border-slate-800">
+        <div className="relative pt-10 pb-12 px-6 sm:px-10 bg-[#24231F] text-white rounded-2xl overflow-hidden border border-[#3A362F] shadow-card animate-fadeUp">
+          <div className="pointer-events-none absolute inset-0 bg-editorial-grid-dark opacity-60" aria-hidden="true" />
+          <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-lg bg-[#B85C3B]/35 blur-3xl" aria-hidden="true" />
           <div className="relative z-10 max-w-4xl mx-auto text-center space-y-4">
-            <p className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold bg-secondary-900/50 text-secondary-200 border border-secondary-700/40">
-              <Sparkles className="w-3.5 h-3.5 text-secondary-400" />
+            <p className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold bg-[#B85C3B]/20 text-[#F2D3BC] border border-secondary-700/40">
+              <Sparkles className="w-3.5 h-3.5 text-[#B85C3B] dark:text-[#E8A87C]" />
               <span>14 activity categories</span>
             </p>
 
@@ -118,7 +121,7 @@ const AttractionsExplorer = () => {
               Find activities that fit the day you already planned
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base text-stone-300 max-w-2xl mx-auto leading-relaxed">
               Sightseeing, food walks, heritage sites, and outdoor stops with visit time and typical ticket cost.
             </p>
 
@@ -126,23 +129,23 @@ const AttractionsExplorer = () => {
             <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
               <button
                 onClick={() => handleAiRecommendation('Best 2-hour morning outdoor experiences')}
-                className="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-secondary-600/30 border border-slate-700 text-xs font-medium text-slate-200 hover:text-white transition-all"
+                className="px-3 py-1.5 rounded-xl bg-[#2E2B25]/80 hover:bg-[#B85C3B]/30 border border-white/15 text-xs font-medium text-stone-200 hover:text-white transition-all"
               >
                 <Sun className="w-3.5 h-3.5 inline mr-1 text-amber-400" />
                 "Best morning outdoor spots"
               </button>
               <button
                 onClick={() => handleAiRecommendation('All-weather indoor museums & shopping')}
-                className="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-secondary-600/30 border border-slate-700 text-xs font-medium text-slate-200 hover:text-white transition-all"
+                className="px-3 py-1.5 rounded-xl bg-[#2E2B25]/80 hover:bg-[#B85C3B]/30 border border-white/15 text-xs font-medium text-stone-200 hover:text-white transition-all"
               >
-                <CloudSun className="w-3.5 h-3.5 inline mr-1 text-teal-400" />
+                <CloudSun className="w-3.5 h-3.5 inline mr-1 text-secondary-400" />
                 "Indoor & museum highlights"
               </button>
               <button
                 onClick={() => handleAiRecommendation('Nightlife & evening sunset views')}
-                className="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-secondary-600/30 border border-slate-700 text-xs font-medium text-slate-200 hover:text-white transition-all"
+                className="px-3 py-1.5 rounded-xl bg-[#2E2B25]/80 hover:bg-[#B85C3B]/30 border border-white/15 text-xs font-medium text-stone-200 hover:text-white transition-all"
               >
-                <Moon className="w-3.5 h-3.5 inline mr-1 text-secondary-400" />
+                <Moon className="w-3.5 h-3.5 inline mr-1 text-[#B85C3B] dark:text-[#E8A87C]" />
                 "Evening & sunset spots"
               </button>
             </div>
@@ -151,19 +154,19 @@ const AttractionsExplorer = () => {
 
         {/* AI Notification Alert */}
         {aiMessage && (
-          <div className="p-4 rounded-2xl bg-secondary-500/10 border border-secondary-500/30 text-secondary-900 dark:text-secondary-200 text-sm font-medium flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-[#B85C3B]/10 border border-[#B85C3B]/30 text-secondary-900 dark:text-[#F2D3BC] text-sm font-medium flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Zap className="w-4 h-4 text-amber-500 shrink-0" />
               <span>{aiMessage}</span>
             </div>
-            <button onClick={() => setAiMessage('')} className="text-xs text-slate-400 hover:text-white">
+            <button onClick={() => setAiMessage('')} className="text-xs text-[#8A8173] dark:text-[#9A9184] hover:text-white">
               Dismiss
             </button>
           </div>
         )}
 
         {/* Search & Multi-Category Control Bar */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-md border border-slate-200/80 dark:border-slate-700/80 space-y-4">
+        <div className="bg-white dark:bg-[#2E2B25] rounded-2xl p-5 shadow-md border border-[#DED3C2] dark:border-[#3A362F] dark:border-white/15/80 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <div className="sm:col-span-5">
               <Input
@@ -199,46 +202,48 @@ const AttractionsExplorer = () => {
           </div>
 
           {/* 14 CATEGORY SCROLLABLE PILLS */}
-          <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-700/60">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+          <div className="space-y-1.5 pt-2 border-t border-[#DED3C2] dark:border-[#3A362F]/60">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A8173] dark:text-[#9A9184] block">
               Filter by Experience Category (14):
             </span>
             <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-              <button
-                onClick={() => setSelectedCategory('All')}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${selectedCategory === 'All'
-                  ? 'bg-secondary-600 text-white shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
-                  }`}
-              >
-                All Experiences
-              </button>
-
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${selectedCategory === cat
-                    ? 'bg-secondary-600 text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                    }`}
-                >
-                  {cat}
-                </button>
-              ))}
+              {['All', ...CATEGORIES].map((cat) => {
+                const active = selectedCategory === cat;
+                const label = cat === 'All' ? 'All Experiences' : cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors duration-200 ${active
+                      ? 'text-white'
+                      : 'bg-[#EFE8DA] dark:bg-[#2E2B25] text-[#6B6257] dark:text-[#C4BCAF] hover:bg-[#F6E7DD] dark:hover:bg-[#3A362F]'
+                      }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="activity-chip-bg"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-lg bg-[#B85C3B] shadow-sm"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative">{label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {/* View Mode Toggle: Discovery vs Timeline vs Map */}
-          <div className="flex items-center justify-between text-xs pt-3 border-t border-slate-100 dark:border-slate-700/40">
-            <span className="text-slate-500 font-medium">Showing {totalResults} activities & experiences</span>
+          <div className="flex items-center justify-between text-xs pt-3 border-t border-[#DED3C2] dark:border-[#3A362F]/40">
+            <span className="text-[#6B6257] dark:text-[#9A9184] font-medium">Showing {totalResults} activities & experiences</span>
 
-            <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-700 p-1 rounded-xl">
+            <div className="flex items-center gap-1.5 bg-[#EFE8DA] dark:bg-[#2E2B25] dark:bg-[#3A362F] p-1 rounded-xl">
               <button
                 onClick={() => setViewMode('discovery')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${viewMode === 'discovery'
-                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#2E2B25] text-[#24231F] dark:text-[#F3EEE3] shadow-xs'
+                  : 'text-[#6B6257] dark:text-[#9A9184] hover:text-[#24231F] dark:text-[#F3EEE3] dark:hover:text-white'
                   }`}
               >
                 <Layers className="w-3.5 h-3.5 inline mr-1" />
@@ -247,8 +252,8 @@ const AttractionsExplorer = () => {
               <button
                 onClick={() => setViewMode('timeline')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${viewMode === 'timeline'
-                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#2E2B25] text-[#24231F] dark:text-[#F3EEE3] shadow-xs'
+                  : 'text-[#6B6257] dark:text-[#9A9184] hover:text-[#24231F] dark:text-[#F3EEE3] dark:hover:text-white'
                   }`}
               >
                 <Clock className="w-3.5 h-3.5 inline mr-1" />
@@ -257,8 +262,8 @@ const AttractionsExplorer = () => {
               <button
                 onClick={() => setViewMode('map')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${viewMode === 'map'
-                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#2E2B25] text-[#24231F] dark:text-[#F3EEE3] shadow-xs'
+                  : 'text-[#6B6257] dark:text-[#9A9184] hover:text-[#24231F] dark:text-[#F3EEE3] dark:hover:text-white'
                   }`}
               >
                 <Map className="w-3.5 h-3.5 inline mr-1" />
@@ -273,7 +278,7 @@ const AttractionsExplorer = () => {
           <div className="space-y-8">
             {/* HERO FEATURED SPOT */}
             {heroSpot && (
-              <Card className="overflow-hidden border border-slate-200/80 dark:border-slate-800 hover:shadow-2xl transition-all">
+              <Card className="overflow-hidden border border-[#DED3C2] dark:border-[#3A362F] hover:shadow-card hover:-translate-y-1 transition-all duration-300">
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <div className="lg:col-span-7 relative h-72 lg:h-auto overflow-hidden group">
                     <img
@@ -282,8 +287,8 @@ const AttractionsExplorer = () => {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute top-4 left-4">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-emerald-400 font-extrabold text-xs">
-                        <Sparkles className="w-3.5 h-3.5 text-secondary-400" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#24231F]/90 backdrop-blur-md text-olive-400 font-extrabold text-xs">
+                        <Sparkles className="w-3.5 h-3.5 text-[#B85C3B] dark:text-[#E8A87C]" />
                         {heroSpot.activityFit?.fitScore || 98}% Activity Fit Match
                       </span>
                     </div>
@@ -301,36 +306,36 @@ const AttractionsExplorer = () => {
                         </span>
                       </div>
 
-                      <h2 className="text-2xl font-black text-slate-900 dark:text-white leading-tight">
+                      <h2 className="text-2xl font-black text-[#24231F] dark:text-[#F3EEE3] leading-tight">
                         {heroSpot.name}
                       </h2>
 
-                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <p className="text-xs text-[#6B6257] dark:text-[#C4BCAF] leading-relaxed">
                         {heroSpot.description || heroSpot.shortDescription}
                       </p>
 
                       {/* Fit Intelligence Details */}
                       {heroSpot.activityFit && (
-                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs space-y-1.5">
-                          <div className="font-bold text-secondary-600 dark:text-secondary-400 flex items-center gap-1">
+                        <div className="p-3 rounded-xl bg-[#F6F1E8] dark:bg-[#25231E]/80 border border-[#DED3C2] dark:border-[#3A362F] text-xs space-y-1.5">
+                          <div className="font-bold text-[#B85C3B] dark:text-[#E8A87C] flex items-center gap-1">
                             <Compass className="w-3.5 h-3.5" /> {heroSpot.activityFit.interestMatchText}
                           </div>
-                          <div className="text-slate-500 dark:text-slate-400">
-                            📍 {heroSpot.activityFit.distanceToStayText}
+                          <div className="text-[#6B6257] dark:text-[#9A9184]">
+                            {heroSpot.activityFit.distanceToStayText}
                           </div>
-                          <div className="text-slate-500 dark:text-slate-400">
-                            ⏱️ {heroSpot.activityFit.durationText} • {heroSpot.activityFit.openingHoursText}
+                          <div className="text-[#6B6257] dark:text-[#9A9184]">
+                            {heroSpot.activityFit.durationText} - {heroSpot.activityFit.openingHoursText}
                           </div>
                         </div>
                       )}
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <div className="pt-4 border-t border-[#DED3C2] dark:border-[#3A362F] flex items-center justify-between">
                       <div>
-                        <div className="text-xl font-black text-slate-900 dark:text-white">
+                        <div className="text-xl font-black text-[#24231F] dark:text-[#F3EEE3]">
                           {heroSpot.price?.amount === 0 ? 'Free Access' : `₹${(heroSpot.price?.amount || heroSpot.price || 0).toLocaleString()}`}
                         </div>
-                        <span className="text-[10px] text-slate-400">Source: {heroSpot.source}</span>
+                        <span className="text-[10px] text-[#8A8173] dark:text-[#9A9184]">Source: {heroSpot.source}</span>
                       </div>
 
                       <Link to={`/plan-trip?activity=${encodeURIComponent(heroSpot.name)}`}>
@@ -346,14 +351,15 @@ const AttractionsExplorer = () => {
 
             {/* HORIZONTAL FEATURED CAROUSEL PREVIEWS */}
             <div className="space-y-3">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Zap className="w-4 h-4 text-secondary-500" />
+              <h3 className="text-lg font-bold text-[#24231F] dark:text-[#F3EEE3] flex items-center gap-2">
+                <Zap className="w-4 h-4 text-[#B85C3B] dark:text-[#E8A87C]" />
                 Featured Highlights Across Categories
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                {secondarySpots.map((act) => (
-                  <Card key={act.id || act.name} className="overflow-hidden hover:shadow-lg transition-all border border-slate-200/80 dark:border-slate-800">
+                {secondarySpots.map((act, idx) => (
+                  <div key={act.id || act.name} className="animate-fadeUp" style={{ animationDelay: `${idx * 90}ms` }}>
+                  <Card hover className="overflow-hidden border border-[#DED3C2] dark:border-[#3A362F]">
                     <div className="relative h-44 overflow-hidden group">
                       <img
                         src={getProxiedImageUrl(act.coverImage || act.images?.[0])}
@@ -361,46 +367,47 @@ const AttractionsExplorer = () => {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute top-2 left-2">
-                        <span className="px-2.5 py-0.5 rounded-full bg-slate-950/80 text-emerald-400 text-[10px] font-bold">
+                        <span className="px-2.5 py-0.5 rounded-lg bg-[#24231F]/90 text-olive-400 text-[10px] font-bold">
                           {act.activityFit?.fitScore || 94}% Fit
                         </span>
                       </div>
                       <div className="absolute top-2 right-2">
-                        <span className="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-bold text-[10px]">
+                        <span className="px-2 py-0.5 rounded-lg bg-[#D47A45] text-white font-bold text-[10px]">
                           {act.category}
                         </span>
                       </div>
                     </div>
 
                     <div className="p-4 space-y-2">
-                      <h4 className="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">{act.name}</h4>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">{act.shortDescription}</p>
+                      <h4 className="font-bold text-sm text-[#24231F] dark:text-[#F3EEE3] line-clamp-1">{act.name}</h4>
+                      <p className="text-[11px] text-[#6B6257] dark:text-[#9A9184] line-clamp-2">{act.shortDescription}</p>
 
-                      <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                        <span className="font-bold text-slate-900 dark:text-white">
+                      <div className="pt-2 border-t border-[#DED3C2] dark:border-[#3A362F] flex items-center justify-between text-xs">
+                        <span className="font-bold text-[#24231F] dark:text-[#F3EEE3]">
                           {act.price?.amount === 0 ? 'Free' : `₹${(act.price?.amount || act.price || 0).toLocaleString()}`}
                         </span>
                         <Link to={`/plan-trip?activity=${encodeURIComponent(act.name)}`}>
-                          <button className="text-secondary-600 dark:text-secondary-400 font-bold hover:underline inline-flex items-center gap-0.5 text-xs">
+                          <button className="text-[#B85C3B] dark:text-[#E8A87C] font-bold hover:underline inline-flex items-center gap-0.5 text-xs">
                             Add <ArrowRight className="w-3 h-3" />
                           </button>
                         </Link>
                       </div>
                     </div>
                   </Card>
+                  </div>
                 ))}
               </div>
             </div>
 
             {/* REMAINING CATEGORIES GRID WITH METADATA */}
             <div className="space-y-4">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h3 className="text-lg font-bold text-[#24231F] dark:text-[#F3EEE3]">
                 All Recommended Experiences ({remainingSpots.length})
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {remainingSpots.map((act) => (
-                  <Card key={act.id || act.name} className="p-4 border border-slate-200/80 dark:border-slate-800 flex gap-4 items-center">
+                  <Card key={act.id || act.name} className="p-4 border border-[#DED3C2] dark:border-[#3A362F] flex gap-4 items-center">
                     <img
                       src={getProxiedImageUrl(act.coverImage || act.images?.[0])}
                       alt={act.name}
@@ -408,18 +415,18 @@ const AttractionsExplorer = () => {
                     />
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EFE8DA] dark:bg-[#2E2B25] dark:bg-[#2E2B25] text-[#6B6257] dark:text-[#C4BCAF]">
                           {act.category}
                         </span>
-                        <span className="text-xs font-bold text-emerald-500">
+                        <span className="text-xs font-bold text-olive-500">
                           {act.activityFit?.fitScore || 92}% Fit Match
                         </span>
                       </div>
-                      <h4 className="font-bold text-sm text-slate-900 dark:text-white truncate">{act.name}</h4>
-                      <p className="text-[11px] text-slate-500 line-clamp-1">{act.shortDescription}</p>
-                      <div className="text-[11px] text-slate-400 flex items-center gap-3 pt-1">
-                        <span>⏱️ {act.durationMinutes} mins</span>
-                        <span>📍 {act.location?.address || destination}</span>
+                      <h4 className="font-bold text-sm text-[#24231F] dark:text-[#F3EEE3] truncate">{act.name}</h4>
+                      <p className="text-[11px] text-[#6B6257] dark:text-[#9A9184] line-clamp-1">{act.shortDescription}</p>
+                      <div className="text-[11px] text-[#8A8173] dark:text-[#9A9184] flex items-center gap-3 pt-1">
+                        <span>{act.durationMinutes} mins</span>
+                        <span>{act.location?.address || destination}</span>
                       </div>
                     </div>
                   </Card>
@@ -432,9 +439,9 @@ const AttractionsExplorer = () => {
         {/* TIMELINE INTEGRATION VIEW */}
         {viewMode === 'timeline' && (
           <Card className="p-6 space-y-6">
-            <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">Itinerary Day Timeline Integration</h3>
-              <p className="text-xs text-slate-500">
+            <div className="border-b border-[#DED3C2] dark:border-[#3A362F] pb-4">
+              <h3 className="text-xl font-bold text-[#24231F] dark:text-[#F3EEE3]">Itinerary Day Timeline Integration</h3>
+              <p className="text-xs text-[#6B6257] dark:text-[#9A9184]">
                 Visualizing how discovered activities seamlessly fit into Morning, Afternoon, Evening, and Night time slots.
               </p>
             </div>
@@ -451,30 +458,30 @@ const AttractionsExplorer = () => {
                 );
 
                 return (
-                  <div key={slotInfo.slot} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-3">
-                    <div className="flex items-center justify-between font-bold text-sm text-slate-900 dark:text-white">
-                      <span className="flex items-center gap-2 text-secondary-600 dark:text-secondary-400">
+                  <div key={slotInfo.slot} className="p-4 rounded-2xl bg-[#F6F1E8] dark:bg-[#25231E]/70 border border-[#DED3C2] dark:border-[#3A362F] space-y-3">
+                    <div className="flex items-center justify-between font-bold text-sm text-[#24231F] dark:text-[#F3EEE3]">
+                      <span className="flex items-center gap-2 text-[#B85C3B] dark:text-[#E8A87C]">
                         <slotInfo.icon className="w-4 h-4 text-amber-500" />
                         {slotInfo.label} ({slotInfo.time})
                       </span>
-                      <span className="text-xs text-slate-400 font-medium">{slotActivities.length} available</span>
+                      <span className="text-xs text-[#8A8173] dark:text-[#9A9184] font-medium">{slotActivities.length} available</span>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {slotActivities.slice(0, 2).map((act) => (
-                        <div key={act.id || act.name} className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs">
+                        <div key={act.id || act.name} className="p-3 bg-white dark:bg-[#1F1D19] rounded-xl border border-[#DED3C2] dark:border-[#3A362F] flex items-center justify-between text-xs">
                           <div className="space-y-0.5">
-                            <span className="font-bold text-slate-900 dark:text-white block">{act.name}</span>
-                            <span className="text-[11px] text-slate-500">{act.durationMinutes} mins • {act.category}</span>
+                            <span className="font-bold text-[#24231F] dark:text-[#F3EEE3] block">{act.name}</span>
+                            <span className="text-[11px] text-[#6B6257] dark:text-[#9A9184]">{act.durationMinutes} mins • {act.category}</span>
                           </div>
                           <Link to={`/plan-trip?activity=${encodeURIComponent(act.name)}`}>
-                            <button className="px-2.5 py-1 rounded-lg bg-secondary-600 text-white font-bold text-[11px]">
+                            <button className="px-2.5 py-1 rounded-lg bg-[#B85C3B] text-white font-bold text-[11px]">
                               Add to Slot
                             </button>
                           </Link>
                           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                            <a className="text-[10px] font-semibold text-secondary-700 underline dark:text-secondary-300" href={affiliateLinksService.getTourRedirectUrl('getyourguide', `${act.name} ${destination}`)} target="_blank" rel="noopener noreferrer sponsored">Check listings on GetYourGuide</a>
-                            <a className="text-[10px] font-semibold text-secondary-700 underline dark:text-secondary-300" href={affiliateLinksService.getTourRedirectUrl('klook', `${act.name} ${destination}`)} target="_blank" rel="noopener noreferrer sponsored">Check listings on Klook</a>
+                            <a className="text-[10px] font-semibold text-[#B85C3B] dark:text-[#E8A87C] underline dark:text-[#E8A87C]" href={affiliateLinksService.getTourRedirectUrl('getyourguide', `${act.name} ${destination}`)} target="_blank" rel="noopener noreferrer sponsored">Check listings on GetYourGuide</a>
+                            <a className="text-[10px] font-semibold text-[#B85C3B] dark:text-[#E8A87C] underline dark:text-[#E8A87C]" href={affiliateLinksService.getTourRedirectUrl('klook', `${act.name} ${destination}`)} target="_blank" rel="noopener noreferrer sponsored">Check listings on Klook</a>
                           </div>
                         </div>
                       ))}
@@ -489,23 +496,23 @@ const AttractionsExplorer = () => {
         {/* MAP RELATIONSHIP VIEW */}
         {viewMode === 'map' && (
           <Card className="p-6 space-y-4">
-            <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
+            <div className="border-b border-[#DED3C2] dark:border-[#3A362F] pb-3 flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">Geospatial Map Proximity View</h3>
-                <p className="text-xs text-slate-500">Activities ordered by distance from stay location</p>
+                <h3 className="text-xl font-bold text-[#24231F] dark:text-[#F3EEE3]">Geospatial Map Proximity View</h3>
+                <p className="text-xs text-[#6B6257] dark:text-[#9A9184]">Activities ordered by distance from stay location</p>
               </div>
               <Badge variant="secondary" size="sm">GPS Active</Badge>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {activities.map((act) => (
-                <div key={act.id || act.name} className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2">
+                <div key={act.id || act.name} className="p-4 rounded-xl bg-[#F6F1E8] dark:bg-[#25231E] border border-[#DED3C2] dark:border-[#3A362F] space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-900 dark:text-white">{act.name}</span>
-                    <span className="text-secondary-600 font-bold">{act.activityFit?.distanceToStayKm || 1.8} km</span>
+                    <span className="font-bold text-[#24231F] dark:text-[#F3EEE3]">{act.name}</span>
+                    <span className="text-[#B85C3B] dark:text-[#E8A87C] font-bold">{act.activityFit?.distanceToStayKm || 1.8} km</span>
                   </div>
-                  <p className="text-[11px] text-slate-500">{act.location?.address || destination}</p>
-                  <div className="text-[10px] text-slate-400">
+                  <p className="text-[11px] text-[#6B6257] dark:text-[#9A9184]">{act.location?.address || destination}</p>
+                  <div className="text-[10px] text-[#8A8173] dark:text-[#9A9184]">
                     Estimated Transit: {act.activityFit?.estimatedTravelMinutes || 12} mins
                   </div>
                 </div>

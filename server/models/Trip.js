@@ -345,6 +345,24 @@ const TripSchema = new mongoose.Schema(
       role: { type: String, enum: ['editor', 'viewer'], default: 'editor' },
       addedAt: { type: Date, default: Date.now },
     }],
+    // Group consensus: each member's budget, interests and pace
+    groupPreferences: [{
+      userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+      name: { type: String, default: '' },
+      budgetPerPerson: { type: Number, default: 0, min: 0 },
+      interests: [{ type: String, trim: true }],
+      pace: { type: String, enum: ['relaxed', 'balanced', 'packed'], default: 'balanced' },
+      note: { type: String, default: '', trim: true, maxlength: 280 },
+      updatedAt: { type: Date, default: Date.now },
+    }],
+    // Group consensus: member votes on stays and activities
+    groupVotes: [{
+      kind: { type: String, enum: ['stay', 'activity'], required: true },
+      itemKey: { type: String, required: true },
+      label: { type: String, default: '' },
+      voters: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+      createdAt: { type: Date, default: Date.now },
+    }],
   },
   { timestamps: true }
 );

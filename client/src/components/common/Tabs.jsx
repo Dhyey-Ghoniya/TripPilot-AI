@@ -6,7 +6,7 @@ const Tabs = ({ tabs = [], activeTab, onChange, className = '' }) => {
   const layoutGroupId = useId();
 
   return (
-    <div className={cn('border-b border-[#DFD9D0] dark:border-[#2C3A50]', className)}>
+    <div className={cn('border-b border-[#DED3C2] dark:border-[#3A362F]', className)}>
       <nav className="flex space-x-2 sm:space-x-4 overflow-x-auto scrollbar-none" aria-label="Tabs">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -18,15 +18,15 @@ const Tabs = ({ tabs = [], activeTab, onChange, className = '' }) => {
               className={cn(
                 'relative py-3 px-3 inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
                 isActive
-                  ? 'text-[#0F1E2E] dark:text-[#F5F1EB]'
-                  : 'text-[#57534E] hover:text-[#0F1E2E] dark:text-[#C4C6CC] dark:hover:text-[#F5F1EB]'
+                  ? 'text-[#24231F] dark:text-[#F3EEE3]'
+                  : 'text-[#6B6257] hover:text-[#24231F] dark:text-[#C4BCAF] dark:hover:text-[#EFE8DA]'
               )}
             >
               {tab.icon && (
                 <tab.icon
                   className={cn(
                     'w-4 h-4 shrink-0',
-                    isActive ? 'text-[#226867] dark:text-[#90D2D0]' : 'text-[#78716C] dark:text-[#8E9196]'
+                    isActive ? 'text-[#B85C3B] dark:text-[#E8A87C]' : 'text-[#8A8173] dark:text-[#9A9184]'
                   )}
                 />
               )}
@@ -36,8 +36,8 @@ const Tabs = ({ tabs = [], activeTab, onChange, className = '' }) => {
                   className={cn(
                     'ml-1 py-0.5 px-2 text-xs font-mono rounded-md font-medium transition-colors',
                     isActive
-                      ? 'bg-[#E6F4F3] text-[#226867] dark:bg-[#00504F] dark:text-[#ABEFED]'
-                      : 'bg-[#F5F1EB] text-[#57534E] dark:bg-[#1B2638] dark:text-[#C4C6CC]'
+                      ? 'bg-[#F6E7DD] text-[#B85C3B] dark:bg-[#6E3320] dark:text-[#F2D3BC]'
+                      : 'bg-[#EFE8DA] text-[#6B6257] dark:bg-[#2E2B25] dark:text-[#C4BCAF]'
                   )}
                 >
                   {tab.count}
@@ -47,7 +47,7 @@ const Tabs = ({ tabs = [], activeTab, onChange, className = '' }) => {
                 <motion.span
                   layoutId={`tab-underline-${layoutGroupId}`}
                   transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  className="absolute inset-x-0 bottom-0 h-0.5 rounded-t bg-[#226867] dark:bg-[#90D2D0]"
+                  className="absolute inset-x-0 bottom-0 h-0.5 rounded-t bg-[#B85C3B] dark:bg-[#E8A87C]"
                 />
               )}
             </button>

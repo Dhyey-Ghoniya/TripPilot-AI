@@ -26,7 +26,7 @@ const ImageLightboxModal = ({ isOpen, onClose, images = [], currentIndex = 0, on
   return (
     <div className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center">
       <div
-        className="fixed inset-0 bg-slate-950/90 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-stone-950/90 backdrop-blur-md transition-opacity"
         onClick={onClose}
       />
 
@@ -39,7 +39,7 @@ const ImageLightboxModal = ({ isOpen, onClose, images = [], currentIndex = 0, on
           type="button"
           onClick={onClose}
           aria-label="Close lightbox"
-          className="p-2 rounded-lg bg-[#0F1E2E]/85 hover:bg-[#0F1E2E] text-white transition"
+          className="p-2 rounded-lg bg-[#24231F]/85 hover:bg-[#24231F] text-white transition"
         >
           <X className="w-6 h-6" />
         </button>
@@ -51,7 +51,7 @@ const ImageLightboxModal = ({ isOpen, onClose, images = [], currentIndex = 0, on
           type="button"
           onClick={() => onNavigate(currentIndex - 1)}
           aria-label="Previous image"
-          className="absolute left-4 z-50 p-3 rounded-lg bg-[#0F1E2E]/85 hover:bg-[#0F1E2E] text-white transition shadow-lg"
+          className="absolute left-4 z-50 p-3 rounded-lg bg-[#24231F]/85 hover:bg-[#24231F] text-white transition shadow-lg"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
@@ -72,7 +72,7 @@ const ImageLightboxModal = ({ isOpen, onClose, images = [], currentIndex = 0, on
           type="button"
           onClick={() => onNavigate(currentIndex + 1)}
           aria-label="Next image"
-          className="absolute right-4 z-50 p-3 rounded-lg bg-[#0F1E2E]/85 hover:bg-[#0F1E2E] text-white transition shadow-lg"
+          className="absolute right-4 z-50 p-3 rounded-lg bg-[#24231F]/85 hover:bg-[#24231F] text-white transition shadow-lg"
         >
           <ChevronRight className="w-6 h-6" />
         </button>
